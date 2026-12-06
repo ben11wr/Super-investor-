@@ -519,7 +519,7 @@ function setVal(P,key,v,T){P[key]=Math.max(0,Math.min(100,Math.round(+v||0)));fi
 const ptT=cat=>S.ptouch[cat]=S.ptouch[cat]||[];
 function addPick(cat,id){const P=S.pick[cat]=S.pick[cat]||{};P[id]=0;const n=Object.keys(P).length;if(n===1)P[id]=100;else{P[id]=Math.round(100/n);fill100(P,id,ptT(cat))}}
 function rmPick(cat,id){const P=S.pick[cat],T=ptT(cat);delete P[id];const i=T.indexOf(id);if(i>=0)T.splice(i,1);if(Object.keys(P).length)fill100(P,null,T)}
-function stepsBar(){const L=S.mode==='mine'&&S.step!=='intro'?[['Coussin',['cushion']],['Répartition',['custom']],['Titres',['cats']],['Analyse',['basket']]]:[['Profil',['quiz','profil']],['Coussin',['cushion']],['Répartition',['options','custom']],['Choix',['cats']],['Panier',['basket']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${l[0]}</span>`).join('')}
+function stepsBar(){const L=S.mode==='mine'&&S.step!=='intro'?[['Coussin',['cushion']],['Répartition',['custom']],['Titres',['cats']],['Analyse',['basket']]]:[['Coussin',['cushion']],['Profil',['quiz','profile']],['Répartition',['options','custom']],['Choix',['cats']],['Panier',['basket']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${l[0]}</span>`).join('')}
 
 /* Page d'explication au premier lancement : ce que veut dire « investir comme un pro ». Sources : SEC (Investor.gov), Vanguard. */
 const LEARN=[
@@ -537,7 +537,7 @@ function vLearn(){return `<h1>Investir comme un pro, c'est quoi ?</h1><p class="
 function vIntro(){return `<h1>Construis ton panier comme un pro</h1><p class="lead">Construis un panier adapté à ton profil, ou fais analyser celui que tu as déjà. Tout se fait en pourcentages, sans montant.</p>
 <div class="card soft">${bar({actions:30,etf:30,oblig:25,or:10,cash:5})}<p class="small" style="margin:10px 0 0">Exemple de panier, profil Modéré</p></div>
 <label class="chk"><input type="checkbox" id="ok" data-in="ok" ${S.ok?'checked':''}><span>J'ai compris : c'est un jeu pédagogique et théorique, pas un conseil en investissement.</span></label>
-<div class="grid2"><div class="card choice"><h3>Construire mon panier</h3><p class="small">Quelques questions sur toi, puis 3 répartitions adaptées à ton profil et le choix de tes titres.</p><button class="btn acc" data-act="start" ${S.ok?'':'disabled'}>Commencer le questionnaire</button></div>
+<div class="grid2"><div class="card choice"><h3>Construire mon panier</h3><p class="small">Ton coussin de sécurité, quelques questions sur toi, puis 3 répartitions adaptées à ton profil et le choix de tes titres.</p><button class="btn acc" data-act="start" ${S.ok?'':'disabled'}>Commencer</button></div>
 <div class="card choice"><h3>Analyser mon portefeuille</h3><p class="small">Indique ce que tu possèdes déjà, catégorie par catégorie, et obtiens la même analyse qu'à la fin du jeu.</p><button class="btn" data-act="mine" ${S.ok?'':'disabled'}>Analyser mon portefeuille</button></div></div>
 <div class="resetbox">${S.rdone?'<p class="small" style="margin:0 0 8px;color:var(--ok);font-weight:600">Tout a été remis à zéro.</p>':''}<button class="btn ghost" data-act="resetall">${S.rc?'Confirmer : tout effacer':'Tout réinitialiser'}</button><p class="small" style="margin:8px 0 0">${S.rc?'Appuie encore pour confirmer. Tes réponses, ton coussin et tes choix seront effacés.':'Efface tes réponses, ton coussin et tes choix pour repartir de zéro.'}</p><button class="btn ghost" style="margin-top:12px" data-act="tolearn">Relire : investir comme un pro</button></div>`}
 
@@ -553,7 +553,7 @@ function vProfil(){const p=PROF[S.prof],o=ans('obj'),r=riskScore();return `<p cl
 <div><b>Zones</b><div style="margin-top:6px">${(ans('geo')||[]).map(g=>`<span class="tag">${GEO[g]}</span>`).join('')}</div></div>
 <div><b>Secteurs</b><div style="margin-top:6px">${(ans('sec')||[]).map(s=>`<span class="tag">${(Q[7].o.find(o=>o[1]===s)||[s])[0]}</span>`).join('')}</div></div></div>
 <p class="small" style="margin-top:22px">Tu te vois autrement ? Change de profil :</p><div class="chips">${Object.entries(PROF).map(([k,v])=>`<button class="chip${k===S.prof?' on':''}" data-act="prof" data-k="${k}">${v.n}</button>`).join('')}</div>
-<div class="nav"><button class="btn ghost" data-act="requiz">Refaire le questionnaire</button><button class="btn acc" data-act="tocu">Continuer : mon coussin de sécurité</button></div>`}
+<div class="nav"><button class="btn ghost" data-act="requiz">Refaire le questionnaire</button><button class="btn acc" data-act="toopt">Voir mes 3 répartitions</button></div>`}
 
 function vOptions(){return `<h2>3 répartitions pour un profil ${PROF[S.prof].n}</h2><p class="lead">Trois stratégies connues de gestion de portefeuille. Chacune a sa logique, mais toutes restent dans les bornes de ton profil :</p><p class="tag" style="margin:-10px 0 18px;display:block;width:fit-content">${BANDS[S.prof]}</p>
 <p style="margin:0 0 14px;font-weight:600">Choisis celle qui te ressemble le plus. Tu pourras ensuite ajuster chaque catégorie.</p>
@@ -698,7 +698,7 @@ ${cuRows().map(c=>`<div class="deprow"><label for="dep-${c[0]}"><b>${tr(c[1])}</
 ${grp('cur',CU_CUR,'As-tu déjà un coussin ?')}</div>
 <div class="card" id="cures" style="margin-top:14px">${cuResult()}</div>
 <p class="small" style="margin-top:12px">Où le garder : sur de l'argent disponible tout de suite et sans risque (compte rémunéré, fonds monétaire). Jamais en actions ni en crypto : le jour où tu en as besoin, le marché peut être en baisse.</p>
-<div class="nav"><button class="btn acc" data-act="cunext">${S.mode==='mine'?'Continuer : ma répartition':'Continuer : mes 3 répartitions'}</button></div>`}
+<div class="nav"><button class="btn acc" data-act="cunext">${S.mode==='mine'?'Continuer : ma répartition':'Continuer : le questionnaire'}</button></div>`}
 function cuCard(){const c=cuCalc();if(!c.filled)return `<div class="card cucard"><b>Coussin de sécurité · en dehors du portefeuille</b><p class="small" style="margin:6px 0 10px">Non renseigné.</p><button class="btn ghost" data-act="tocu">Calculer mon coussin</button></div>`;
  return `<div class="card cucard"><b>Coussin de sécurité · en dehors du portefeuille</b><div class="cures" style="margin-top:8px"><div class="cubig">${c.m}<small> mois</small></div><div><p style="margin:0">Objectif théorique : ${c.m} mois de dépenses essentielles${c.dep?`, soit environ <b>${money(c.amount)}</b>`:''}. Il ne compte pas dans les 100 % de ton panier.</p>${c.st?`<p class="cust ${c.st}">${c.st==='ok'?'Objectif atteint.':c.st==='part'?`Ton coussin actuel : ${c.cur[1].toLowerCase()}.`:'Pas encore de coussin.'}</p>`:''}<button class="btn ghost" data-act="tocu" style="margin-top:8px;min-height:40px">Modifier</button></div></div></div>`}
 function vBasket(){const r=analyse(),lv=r.score>=70?'Super Investisseur':r.score>=40?'Investisseur':'Débutant',missing=active().filter(c=>sum(c.k)!==100);
@@ -722,7 +722,7 @@ ${r.alerts.length?`<div class="stack" style="margin-top:14px">${r.alerts.map(a=>
 <div class="card" style="margin-top:14px"><h3>Détail du panier</h3>${active().map(c=>{const P=S.pick[c.k]||{};return `<div class="dcat"><h3><span>${c.n}</span><span>${S.alloc[c.k]} %</span></h3>${Object.keys(P).map(id=>`<div class="ditem"><span>${nm(byId(id))}</span><span>${P[id]} % de la catégorie</span><span>${fmt(S.alloc[c.k]*P[id]/100)}</span></div>`).join('')||'<p class="small">Rien de choisi.</p>'}</div>`}).join('')}</div>
 <div class="nav"><div class="row"><button class="btn ghost" data-act="edit">Modifier mes choix</button><button class="btn ghost" data-act="toopt">Changer de répartition</button></div><div class="row"><button class="btn ghost" data-act="reset">Recommencer</button><button class="btn acc" data-act="copy" id="copy">Copier le texte de mon panier</button></div></div><p class="small" style="margin:10px 0 0;width:100%;text-align:end">Pour garder ton panier ou l'envoyer : le texte se colle dans tes notes, WhatsApp ou un e-mail.</p><div id="copybox" style="width:100%;margin-top:10px"></div>`}
 
-function render(){if(S.prof&&!PROF[S.prof])S.prof=calcProf();stepsBar();const v={learn:vLearn,intro:vIntro,quiz:vQuiz,profil:vProfil,cushion:vCushion,options:vOptions,custom:vCustom,cats:vCats,basket:vBasket}[S.step]||vIntro;const BK={quiz:S.qi?'Question précédente':'Retour à l\'accueil',profil:'Retour au questionnaire',options:'Retour au coussin de sécurité',cushion:S.mode==='mine'?'Retour à l\'accueil':'Retour au profil',custom:S.mode==='mine'?'Retour au coussin de sécurité':'Retour aux répartitions',cats:S.ci?'Catégorie précédente':(S.mode==='mine'?'Retour à la répartition':'Retour aux répartitions'),basket:S.mode==='mine'?'Retour aux titres':'Retour aux choix'}[S.step];
+function render(){if(S.prof&&!PROF[S.prof])S.prof=calcProf();stepsBar();const v={learn:vLearn,intro:vIntro,quiz:vQuiz,profile:vProfil,cushion:vCushion,options:vOptions,custom:vCustom,cats:vCats,basket:vBasket}[S.step]||vIntro;const BK={quiz:S.qi?'Question précédente':'Retour au coussin de sécurité',profile:'Retour au questionnaire',options:'Retour au profil',cushion:'Retour à l\'accueil',custom:S.mode==='mine'?'Retour au coussin de sécurité':'Retour aux répartitions',cats:S.ci?'Catégorie précédente':(S.mode==='mine'?'Retour à la répartition':'Retour aux répartitions'),basket:S.mode==='mine'?'Retour aux titres':'Retour aux choix'}[S.step];
  $('#app').innerHTML=(BK?`<button class="back" data-act="back">${BK}</button>`:'')+v();if(S.step==='cats')updSel()}
 
 /* « Autre » : on cherche d'abord dans le catalogue, puis on demande à Claude de reconnaître le titre (nom, code, catégorie, zone, secteur). */
@@ -765,7 +765,7 @@ Rules: "found" false if you do not recognise it. "listed" true only if it can be
  save();render()}
 function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back','home'].includes(a))S.addmsg='';const before=S.step+S.qi+'.'+S.ci,c=active()[S.ci];
  switch(a){
-  case'back':{const st=S.step;if(st==='quiz'){if(S.qi>0)S.qi--;else S.step='intro'}else if(st==='profil'){S.step='quiz';S.qi=Q.length-1}else if(st==='options')S.step='cushion';else if(st==='cushion')S.step=S.mode==='mine'?'intro':'profil';else if(st==='custom')S.step=S.mode==='mine'?'cushion':'options';
+  case'back':{const st=S.step;if(st==='quiz'){if(S.qi>0)S.qi--;else S.step='cushion'}else if(st==='profile'){S.step='quiz';S.qi=Q.length-1}else if(st==='options')S.step='profile';else if(st==='cushion')S.step='intro';else if(st==='custom')S.step=S.mode==='mine'?'cushion':'options';
    else if(st==='cats'){S.moved='';if(S.ci>0)S.ci--;else S.step=S.mode==='mine'?'custom':'options'}else if(st==='basket'){S.step='cats';S.ci=Math.max(0,active().length-1)}break}
   case'all':{const P=S.pick[c.k]=S.pick[c.k]||{},ids=all().filter(a=>a.cat===c.k&&(!d.scope||groupOf(a)===d.scope)).map(a=>a.id),on=ids.every(id=>id in P);
    if(on)ids.forEach(id=>delete P[id]);else ids.forEach(id=>{if(!(id in P))P[id]=0});S.ptouch[c.k]=[];split(c.k);break}
@@ -774,7 +774,7 @@ function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back'
   case'home':S.step='intro';S.moved='';break;
   case'learned':S.step='intro';S.seen=1;break;
   case'tolearn':S.step='learn';break;
-  case'start':if(S.mode==='mine'){S.pick={};S.ptouch={};S.calloc=null;S.outCat=null}S.mode='guided';S.step='quiz';S.qi=0;break;
+  case'start':if(S.mode==='mine'){S.pick={};S.ptouch={};S.calloc=null;S.outCat=null}S.mode='guided';S.step='cushion';break;
   case'mine':S.mode='mine';S.ans={};S.prof='mod';S.tilt=[];S.pick={};S.ptouch={};S.og={};S.outCat=null;S.st='';S.calloc={actions:30,etf:30,oblig:20,or:10,crypto:5,cash:5};S.cbase={...S.calloc};S.ctouch=[];S.cname='Mon portefeuille';S.cst='';S.step='cushion';break;
   case'ans':{const q=Q[S.qi],i=+d.i;if(q.m){const v=q.o[i][1],arr=S.ans[q.id]||[];S.ans[q.id]=arr.includes(v)?arr.filter(x=>x!==v):q.o[i][2]?[v]:arr.concat(v)}else{S.ans[q.id]=i;next()}break}
   case'qnext':next();break;
@@ -782,10 +782,10 @@ function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back'
   case'requiz':S.step='quiz';S.qi=0;break;
   case'prof':S.prof=d.k;break;
   case'tocu':S.step='cushion';break;
-  case'cunext':S.step=S.mode==='mine'?'custom':'options';break;
+  case'cunext':if(S.mode==='mine')S.step='custom';else{S.step='quiz';S.qi=0}break;
   case'cu':S.cu=S.cu||{money:'€'};S.cu[d.f]=S.cu[d.f]===d.v?'':d.v;break;
   case'toopt':S.step=S.mode==='mine'?'custom':'options';break;
-  case'toprof':S.step='profil';break;
+  case'toprof':S.step='profile';break;
   case'opt':{const o=options().find(x=>x.k===d.k);setAlloc(o.a,o.n);S.st=o.st;S.outCat=null;S.moved='';break}
   case'custom':S.step='custom';S.cname='Ma répartition';S.cst='';S.cbase={...options()[0].a};if(!S.calloc){S.calloc={...S.cbase};S.ctouch=[]}break;
   case'optadj':{const o=options().find(x=>x.k===d.k);S.calloc={...o.a};S.cbase={...o.a};S.ctouch=[];S.cname=o.n+' (ajustée)';S.cst=o.st;S.step='custom';break}
@@ -813,7 +813,7 @@ function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back'
    try{navigator.clipboard.writeText(txt).then(()=>show(true),()=>show(false))}catch(e){show(false)}return}
  }
  save();render();if(before!==S.step+S.qi+'.'+S.ci)window.scrollTo(0,0)}
-function next(){if(S.qi<Q.length-1)S.qi++;else{S.prof=calcProf();S.step='profil'}}
+function next(){if(S.qi<Q.length-1)S.qi++;else{S.prof=calcProf();S.step='profile'}}
 function setAlloc(a,n){S.addmsg='';S.alloc={...a};S.optName=n;S.ci=0;S.geoF='all';S.step='cats';for(const k in S.pick)if(!(S.alloc[k]>0))delete S.pick[k]}
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;act(t.dataset.act,t.dataset)});
@@ -1120,7 +1120,7 @@ function setVal(P,key,v,T){P[key]=Math.max(0,Math.min(100,Math.round(+v||0)));fi
 const ptT=cat=>S.ptouch[cat]=S.ptouch[cat]||[];
 function addPick(cat,id){const P=S.pick[cat]=S.pick[cat]||{};P[id]=0;const n=Object.keys(P).length;if(n===1)P[id]=100;else{P[id]=Math.round(100/n);fill100(P,id,ptT(cat))}}
 function rmPick(cat,id){const P=S.pick[cat],T=ptT(cat);delete P[id];const i=T.indexOf(id);if(i>=0)T.splice(i,1);if(Object.keys(P).length)fill100(P,null,T)}
-function stepsBar(){const L=S.mode==='mine'&&S.step!=='intro'?[['Cushion',['cushion']],['Allocation',['custom']],['Holdings',['cats']],['Analysis',['basket']]]:[['Profile',['quiz','profile']],['Cushion',['cushion']],['Allocation',['options','custom']],['Choice',['cats']],['Basket',['basket']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${l[0]}</span>`).join('')}
+function stepsBar(){const L=S.mode==='mine'&&S.step!=='intro'?[['Cushion',['cushion']],['Allocation',['custom']],['Holdings',['cats']],['Analysis',['basket']]]:[['Cushion',['cushion']],['Profile',['quiz','profile']],['Allocation',['options','custom']],['Choice',['cats']],['Basket',['basket']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${l[0]}</span>`).join('')}
 
 /* Page d'explication au premier lancement : ce que veut dire « investir comme un pro ». Sources : SEC (Investor.gov), Vanguard. */
 const LEARN=[
@@ -1138,7 +1138,7 @@ function vLearn(){return `<h1>What does investing like a pro mean?</h1><p class=
 function vIntro(){return `<h1>Build your basket like a pro</h1><p class="lead">Build a basket that fits your profile, or get an analysis of the one you already have. Everything is in percentages, no amounts.</p>
 <div class="card soft">${bar({actions:30,etf:30,oblig:25,or:10,cash:5})}<p class="small" style="margin:10px 0 0">Example basket, Moderate profile</p></div>
 <label class="chk"><input type="checkbox" id="ok" data-in="ok" ${S.ok?'checked':''}><span>I understand: this is an educational, theoretical game, not investment advice.</span></label>
-<div class="grid2"><div class="card choice"><h3>Build my basket</h3><p class="small">A few questions about you, then 3 allocations that fit your profile and the choice of your holdings.</p><button class="btn acc" data-act="start" ${S.ok?'':'disabled'}>Start the questionnaire</button></div>
+<div class="grid2"><div class="card choice"><h3>Build my basket</h3><p class="small">Your safety cushion, a few questions about you, then 3 allocations that fit your profile and the choice of your holdings.</p><button class="btn acc" data-act="start" ${S.ok?'':'disabled'}>Start</button></div>
 <div class="card choice"><h3>Analyze my portfolio</h3><p class="small">Enter what you already own, category by category, and get the same analysis as at the end of the game.</p><button class="btn" data-act="mine" ${S.ok?'':'disabled'}>Analyze my portfolio</button></div></div>
 <div class="resetbox">${S.rdone?'<p class="small" style="margin:0 0 8px;color:var(--ok);font-weight:600">Everything has been reset.</p>':''}<button class="btn ghost" data-act="resetall">${S.rc?'Confirm: erase everything':'Reset everything'}</button><p class="small" style="margin:8px 0 0">${S.rc?'Tap again to confirm. Your answers, cushion and choices will be erased.':'Erases your answers, cushion and choices to start from scratch.'}</p><button class="btn ghost" style="margin-top:12px" data-act="tolearn">Reread: investing like a pro</button></div>`}
 
@@ -1154,7 +1154,7 @@ function vProfil(){const p=PROF[S.prof],o=ans('obj'),r=riskScore();return `<p cl
 <div><b>Regions</b><div style="margin-top:6px">${(ans('geo')||[]).map(g=>`<span class="tag">${GEO[g]}</span>`).join('')}</div></div>
 <div><b>Sectors</b><div style="margin-top:6px">${(ans('sec')||[]).map(s=>`<span class="tag">${(Q[7].o.find(o=>o[1]===s)||[s])[0]}</span>`).join('')}</div></div></div>
 <p class="small" style="margin-top:22px">See yourself differently? Change profile:</p><div class="chips">${Object.entries(PROF).map(([k,v])=>`<button class="chip${k===S.prof?' on':''}" data-act="prof" data-k="${k}">${v.n}</button>`).join('')}</div>
-<div class="nav"><button class="btn ghost" data-act="requiz">Redo the questionnaire</button><button class="btn acc" data-act="tocu">Continue: my safety cushion</button></div>`}
+<div class="nav"><button class="btn ghost" data-act="requiz">Redo the questionnaire</button><button class="btn acc" data-act="toopt">See my 3 allocations</button></div>`}
 
 function vOptions(){return `<h2>3 allocations for a profile ${PROF[S.prof].n}</h2><p class="lead">Three well-known portfolio strategies. Each has its own logic, but all stay within the limits of your profile:</p><p class="tag" style="margin:-10px 0 18px;display:block;width:fit-content">${BANDS[S.prof]}</p>
 <p style="margin:0 0 14px;font-weight:600">Pick the one that feels most like you. You can then adjust each category.</p>
@@ -1299,7 +1299,7 @@ ${cuRows().map(c=>`<div class="deprow"><label for="dep-${c[0]}"><b>${tr(c[1])}</
 ${grp('cur',CU_CUR,'Do you already have a cushion?')}</div>
 <div class="card" id="cures" style="margin-top:14px">${cuResult()}</div>
 <p class="small" style="margin-top:12px">Where to keep it: in money available right away and risk-free (interest-bearing account, money market fund). Never in stocks or crypto: the day you need it, the market may be down.</p>
-<div class="nav"><button class="btn acc" data-act="cunext">${S.mode==='mine'?'Continue: my allocation':'Continue: my 3 allocations'}</button></div>`}
+<div class="nav"><button class="btn acc" data-act="cunext">${S.mode==='mine'?'Continue: my allocation':'Continue: the questionnaire'}</button></div>`}
 function cuCard(){const c=cuCalc();if(!c.filled)return `<div class="card cucard"><b>Safety cushion · outside the portfolio</b><p class="small" style="margin:6px 0 10px">Not filled in.</p><button class="btn ghost" data-act="tocu">Calculate my cushion</button></div>`;
  return `<div class="card cucard"><b>Safety cushion · outside the portfolio</b><div class="cures" style="margin-top:8px"><div class="cubig">${c.m}<small> months</small></div><div><p style="margin:0">Theoretical target: ${c.m} months of essential expenses${c.dep?`, that is about <b>${money(c.amount)}</b>`:''}. It doesn’t count in your basket’s 100%.</p>${c.st?`<p class="cust ${c.st}">${c.st==='ok'?'Target reached.':c.st==='part'?`Your current cushion: ${c.cur[1].toLowerCase()}.`:'No cushion yet.'}</p>`:''}<button class="btn ghost" data-act="tocu" style="margin-top:8px;min-height:40px">Edit</button></div></div></div>`}
 function vBasket(){const r=analyse(),lv=r.score>=70?'Super Investor':r.score>=40?'Investor':'Beginner',missing=active().filter(c=>sum(c.k)!==100);
@@ -1323,7 +1323,7 @@ ${r.alerts.length?`<div class="stack" style="margin-top:14px">${r.alerts.map(a=>
 <div class="card" style="margin-top:14px"><h3>Basket details</h3>${active().map(c=>{const P=S.pick[c.k]||{};return `<div class="dcat"><h3><span>${c.n}</span><span>${S.alloc[c.k]} %</span></h3>${Object.keys(P).map(id=>`<div class="ditem"><span>${nm(byId(id))}</span><span>${P[id]} % of the category</span><span>${fmt(S.alloc[c.k]*P[id]/100)}</span></div>`).join('')||'<p class="small">Nothing chosen.</p>'}</div>`}).join('')}</div>
 <div class="nav"><div class="row"><button class="btn ghost" data-act="edit">Change my choices</button><button class="btn ghost" data-act="toopt">Change allocation</button></div><div class="row"><button class="btn ghost" data-act="reset">Start over</button><button class="btn acc" data-act="copy" id="copy">Copy my basket as text</button></div></div><p class="small" style="margin:10px 0 0;width:100%;text-align:end">To keep or send your basket: paste the text into your notes, WhatsApp or an email.</p><div id="copybox" style="width:100%;margin-top:10px"></div>`}
 
-function render(){if(S.prof&&!PROF[S.prof])S.prof=calcProf();stepsBar();const v={learn:vLearn,intro:vIntro,quiz:vQuiz,profil:vProfil,cushion:vCushion,options:vOptions,custom:vCustom,cats:vCats,basket:vBasket}[S.step]||vIntro;const BK={quiz:S.qi?'Previous question':'Back to home',profil:'Back to the questionnaire',options:'Back to the safety cushion',cushion:S.mode==='mine'?'Back to home':'Back to profile',custom:S.mode==='mine'?'Back to the safety cushion':'Back to allocations',cats:S.ci?'Previous category':(S.mode==='mine'?'Back to allocation':'Back to allocations'),basket:S.mode==='mine'?'Back to holdings':'Back to choices'}[S.step];
+function render(){if(S.prof&&!PROF[S.prof])S.prof=calcProf();stepsBar();const v={learn:vLearn,intro:vIntro,quiz:vQuiz,profile:vProfil,cushion:vCushion,options:vOptions,custom:vCustom,cats:vCats,basket:vBasket}[S.step]||vIntro;const BK={quiz:S.qi?'Previous question':'Back to the safety cushion',profile:'Back to the questionnaire',options:'Back to profile',cushion:'Back to home',custom:S.mode==='mine'?'Back to the safety cushion':'Back to allocations',cats:S.ci?'Previous category':(S.mode==='mine'?'Back to allocation':'Back to allocations'),basket:S.mode==='mine'?'Back to holdings':'Back to choices'}[S.step];
  $('#app').innerHTML=(BK?`<button class="back" data-act="back">${BK}</button>`:'')+v();if(S.step==='cats')updSel()}
 
 /* « Autre » : on cherche d'abord dans le catalogue, puis on demande à Claude de reconnaître le titre (nom, code, catégorie, zone, secteur). */
@@ -1366,7 +1366,7 @@ Rules: "found" false if you do not recognise it. "listed" true only if it can be
  save();render()}
 function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back','home'].includes(a))S.addmsg='';const before=S.step+S.qi+'.'+S.ci,c=active()[S.ci];
  switch(a){
-  case'back':{const st=S.step;if(st==='quiz'){if(S.qi>0)S.qi--;else S.step='intro'}else if(st==='profile'){S.step='quiz';S.qi=Q.length-1}else if(st==='options')S.step='cushion';else if(st==='cushion')S.step=S.mode==='mine'?'intro':'profile';else if(st==='custom')S.step=S.mode==='mine'?'cushion':'options';
+  case'back':{const st=S.step;if(st==='quiz'){if(S.qi>0)S.qi--;else S.step='cushion'}else if(st==='profile'){S.step='quiz';S.qi=Q.length-1}else if(st==='options')S.step='profile';else if(st==='cushion')S.step='intro';else if(st==='custom')S.step=S.mode==='mine'?'cushion':'options';
    else if(st==='cats'){S.moved='';if(S.ci>0)S.ci--;else S.step=S.mode==='mine'?'custom':'options'}else if(st==='basket'){S.step='cats';S.ci=Math.max(0,active().length-1)}break}
   case'all':{const P=S.pick[c.k]=S.pick[c.k]||{},ids=all().filter(a=>a.cat===c.k&&(!d.scope||groupOf(a)===d.scope)).map(a=>a.id),on=ids.every(id=>id in P);
    if(on)ids.forEach(id=>delete P[id]);else ids.forEach(id=>{if(!(id in P))P[id]=0});S.ptouch[c.k]=[];split(c.k);break}
@@ -1375,7 +1375,7 @@ function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back'
   case'home':S.step='intro';S.moved='';break;
   case'learned':S.step='intro';S.seen=1;break;
   case'tolearn':S.step='learn';break;
-  case'start':if(S.mode==='mine'){S.pick={};S.ptouch={};S.calloc=null;S.outCat=null}S.mode='guided';S.step='quiz';S.qi=0;break;
+  case'start':if(S.mode==='mine'){S.pick={};S.ptouch={};S.calloc=null;S.outCat=null}S.mode='guided';S.step='cushion';break;
   case'mine':S.mode='mine';S.ans={};S.prof='mod';S.tilt=[];S.pick={};S.ptouch={};S.og={};S.outCat=null;S.st='';S.calloc={actions:30,etf:30,oblig:20,or:10,crypto:5,cash:5};S.cbase={...S.calloc};S.ctouch=[];S.cname='My portfolio';S.cst='';S.step='cushion';break;
   case'ans':{const q=Q[S.qi],i=+d.i;if(q.m){const v=q.o[i][1],arr=S.ans[q.id]||[];S.ans[q.id]=arr.includes(v)?arr.filter(x=>x!==v):q.o[i][2]?[v]:arr.concat(v)}else{S.ans[q.id]=i;next()}break}
   case'qnext':next();break;
@@ -1383,7 +1383,7 @@ function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back'
   case'requiz':S.step='quiz';S.qi=0;break;
   case'prof':S.prof=d.k;break;
   case'tocu':S.step='cushion';break;
-  case'cunext':S.step=S.mode==='mine'?'custom':'options';break;
+  case'cunext':if(S.mode==='mine')S.step='custom';else{S.step='quiz';S.qi=0}break;
   case'cu':S.cu=S.cu||{money:'$'};S.cu[d.f]=S.cu[d.f]===d.v?'':d.v;break;
   case'toopt':S.step=S.mode==='mine'?'custom':'options';break;
   case'toprof':S.step='profile';break;
@@ -1721,7 +1721,7 @@ function setVal(P,key,v,T){P[key]=Math.max(0,Math.min(100,Math.round(+v||0)));fi
 const ptT=cat=>S.ptouch[cat]=S.ptouch[cat]||[];
 function addPick(cat,id){const P=S.pick[cat]=S.pick[cat]||{};P[id]=0;const n=Object.keys(P).length;if(n===1)P[id]=100;else{P[id]=Math.round(100/n);fill100(P,id,ptT(cat))}}
 function rmPick(cat,id){const P=S.pick[cat],T=ptT(cat);delete P[id];const i=T.indexOf(id);if(i>=0)T.splice(i,1);if(Object.keys(P).length)fill100(P,null,T)}
-function stepsBar(){const L=S.mode==='mine'&&S.step!=='intro'?[['כרית ביטחון',['cushion']],['חלוקה',['custom']],['ניירות',['cats']],['ניתוח',['basket']]]:[['פרופיל',['quiz','פרופיל']],['כרית ביטחון',['cushion']],['חלוקה',['options','custom']],['בחירה',['cats']],['סל',['basket']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${l[0]}</span>`).join('')}
+function stepsBar(){const L=S.mode==='mine'&&S.step!=='intro'?[['כרית ביטחון',['cushion']],['חלוקה',['custom']],['ניירות',['cats']],['ניתוח',['basket']]]:[['כרית ביטחון',['cushion']],['פרופיל',['quiz','profile']],['חלוקה',['options','custom']],['בחירה',['cats']],['סל',['basket']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${l[0]}</span>`).join('')}
 
 /* Page d'explication au premier lancement : ce que veut dire « investir comme un pro ». Sources : SEC (Investor.gov), Vanguard. */
 const LEARN=[
@@ -1739,7 +1739,7 @@ function vLearn(){return `<h1>מה זה להשקיע כמו מקצוען?</h1><p
 function vIntro(){return `<h1>בנה את הסל שלך כמו מקצוען</h1><p class="lead">בנה סל שמתאים לפרופיל שלך, או קבל ניתוח של התיק שכבר יש לך. הכול באחוזים, בלי סכומים.</p>
 <div class="card soft">${bar({actions:30,etf:30,oblig:25,or:10,cash:5})}<p class="small" style="margin:10px 0 0">דוגמה לסל, פרופיל מאוזן</p></div>
 <label class="chk"><input type="checkbox" id="ok" data-in="ok" ${S.ok?'checked':''}><span>הבנתי: זה משחק לימודי ותיאורטי, לא ייעוץ השקעות.</span></label>
-<div class="grid2"><div class="card choice"><h3>לבנות את הסל שלי</h3><p class="small">כמה שאלות עליך, ואז 3 חלוקות שמתאימות לפרופיל שלך ובחירת הניירות.</p><button class="btn acc" data-act="start" ${S.ok?'':'disabled'}>להתחיל את השאלון</button></div>
+<div class="grid2"><div class="card choice"><h3>לבנות את הסל שלי</h3><p class="small">כרית הביטחון שלך, כמה שאלות עליך, ואז 3 חלוקות שמתאימות לפרופיל שלך ובחירת הניירות.</p><button class="btn acc" data-act="start" ${S.ok?'':'disabled'}>להתחיל</button></div>
 <div class="card choice"><h3>לנתח את התיק שלי</h3><p class="small">ציין מה כבר יש לך, קטגוריה אחרי קטגוריה, וקבל את אותו ניתוח כמו בסוף המשחק.</p><button class="btn" data-act="mine" ${S.ok?'':'disabled'}>לנתח את התיק שלי</button></div></div>
 <div class="resetbox">${S.rdone?'<p class="small" style="margin:0 0 8px;color:var(--ok);font-weight:600">הכול אופס.</p>':''}<button class="btn ghost" data-act="resetall">${S.rc?'לאשר: למחוק הכול':'איפוס מלא'}</button><p class="small" style="margin:8px 0 0">${S.rc?'לחץ שוב כדי לאשר. התשובות, הכרית והבחירות שלך יימחקו.':'מוחק את התשובות, הכרית והבחירות שלך כדי להתחיל מאפס.'}</p><button class="btn ghost" style="margin-top:12px" data-act="tolearn">לקרוא שוב: להשקיע כמו מקצוען</button></div>`}
 
@@ -1755,7 +1755,7 @@ function vProfil(){const p=PROF[S.prof],o=ans('obj'),r=riskScore();return `<p cl
 <div><b>אזורים</b><div style="margin-top:6px">${(ans('geo')||[]).map(g=>`<span class="tag">${GEO[g]}</span>`).join('')}</div></div>
 <div><b>מגזרים</b><div style="margin-top:6px">${(ans('sec')||[]).map(s=>`<span class="tag">${(Q[7].o.find(o=>o[1]===s)||[s])[0]}</span>`).join('')}</div></div></div>
 <p class="small" style="margin-top:22px">רואה את עצמך אחרת? שנה פרופיל:</p><div class="chips">${Object.entries(PROF).map(([k,v])=>`<button class="chip${k===S.prof?' on':''}" data-act="prof" data-k="${k}">${v.n}</button>`).join('')}</div>
-<div class="nav"><button class="btn ghost" data-act="requiz">למלא שוב את השאלון</button><button class="btn acc" data-act="tocu">להמשיך: כרית הביטחון שלי</button></div>`}
+<div class="nav"><button class="btn ghost" data-act="requiz">למלא שוב את השאלון</button><button class="btn acc" data-act="toopt">לראות את 3 החלוקות שלי</button></div>`}
 
 function vOptions(){return `<h2>3 חלוקות לפרופיל ${PROF[S.prof].n}</h2><p class="lead">שלוש אסטרטגיות מוכרות לניהול תיק. לכל אחת ההיגיון שלה, אבל כולן נשארות בגבולות הפרופיל שלך:</p><p class="tag" style="margin:-10px 0 18px;display:block;width:fit-content">${BANDS[S.prof]}</p>
 <p style="margin:0 0 14px;font-weight:600">בחר את זו שהכי דומה לך. אחר כך תוכל לכוונן כל קטגוריה.</p>
@@ -1900,7 +1900,7 @@ ${cuRows().map(c=>`<div class="deprow"><label for="dep-${c[0]}"><b>${tr(c[1])}</
 ${grp('cur',CU_CUR,'יש לך כבר כרית?')}</div>
 <div class="card" id="cures" style="margin-top:14px">${cuResult()}</div>
 <p class="small" style="margin-top:12px">איפה לשמור אותה: בכסף זמין מיד ובלי סיכון (פיקדון נושא ריבית, קרן כספית). אף פעם לא במניות או בקריפטו: ביום שתצטרך אותה, השוק עלול להיות בירידה.</p>
-<div class="nav"><button class="btn acc" data-act="cunext">${S.mode==='mine'?'להמשיך: החלוקה שלי':'להמשיך: 3 החלוקות שלי'}</button></div>`}
+<div class="nav"><button class="btn acc" data-act="cunext">${S.mode==='mine'?'להמשיך: החלוקה שלי':'להמשיך: השאלון'}</button></div>`}
 function cuCard(){const c=cuCalc();if(!c.filled)return `<div class="card cucard"><b>כרית ביטחון · מחוץ לתיק</b><p class="small" style="margin:6px 0 10px">לא מולא.</p><button class="btn ghost" data-act="tocu">לחשב את הכרית שלי</button></div>`;
  return `<div class="card cucard"><b>כרית ביטחון · מחוץ לתיק</b><div class="cures" style="margin-top:8px"><div class="cubig">${c.m}<small> חודשים</small></div><div><p style="margin:0">יעד תיאורטי: ${c.m} חודשי הוצאות חיוניות${c.dep?`, כלומר בערך <b>${money(c.amount)}</b>`:''}. היא לא נספרת ב־100% של הסל שלך.</p>${c.st?`<p class="cust ${c.st}">${c.st==='ok'?'היעד הושג.':c.st==='part'?`הכרית הנוכחית שלך: ${c.cur[1].toLowerCase()}.`:'עדיין אין כרית.'}</p>`:''}<button class="btn ghost" data-act="tocu" style="margin-top:8px;min-height:40px">לשנות</button></div></div></div>`}
 function vBasket(){const r=analyse(),lv=r.score>=70?'סופר משקיע':r.score>=40?'משקיע':'מתחיל',missing=active().filter(c=>sum(c.k)!==100);
@@ -1924,7 +1924,7 @@ ${r.alerts.length?`<div class="stack" style="margin-top:14px">${r.alerts.map(a=>
 <div class="card" style="margin-top:14px"><h3>פירוט הסל</h3>${active().map(c=>{const P=S.pick[c.k]||{};return `<div class="dcat"><h3><span>${c.n}</span><span>${S.alloc[c.k]} %</span></h3>${Object.keys(P).map(id=>`<div class="ditem"><span>${nm(byId(id))}</span><span>${P[id]} % מהקטגוריה</span><span>${fmt(S.alloc[c.k]*P[id]/100)}</span></div>`).join('')||'<p class="small">לא נבחר כלום.</p>'}</div>`}).join('')}</div>
 <div class="nav"><div class="row"><button class="btn ghost" data-act="edit">לשנות את הבחירות שלי</button><button class="btn ghost" data-act="toopt">לשנות חלוקה</button></div><div class="row"><button class="btn ghost" data-act="reset">להתחיל מחדש</button><button class="btn acc" data-act="copy" id="copy">להעתיק את טקסט הסל</button></div></div><p class="small" style="margin:10px 0 0;width:100%;text-align:end">כדי לשמור את הסל או לשלוח אותו: מדביקים את הטקסט בפתקים, בוואטסאפ או במייל.</p><div id="copybox" style="width:100%;margin-top:10px"></div>`}
 
-function render(){if(S.prof&&!PROF[S.prof])S.prof=calcProf();stepsBar();const v={learn:vLearn,intro:vIntro,quiz:vQuiz,profil:vProfil,cushion:vCushion,options:vOptions,custom:vCustom,cats:vCats,basket:vBasket}[S.step]||vIntro;const BK={quiz:S.qi?'השאלה הקודמת':'חזרה למסך הבית',profil:'חזרה לשאלון',options:'חזרה לכרית הביטחון',cushion:S.mode==='mine'?'חזרה למסך הבית':'חזרה לפרופיל',custom:S.mode==='mine'?'חזרה לכרית הביטחון':'חזרה לחלוקות',cats:S.ci?'הקטגוריה הקודמת':(S.mode==='mine'?'חזרה לחלוקה':'חזרה לחלוקות'),basket:S.mode==='mine'?'חזרה לניירות':'חזרה לבחירות'}[S.step];
+function render(){if(S.prof&&!PROF[S.prof])S.prof=calcProf();stepsBar();const v={learn:vLearn,intro:vIntro,quiz:vQuiz,profile:vProfil,cushion:vCushion,options:vOptions,custom:vCustom,cats:vCats,basket:vBasket}[S.step]||vIntro;const BK={quiz:S.qi?'השאלה הקודמת':'חזרה לכרית הביטחון',profile:'חזרה לשאלון',options:'חזרה לפרופיל',cushion:'חזרה למסך הבית',custom:S.mode==='mine'?'חזרה לכרית הביטחון':'חזרה לחלוקות',cats:S.ci?'הקטגוריה הקודמת':(S.mode==='mine'?'חזרה לחלוקה':'חזרה לחלוקות'),basket:S.mode==='mine'?'חזרה לניירות':'חזרה לבחירות'}[S.step];
  $('#app').innerHTML=(BK?`<button class="back" data-act="back">${BK}</button>`:'')+v();if(S.step==='cats')updSel()}
 
 /* « Autre » : on cherche d'abord dans le catalogue, puis on demande à Claude de reconnaître le titre (nom, code, catégorie, zone, secteur). */
@@ -1967,7 +1967,7 @@ Rules: "found" false if you do not recognise it. "listed" true only if it can be
  save();render()}
 function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back','home'].includes(a))S.addmsg='';const before=S.step+S.qi+'.'+S.ci,c=active()[S.ci];
  switch(a){
-  case'back':{const st=S.step;if(st==='quiz'){if(S.qi>0)S.qi--;else S.step='intro'}else if(st==='פרופיל'){S.step='quiz';S.qi=Q.length-1}else if(st==='options')S.step='cushion';else if(st==='cushion')S.step=S.mode==='mine'?'intro':'פרופיל';else if(st==='custom')S.step=S.mode==='mine'?'cushion':'options';
+  case'back':{const st=S.step;if(st==='quiz'){if(S.qi>0)S.qi--;else S.step='cushion'}else if(st==='profile'){S.step='quiz';S.qi=Q.length-1}else if(st==='options')S.step='profile';else if(st==='cushion')S.step='intro';else if(st==='custom')S.step=S.mode==='mine'?'cushion':'options';
    else if(st==='cats'){S.moved='';if(S.ci>0)S.ci--;else S.step=S.mode==='mine'?'custom':'options'}else if(st==='basket'){S.step='cats';S.ci=Math.max(0,active().length-1)}break}
   case'all':{const P=S.pick[c.k]=S.pick[c.k]||{},ids=all().filter(a=>a.cat===c.k&&(!d.scope||groupOf(a)===d.scope)).map(a=>a.id),on=ids.every(id=>id in P);
    if(on)ids.forEach(id=>delete P[id]);else ids.forEach(id=>{if(!(id in P))P[id]=0});S.ptouch[c.k]=[];split(c.k);break}
@@ -1976,7 +1976,7 @@ function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back'
   case'home':S.step='intro';S.moved='';break;
   case'learned':S.step='intro';S.seen=1;break;
   case'tolearn':S.step='learn';break;
-  case'start':if(S.mode==='mine'){S.pick={};S.ptouch={};S.calloc=null;S.outCat=null}S.mode='guided';S.step='quiz';S.qi=0;break;
+  case'start':if(S.mode==='mine'){S.pick={};S.ptouch={};S.calloc=null;S.outCat=null}S.mode='guided';S.step='cushion';break;
   case'mine':S.mode='mine';S.ans={};S.prof='mod';S.tilt=[];S.pick={};S.ptouch={};S.og={};S.outCat=null;S.st='';S.calloc={actions:30,etf:30,oblig:20,or:10,crypto:5,cash:5};S.cbase={...S.calloc};S.ctouch=[];S.cname='התיק שלי';S.cst='';S.step='cushion';break;
   case'ans':{const q=Q[S.qi],i=+d.i;if(q.m){const v=q.o[i][1],arr=S.ans[q.id]||[];S.ans[q.id]=arr.includes(v)?arr.filter(x=>x!==v):q.o[i][2]?[v]:arr.concat(v)}else{S.ans[q.id]=i;next()}break}
   case'qnext':next();break;
@@ -1984,10 +1984,10 @@ function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back'
   case'requiz':S.step='quiz';S.qi=0;break;
   case'prof':S.prof=d.k;break;
   case'tocu':S.step='cushion';break;
-  case'cunext':S.step=S.mode==='mine'?'custom':'options';break;
+  case'cunext':if(S.mode==='mine')S.step='custom';else{S.step='quiz';S.qi=0}break;
   case'cu':S.cu=S.cu||{money:'₪'};S.cu[d.f]=S.cu[d.f]===d.v?'':d.v;break;
   case'toopt':S.step=S.mode==='mine'?'custom':'options';break;
-  case'toprof':S.step='פרופיל';break;
+  case'toprof':S.step='profile';break;
   case'opt':{const o=options().find(x=>x.k===d.k);setAlloc(o.a,o.n);S.st=o.st;S.outCat=null;S.moved='';break}
   case'custom':S.step='custom';S.cname='החלוקה שלי';S.cst='';S.cbase={...options()[0].a};if(!S.calloc){S.calloc={...S.cbase};S.ctouch=[]}break;
   case'optadj':{const o=options().find(x=>x.k===d.k);S.calloc={...o.a};S.cbase={...o.a};S.ctouch=[];S.cname=o.n+' (מכוונן)';S.cst=o.st;S.step='custom';break}
@@ -2015,7 +2015,7 @@ function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back'
    try{navigator.clipboard.writeText(txt).then(()=>show(true),()=>show(false))}catch(e){show(false)}return}
  }
  save();render();if(before!==S.step+S.qi+'.'+S.ci)window.scrollTo(0,0)}
-function next(){if(S.qi<Q.length-1)S.qi++;else{S.prof=calcProf();S.step='פרופיל'}}
+function next(){if(S.qi<Q.length-1)S.qi++;else{S.prof=calcProf();S.step='profile'}}
 function setAlloc(a,n){S.addmsg='';S.alloc={...a};S.optName=n;S.ci=0;S.geoF='all';S.step='cats';for(const k in S.pick)if(!(S.alloc[k]>0))delete S.pick[k]}
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;act(t.dataset.act,t.dataset)});
