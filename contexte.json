@@ -484,5 +484,61 @@
   "ndx": 26890,
   "eurusd": 1.08,
   "usdils": 3.27
+ },
+ "actuel": {
+  "d": "2026-12-07",
+  "fr": [
+   "En ce moment, 2026",
+   "Ce n'est pas un krach général, mais une correction : la bourse américaine a perdu jusqu'à 12 % environ depuis son sommet, et la tech plus de 20 %. L'or a perdu un tiers et le Bitcoin environ la moitié depuis janvier.",
+   "En cause : inflation, taux élevés, doutes sur l'IA et tensions au détroit d'Ormuz. L'estimation montre ce que tu perdrais si les mêmes baisses se répétaient."
+  ],
+  "en": [
+   "Right now, 2026",
+   "This is not a general crash but a correction: US stocks fell by up to about 12% from their peak, and tech by more than 20%. Gold lost a third and Bitcoin about half since January.",
+   "The causes: inflation, high rates, doubts about AI and tensions in the Strait of Hormuz. The estimate shows what you would lose if the same drops happened again."
+  ],
+  "he": [
+   "עכשיו, 2026",
+   "זו לא קריסה כללית אלא תיקון: הבורסה האמריקאית ירדה עד כ־12% מהשיא, והטכנולוגיה ביותר מ־20%. מאז ינואר הזהב איבד שליש והביטקוין בערך חצי.",
+   "הסיבות: אינפלציה, ריבית גבוהה, ספקות לגבי הבינה המלאכותית ומתיחות במצר הורמוז. ההערכה מראה כמה היה ההפסד אם אותן ירידות יחזרו."
+  ],
+  "sec": {
+   "Tech": 22,
+   "Communication": 12,
+   "Consommation": 10,
+   "Conso. de base": 0,
+   "Santé": 0,
+   "Finance": 5,
+   "Industrie": 8,
+   "Énergie": 12,
+   "Matériaux": 6,
+   "Services publics": 3,
+   "Immobilier": 8,
+   "_": 10
+  },
+  "oblig": {
+   "AGG": 4,
+   "UST": 7,
+   "USL": 12,
+   "IGC": 5,
+   "EIG": 4,
+   "HY": 3,
+   "EMB": 5,
+   "CVT": 8,
+   "TIP": 4,
+   "CSU": 1,
+   "CSE": 1,
+   "CSI": 1,
+   "ILG": 3,
+   "_": 5
+  },
+  "autre": {
+   "BTC": 50,
+   "crypto": 60,
+   "GLD": 33,
+   "OIL": 20,
+   "CMD": 5,
+   "or": 20
+  }
  }
 }
