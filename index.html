@@ -1108,7 +1108,7 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
    if(on)ids.forEach(id=>delete P[id]);else ids.forEach(id=>{if(!(id in P))P[id]=0});S.ptouch[c.k]=[];split(c.k);break}
   case'resetall':if(S.rc){S=fresh();S.rdone=1;S.seen=1;S.step='intro'}else{S.rc=1;S.rdone=0}break;
   case'lang':{const n=document.documentElement.lang==='he'?'fr':'he';try{localStorage.setItem('si-lang',n)}catch(e){}location.hash=n;location.reload();return}
-  case'home':{const h=S.step==='ports'?S.pback:S.step==='agenda'?S.aback:S.step;if(h&&!['intro','learn','ports','agenda','light'].includes(h))S.hstep=h}S.step=d.n?'intro':'learn';S.moved='';break;
+  case'home':{const h=S.step==='ports'?S.pback:S.step==='agenda'?S.aback:S.step;if(h&&!['intro','learn','ports','agenda','light'].includes(h))S.hstep=h}S.step=d.n?'intro':'learn';if(!d.n)S.ok=false;S.moved='';break;
   case'agenda':if(S.step!=='agenda')S.aback=S.step;S.step='agenda';break;
   case'dlight':S.seen=1;S.lt=[];S.step='light';break;
   case'lans':S.lt=(S.lt||[]).concat(+d.i);break;
@@ -2013,7 +2013,7 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
    if(on)ids.forEach(id=>delete P[id]);else ids.forEach(id=>{if(!(id in P))P[id]=0});S.ptouch[c.k]=[];split(c.k);break}
   case'resetall':if(S.rc){S=fresh();S.rdone=1;S.seen=1;S.step='intro'}else{S.rc=1;S.rdone=0}break;
   case'lang':{const n=document.documentElement.lang==='he'?'fr':'he';try{localStorage.setItem('si-lang',n)}catch(e){}location.hash=n;location.reload();return}
-  case'home':{const h=S.step==='ports'?S.pback:S.step==='agenda'?S.aback:S.step;if(h&&!['intro','learn','ports','agenda','light'].includes(h))S.hstep=h}S.step=d.n?'intro':'learn';S.moved='';break;
+  case'home':{const h=S.step==='ports'?S.pback:S.step==='agenda'?S.aback:S.step;if(h&&!['intro','learn','ports','agenda','light'].includes(h))S.hstep=h}S.step=d.n?'intro':'learn';if(!d.n)S.ok=false;S.moved='';break;
   case'agenda':if(S.step!=='agenda')S.aback=S.step;S.step='agenda';break;
   case'dlight':S.seen=1;S.lt=[];S.step='light';break;
   case'lans':S.lt=(S.lt||[]).concat(+d.i);break;
@@ -2918,7 +2918,7 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
    if(on)ids.forEach(id=>delete P[id]);else ids.forEach(id=>{if(!(id in P))P[id]=0});S.ptouch[c.k]=[];split(c.k);break}
   case'resetall':if(S.rc){S=fresh();S.rdone=1;S.seen=1;S.step='intro'}else{S.rc=1;S.rdone=0}break;
   case'lang':{const n=document.documentElement.lang==='he'?'fr':'he';try{localStorage.setItem('si-lang',n)}catch(e){}location.hash=n;location.reload();return}
-  case'home':{const h=S.step==='ports'?S.pback:S.step==='agenda'?S.aback:S.step;if(h&&!['intro','learn','ports','agenda','light'].includes(h))S.hstep=h}S.step=d.n?'intro':'learn';S.moved='';break;
+  case'home':{const h=S.step==='ports'?S.pback:S.step==='agenda'?S.aback:S.step;if(h&&!['intro','learn','ports','agenda','light'].includes(h))S.hstep=h}S.step=d.n?'intro':'learn';if(!d.n)S.ok=false;S.moved='';break;
   case'agenda':if(S.step!=='agenda')S.aback=S.step;S.step='agenda';break;
   case'dlight':S.seen=1;S.lt=[];S.step='light';break;
   case'lans':S.lt=(S.lt||[]).concat(+d.i);break;
