@@ -155,6 +155,7 @@ input[type=text]{flex:1 1 12em}
 <style>
 .catnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
 .ev{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.ev p{margin:2px 0 0;font-size:15px}.ev p.small{font-size:14px;color:var(--mut)}.ev .dt{flex:none;width:54px;height:54px;border-radius:12px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}.ev .dt b{font-size:20px}.ev .dt span{font-size:12px;color:var(--mut)}.ev .dt.now{outline:2px solid var(--acc)}
+.door .opt{justify-content:flex-start;text-align:start}.door .em{font-size:30px;flex:none;line-height:1}.door b{font-size:18px}.door small{display:block;font-size:15px;color:var(--mut);margin-top:3px;line-height:1.4}.ltop{text-align:center}.ltop .big{font-size:76px;line-height:1.1}.ltop p.small{margin:6px 0 0}.lrow{display:grid;grid-template-columns:14px 5.2em 1fr;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.lrow em{width:14px;height:14px;border-radius:4px}
 .ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px}
 .ctx>div{background:var(--soft);border-radius:12px;padding:12px 14px}
 .ctx b{font-size:15px}
@@ -473,10 +474,10 @@ const PROF={
  def:{n:'Défensif',d:'Tu privilégies la stabilité : environ 25 % d\'actions, la moitié en obligations et une bonne réserve de cash.'},
  mod:{n:'Modéré',d:'Tu cherches un équilibre : un peu plus de la moitié en actions, un tiers en obligations, un peu d\'or.'},
  off:{n:'Offensif',d:'Tu vises la croissance et acceptes de fortes baisses : près de 80 % en actions, le reste en obligations, or et un peu de crypto.'}};
-const fresh=()=>({step:'learn',ok:false,qi:0,ans:{},prof:null,alloc:{},optName:'',calloc:null,ctouch:[],ci:0,pick:{},ptouch:{},custom:[],geoF:'all'});
+const fresh=()=>({step:'door',ok:false,qi:0,ans:{},prof:null,alloc:{},optName:'',calloc:null,ctouch:[],ci:0,pick:{},ptouch:{},custom:[],geoF:'all'});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem('superinv-all')||localStorage.getItem('superinv')||'null');if(s&&s.step){S=Object.assign(fresh(),s);if(s.lang!==document.documentElement.lang)Object.assign(S,{moved:'',addmsg:'',outCat:null,og:{},open:{},cname:''})}}catch(e){}
-if(!S.seen)S.step='learn';
+if(!S.seen)S.step='door';
 const save=()=>{try{localStorage.setItem('superinv-all',JSON.stringify({...S,lang:document.documentElement.lang}))}catch(e){}};
 const $=s=>document.querySelector(s);
 const I18N={};const tr=s=>I18N[s]??s;
@@ -615,7 +616,7 @@ function setVal(P,key,v,T){P[key]=Math.max(0,Math.min(100,Math.round(+v||0)));fi
 const ptT=cat=>S.ptouch[cat]=S.ptouch[cat]||[];
 function addPick(cat,id){const P=S.pick[cat]=S.pick[cat]||{};P[id]=0;const n=Object.keys(P).length;if(n===1)P[id]=100;else{P[id]=Math.round(100/n);fill100(P,id,ptT(cat))}}
 function rmPick(cat,id){const P=S.pick[cat],T=ptT(cat);delete P[id];const i=T.indexOf(id);if(i>=0)T.splice(i,1);if(Object.keys(P).length)fill100(P,null,T)}
-function stepsBar(){const L=S.mode==='mine'&&S.step!=='intro'?[['Coussin',['cushion']],['Profil',['quiz','profile']],['Répartition',['custom']],['Titres',['cats']],['Analyse',['basket']]]:[['Coussin',['cushion']],['Profil',['quiz','profile']],['Répartition',['options','custom']],['Choix',['cats']],["Analyse",['basket']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${l[0]}</span>`).join('')}
+function stepsBar(){if(['door','light','learn'].includes(S.step)){$('#steps').innerHTML='';return}const L=S.mode==='mine'&&S.step!=='intro'?[['Coussin',['cushion']],['Profil',['quiz','profile']],['Répartition',['custom']],['Titres',['cats']],['Analyse',['basket']]]:[['Coussin',['cushion']],['Profil',['quiz','profile']],['Répartition',['options','custom']],['Choix',['cats']],["Analyse",['basket']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${l[0]}</span>`).join('')}
 
 /* Page d'explication au premier lancement : ce que veut dire « investir comme un pro ». Sources : SEC (Investor.gov), Vanguard. */
 const LEARN=[
@@ -682,11 +683,34 @@ function vLearn(){return `<h1>Investir comme un pro, c'est quoi ?</h1><p class="
 <div class="card soft" style="margin-top:14px"><h3>Ce que fait le Super Investisseur</h3><ol class="pl" style="margin-top:8px"><li>Il comprend ton profil avec quelques questions.</li><li>Il calcule ton coussin de sécurité, en dehors du portefeuille.</li><li>Il te propose des répartitions inspirées des pros, que tu ajustes.</li><li>Il analyse ton portefeuille : diversification, surexposition, contexte actuel.</li></ol></div>
 <p class="small" style="margin-top:12px">Sources : <a href="https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset" target="_blank" rel="noopener">SEC, guide de la répartition et de la diversification</a> · <a href="https://corporate.vanguard.com/content/corporatesite/us/en/corp/about-our-funds/how-we-invest/principles-for-investing-success.html" target="_blank" rel="noopener">Vanguard, principes pour bien investir</a>. Jeu pédagogique, pas un conseil en investissement.</p>
 <div class="nav"><button class="btn acc" data-act="learned">Commençons</button></div>`}
+/* Version légère : pour découvrir, sans toucher au portefeuille en cours. */
+const LT={"bk": "Retour", "cur": "€", "door": ["Bienvenue ! Tu viens pour quoi ?", "Choisis ce qui te tente. Tu pourras changer à tout moment.", "Juste découvrir", "3 petites questions, 1 minute. Argent imaginaire, zéro prise de tête.", "Faire ça sérieusement", "Un vrai travail sur ton profil, puis ton portefeuille complet et son analyse. Environ 10 minutes."], "q": [["Imagine : on t'offre {m}. C'est pour quoi ?", ["✈️", "Un voyage, dans moins de 2 ans"], ["🚗", "Un gros achat, dans 2 à 5 ans"], ["🏠", "Un beau projet, dans 5 à 10 ans"], ["🌴", "Être tranquille, dans plus de 10 ans"]], ["Un matin, tes {m} ne valent plus que {m7}. Tu fais quoi ?", ["😱", "Je vends tout, vite"], ["😬", "Je stresse, mais j'attends"], ["😌", "J'attends tranquillement"], ["🤑", "C'est les soldes : j'en rachète"]], ["On ajoute une pincée de Bitcoin ?", ["🌶️", "Oui, juste une pincée"], ["🙅", "Non merci"]]], "cnt": "Question {i}", "one": "Plus qu'une ou deux, promis.", "an": {"ultra": ["🐢", "La Tortue", "Tu avances doucement, mais sans te faire mal."], "def": ["🐿️", "L'Écureuil", "Tu mets de côté, bien à l'abri, avec un petit peu d'audace."], "mod": ["🦊", "Le Renard", "Malin : un peu de risque, un peu de sécurité."], "off": ["🦅", "L'Aigle", "Tu vois loin et les turbulences ne te font pas peur."]}, "prof": "Profil {p}", "where": "Où iraient tes {m}", "rows": {"etf": "dans plus de mille entreprises du monde entier", "oblig": "prêtés, surtout à des États, contre des intérêts", "oblig0": "prêtés à des États pour peu de temps, contre des intérêts", "or": "en or", "crypto": "en Bitcoin", "cash": "bien au calme, disponibles vite"}, "why": {"hor": "Pourquoi ? Tu as besoin de cet argent assez vite, donc on évite qu'il bouge trop.", "fear": "Pourquoi ? Les grosses baisses te stressent, donc on en met moins en bourse.", "free": "Pourquoi ? Tu as du temps et tu supportes les baisses, donc on mise surtout sur la bourse.", "mid": "Pourquoi ? Un équilibre entre ton projet et les baisses que tu supportes."}, "can": "Ça peut donner quoi ?", "bad": "Grosse crise, comme en 2008", "good": "{y} ans au rythme de 2016-2025", "nb": "Le Bitcoin est compté sans gain : trop imprévisible.", "note": "Estimations sur le passé, qui ne se répète pas forcément. 2016-2025 a été une très bonne période pour la bourse.", "lesT": "Si tu ne retiens qu'une chose", "les": {"ultra": "De l'argent dont tu as besoin bientôt doit rester calme.", "def": "Ne mets en bourse que ce que tu peux laisser dormir.", "mod": "Ne mets jamais tous tes œufs dans le même panier.", "off": "Le temps est ton meilleur ami : plus tu attends, plus tu as de chances de passer les crises."}, "redo": "Changer mes réponses", "go": "Aller plus loin", "disc": "C'est un jeu avec de l'argent imaginaire, pas un conseil en investissement.", "hT": "Juste découvrir", "hD": "3 petites questions, 1 minute, avec de l'argent imaginaire.", "hB": "C'est parti"};
+const ltM=()=>(S.cu||{}).money||LT.cur;
+function ltCalc(){const[h,f,b]=S.lt,m=ltM(),A={hor:h,perte:[1,1,2,3][f],chute:[0,1,1,2][f],cry:b===0?0:2};
+ return asP({mode:'guided',ans:A,cu:{money:m},alloc:{},pick:{},prof:null},()=>{const c=capEq(),k=S.prof=calcProf(),x=FXM[m]||FXM['€'];let a={...OPTS[k][k==='ultra'?2:0].a};
+  if(k==='mod'||k==='off'){const w=b===0&&c>40?(c===100?5:2):0;a.etf+=a.crypto-w;a.crypto=w}
+  a=capAlloc(a);a.etf+=a.actions;a.actions=0;S.alloc=a;
+  S.pick=k==='ultra'?safePick(2):{etf:{ACW:100},oblig:h<=1||c<=20?{[x[2]]:100}:{AGG:60,[x[2]]:40},or:{GLD:100},crypto:{BTC:100},cash:{[x[0]]:100}};
+  let g=0;for(const z of CATS)for(const id in S.pick[z.k]||{})g+=(a[z.k]||0)*S.pick[z.k][id]/10000*(id==='BTC'?0:avgOf(id)||0);
+  const hc=CAPS.hor[h],fc=Math.min(CAPS.perte[A.perte],CAPS.chute[A.chute]);
+  return{k,a,c,y:[2,5,10,10][h],bad:Math.round((100-stress().w)/1)*10,good:Math.round(Math.pow(1+g/100,[2,5,10,10][h])*100)*10,why:c>=70?'free':hc<=30&&hc<=fc?'hor':fc<=40&&fc<hc?'fear':'mid'}})}
+const ltV=n=>asP({ans:{},cu:{money:ltM()},alloc:{},pick:{}},()=>'<bdi style="white-space:nowrap">'+money(n)+'</bdi>');
+const ltT=s=>s.replace('{m7}',ltV(700)).replace('{m}',ltV(1000));
+function vDoor(){const D=LT.door;return `<h1>${D[0]}</h1><p class="lead">${D[1]}</p><div class="opts door"><button class="opt" data-act="dlight"><span class="em">🎈</span><span><b>${D[2]}</b><small>${D[3]}</small></span></button><button class="opt" data-act="dser"><span class="em">🎯</span><span><b>${D[4]}</b><small>${D[5]}</small></span></button></div>`}
+function vLight(){const L=S.lt=S.lt||[],n=L.length,cap2=n>=2?ltCalc().c:0;
+ if(n<2||n===2&&cap2>40){const q=LT.q[n];return `<div class="qhead"><span class="small">${LT.cnt.replace('{i}',n+1)}</span>${n===1?`<span class="small">${LT.one}</span>`:''}</div><h2>${ltT(q[0])}</h2><div class="opts door">${q.slice(1).map((o,i)=>`<button class="opt" data-act="lans" data-i="${i}"><span class="em">${o[0]}</span><span><b>${o[1]}</b></span></button>`).join('')}</div>`}
+ const r=ltCalc(),an=LT.an[r.k],R=LT.rows;
+ return `<div class="ltop"><div class="big" aria-hidden="true">${an[0]}</div><h1>${an[1]}</h1><p class="small">${LT.prof.replace('{p}',PROF[r.k].n)}${ib('profil')}</p><p class="lead" style="margin:8px auto 18px">${an[2]}</p></div>
+<div class="card"><h3>${ltT(LT.where)}</h3><div style="margin:14px 0 6px">${bar(r.a,1)}</div>${CATS.filter(c=>r.a[c.k]>0).sort((x,y)=>r.a[y.k]-r.a[x.k]).map(c=>`<div class="lrow"><em style="background:${c.c}"></em><b>${ltV(r.a[c.k]*10)}</b><span>${c.k==='oblig'&&r.k==='ultra'?R.oblig0:R[c.k]}${ib(c.k)}</span></div>`).join('')}<p style="margin:14px 0 0">${LT.why[r.why]}</p></div>
+<div class="card" style="margin-top:14px"><h3>${LT.can}</h3><div class="sub" style="margin-top:10px"><span>😖 ${LT.bad}${ib('crise')}</span><b>≈ ${ltV(r.bad)}</b><span>😀 ${LT.good.replace('{y}',r.y).replace('2 שנים ','שנתיים ')}</span><b>≈ ${ltV(r.good)}</b></div><p class="small" style="margin:10px 0 0">${LT.note}${r.a.crypto?' '+LT.nb:''}</p></div>
+<div class="card soft" style="margin-top:14px"><p class="small" style="margin:0">💡 ${LT.lesT}</p><p style="margin:4px 0 0;font-size:18px;font-weight:600">${LT.les[r.k]}</p></div>
+<p class="small" style="margin:14px 0 0">${LT.disc}</p><div class="nav"><button class="btn ghost" data-act="lredo">${LT.redo}</button><button class="btn acc" data-act="lgo">${LT.go}</button></div>`}
 function vIntro(){return `<h1>Construis ton portefeuille comme un pro</h1><p class="lead">Construis un portefeuille adapté à ton profil, ou fais analyser celui que tu as déjà. Tout se fait en pourcentages ; le montant est facultatif.</p>
 <div class="card soft">${bar({actions:30,etf:30,oblig:25,or:10,cash:5})}<p class="small" style="margin:10px 0 0">Exemple de portefeuille, profil Modéré</p></div>
 <div style="margin-top:14px">${amtCard()}</div><label class="chk"><input type="checkbox" id="ok" data-in="ok" ${S.ok?'checked':''}><span>J'ai compris : c'est un jeu pédagogique et théorique, pas un conseil en investissement.</span></label>
-${S.hstep&&!['intro','learn','ports'].includes(S.hstep)?`<div style="margin:0 0 14px"><button class="btn" data-act="resume">Reprendre mon portefeuille en cours</button></div>`:''}${S.nc?`<div class="alert" role="alert" style="margin-bottom:14px">Ton portefeuille en cours n'est pas enregistré. Touche encore pour l'effacer et en commencer un nouveau, ou reprends-le plus haut.</div>`:''}<div class="grid2"><div class="card choice"><h3>Construire mon portefeuille</h3><p class="small">Ton coussin de sécurité, quelques questions sur toi, puis 3 répartitions adaptées à ton profil et le choix de tes titres.</p><button class="btn acc" data-act="start" ${S.ok?'':'disabled'}>Commencer</button></div>
+${S.hstep&&!['intro','learn','ports','door','light'].includes(S.hstep)?`<div style="margin:0 0 14px"><button class="btn" data-act="resume">Reprendre mon portefeuille en cours</button></div>`:''}${S.nc?`<div class="alert" role="alert" style="margin-bottom:14px">Ton portefeuille en cours n'est pas enregistré. Touche encore pour l'effacer et en commencer un nouveau, ou reprends-le plus haut.</div>`:''}<div class="grid2"><div class="card choice"><h3>Construire mon portefeuille</h3><p class="small">Ton coussin de sécurité, quelques questions sur toi, puis 3 répartitions adaptées à ton profil et le choix de tes titres.</p><button class="btn acc" data-act="start" ${S.ok?'':'disabled'}>Commencer</button></div>
 <div class="card choice"><h3>Analyser mon portefeuille</h3><p class="small">Ton coussin de sécurité et quelques questions sur toi, puis ce que tu possèdes déjà. Tu obtiens une analyse adaptée à ta situation.</p><button class="btn" data-act="mine" ${S.ok?'':'disabled'}>Analyser mon portefeuille</button></div></div>
+<div class="card choice" style="margin-top:14px"><h3>🎈 ${LT.hT}</h3><p class="small">${LT.hD}</p><button class="btn ghost" data-act="dlight">${LT.hB}</button></div>
 ${ports().length?`<div class="card choice" style="margin-top:14px"><h3>Mes portefeuilles (${ports().length})</h3><p class="small">Tes portefeuilles enregistrés. Ouvre-en un pour le revoir ou le modifier.</p><button class="btn ghost" data-act="ports">Voir mes portefeuilles</button></div>`:''}${agendaHTML()}${contextHTML()}
 <div class="resetbox">${S.rdone?'<p class="small" style="margin:0 0 8px;color:var(--ok);font-weight:600">Tout a été remis à zéro.</p>':''}<button class="btn ghost" data-act="resetall">${S.rc?'Confirmer : tout effacer':'Tout réinitialiser'}</button><p class="small" style="margin:8px 0 0">${S.rc?'Appuie encore pour confirmer. Tes réponses, ton coussin et tes choix seront effacés.':'Efface tes réponses, ton coussin et tes choix pour repartir de zéro.'}</p><button class="btn ghost" style="margin-top:12px" data-act="tolearn">Relire : investir comme un pro</button></div>`}
 
@@ -1029,7 +1053,7 @@ function portAct(a,d){const L=ports(),p=L.find(x=>x.id===d.id);
   case'pimp':try{const N=readPorts($('#pimp').value),ids=new Set(N.map(x=>x.id));PMEM=L.filter(x=>!ids.has(x.id)).concat(N);savePorts();S.pimsg='ok'}catch(e){S.pimsg='ko'}break;
  }}
 
-function render(){if(S.qi>=Q.length)S.qi=Q.length-1;if(S.prof&&!PROF[S.prof])S.prof=calcProf();stepsBar();const v={learn:vLearn,intro:vIntro,quiz:vQuiz,profile:vProfil,cushion:vCushion,options:vOptions,custom:vCustom,cats:vCats,basket:vBasket,ports:vPorts}[S.step]||vIntro;const BK={ports:"Retour",quiz:S.qi?'Question précédente':'Retour au coussin de sécurité',profile:'Retour au questionnaire',options:'Retour au profil',cushion:'Retour à l\'accueil',custom:S.mode==='mine'?'Retour au profil':'Retour aux répartitions',cats:S.ci?'Catégorie précédente':(S.mode==='mine'?'Retour à la répartition':'Retour aux répartitions'),basket:S.mode==='mine'?'Retour aux titres':'Retour aux choix'}[S.step];
+function render(){if(S.qi>=Q.length)S.qi=Q.length-1;if(S.prof&&!PROF[S.prof])S.prof=calcProf();stepsBar();const v={door:vDoor,light:vLight,learn:vLearn,intro:vIntro,quiz:vQuiz,profile:vProfil,cushion:vCushion,options:vOptions,custom:vCustom,cats:vCats,basket:vBasket,ports:vPorts}[S.step]||vIntro;const BK={light:LT.bk,ports:"Retour",quiz:S.qi?'Question précédente':'Retour au coussin de sécurité',profile:'Retour au questionnaire',options:'Retour au profil',cushion:'Retour à l\'accueil',custom:S.mode==='mine'?'Retour au profil':'Retour aux répartitions',cats:S.ci?'Catégorie précédente':(S.mode==='mine'?'Retour à la répartition':'Retour aux répartitions'),basket:S.mode==='mine'?'Retour aux titres':'Retour aux choix'}[S.step];
  $('#app').innerHTML=(BK?`<button class="back" data-act="back">${BK}</button>`:'')+v();if(S.step==='cats')updSel();const pn=document.getElementById('pfn');if(pn){pn.textContent=ports().length||'';pn.parentNode.setAttribute('aria-label',"Mes portefeuilles");pn.parentNode.title="Mes portefeuilles"}}
 
 /* « Autre » : on cherche d'abord dans le catalogue, puis on tente de reconnaître le titre (nom, code, catégorie, zone, secteur). */
@@ -1073,17 +1097,22 @@ Rules: "found" false if you do not recognise it. "listed" true only if it can be
 /* Nouveau portefeuille : on garde la personne (coussin, montant), on efface le portefeuille et les réponses. */
 const unsaved=()=>{const has=CATS.some(c=>(S.alloc[c.k]||0)>0&&Object.keys(S.pick[c.k]||{}).length),p=curP();return has&&(!p||pSig(p)!==pSig(S))};
 const newP=()=>Object.assign(S,{pid:null,hstep:'',pick:{},ptouch:{},calloc:null,ctouch:[],outCat:null,alloc:{},tilt:[],og:{},wm:{},st:'',ans:{},prof:null,pforce:'',qi:0,ci:0,optKey:'',ckey:'',optName:'',moved:'',camt:{},tamt:{},cmp:''});
-function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back','home'].includes(a))S.addmsg='';const before=S.step+S.qi+'.'+S.ci,c=active()[S.ci];
+function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back','home'].includes(a))S.addmsg='';const before=S.step+S.qi+'.'+S.ci+'.'+(S.lt||[]).length,c=active()[S.ci];
  if(a!=='psave'&&a!=='pcopy')S.pmsg='';if(a!==S.nc)S.nc='';if(a!=='reset')S.rst=0;
  switch(a){
   case'ports':case'ptab':case'psave':case'pcopy':case'popen':case'pren':case'prenok':case'pdel':case'pexp':case'pimp':if(portAct(a,d))return;break;
-  case'back':{const st=S.step;if(st==='ports')S.step=S.pback&&S.pback!=='ports'?S.pback:'intro';else if(st==='quiz'){if(S.qi>0)S.qi--;else S.step='cushion'}else if(st==='profile'){S.step='quiz';S.qi=Q.length-1}else if(st==='options')S.step='profile';else if(st==='cushion')S.step='intro';else if(st==='custom')S.step=S.mode==='mine'?'profile':'options';
+  case'back':{const st=S.step;if(st==='light'){if((S.lt||[]).length)S.lt.pop();else S.step=S.lhome?'intro':'door'}else if(st==='ports')S.step=S.pback&&S.pback!=='ports'?S.pback:'intro';else if(st==='quiz'){if(S.qi>0)S.qi--;else S.step='cushion'}else if(st==='profile'){S.step='quiz';S.qi=Q.length-1}else if(st==='options')S.step='profile';else if(st==='cushion')S.step='intro';else if(st==='custom')S.step=S.mode==='mine'?'profile':'options';
    else if(st==='cats'){S.moved='';if(S.ci>0)S.ci--;else S.step=S.mode==='mine'?'custom':'options'}else if(st==='basket'){S.step='cats';S.ci=Math.max(0,active().length-1)}break}
   case'all':{const P=S.pick[c.k]=S.pick[c.k]||{},ids=allIds(c.k,d.scope),on=ids.every(id=>id in P);
    if(on)ids.forEach(id=>delete P[id]);else ids.forEach(id=>{if(!(id in P))P[id]=0});S.ptouch[c.k]=[];split(c.k);break}
-  case'resetall':if(S.rc){const ok=S.ok;S=fresh();S.ok=ok;S.rdone=1}else{S.rc=1;S.rdone=0}break;
+  case'resetall':if(S.rc){const ok=S.ok;S=fresh();S.ok=ok;S.rdone=1;S.seen=1;S.step='intro'}else{S.rc=1;S.rdone=0}break;
   case'lang':{const n=document.documentElement.lang==='he'?'fr':'he';try{localStorage.setItem('si-lang',n)}catch(e){}location.hash=n;location.reload();return}
-  case'home':{const h=S.step==='ports'?S.pback:S.step;if(h&&!['intro','learn','ports'].includes(h))S.hstep=h}S.step='intro';S.moved='';break;
+  case'home':{const h=S.step==='ports'?S.pback:S.step;if(h&&!['intro','learn','ports','door','light'].includes(h))S.hstep=h}S.step='intro';S.moved='';break;
+  case'dlight':S.lhome=S.step==='intro'?1:0;S.seen=1;S.lt=[];S.step='light';break;
+  case'dser':S.step='learn';break;
+  case'lans':S.lt=(S.lt||[]).concat(+d.i);break;
+  case'lredo':S.lt=[];break;
+  case'lgo':S.step='intro';break;
   case'learned':S.step='intro';S.seen=1;break;
   case'tolearn':S.step='learn';break;
   case'start':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.mode='guided';S.step='cushion';break;
@@ -1127,7 +1156,7 @@ function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back'
    const b=$('#copy');const box=$('#copybox'),show=ok=>{box.innerHTML=`<p class="small" style="margin:0 0 6px">${ok?'Copié. Tu peux maintenant le coller où tu veux : Notes, WhatsApp, un e-mail… Voici le texte :':'La copie automatique est bloquée ici. Appuie longuement dans le texte ci-dessous, puis « Tout sélectionner » et « Copier ».'}</p><textarea id="copytxt" readonly rows="10" style="width:100%;font:14px/1.5 inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)"></textarea>`;const t=$('#copytxt');t.value=txt;if(!ok){t.focus();t.select()}b.textContent=ok?'Copié ✓':'Texte affiché ci-dessous'};
    try{navigator.clipboard.writeText(txt).then(()=>show(true),()=>show(false))}catch(e){show(false)}return}
  }
- save();render();if(before!==S.step+S.qi+'.'+S.ci)window.scrollTo(0,0)}
+ save();render();if(before!==S.step+S.qi+'.'+S.ci+'.'+(S.lt||[]).length)window.scrollTo(0,0)}
 function next(){if(S.qi<Q.length-1)S.qi++;else{S.prof=calcProf();S.pforce='';S.step='profile'}}
 function setAlloc(a,n){S.addmsg='';S.alloc={...a};S.optName=n;S.ci=0;S.geoF='all';S.step='cats';for(const k in S.pick)if(!(S.alloc[k]>0))delete S.pick[k]}
 
@@ -1350,10 +1379,10 @@ const PROF={
  def:{n:'Defensive',d:'You value stability: about 25% stocks, half in bonds and a good cash reserve.'},
  mod:{n:'Moderate',d:'You want balance: a bit more than half in stocks, a third in bonds, a little gold.'},
  off:{n:'Aggressive',d:'You aim for growth and accept steep drops: nearly 80% stocks, the rest in bonds, gold and a little crypto.'}};
-const fresh=()=>({step:'learn',ok:false,qi:0,ans:{},prof:null,alloc:{},optName:'',calloc:null,ctouch:[],ci:0,pick:{},ptouch:{},custom:[],geoF:'all'});
+const fresh=()=>({step:'door',ok:false,qi:0,ans:{},prof:null,alloc:{},optName:'',calloc:null,ctouch:[],ci:0,pick:{},ptouch:{},custom:[],geoF:'all'});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem('superinv-all')||localStorage.getItem('superinv-en')||'null');if(s&&s.step){S=Object.assign(fresh(),s);if(s.lang!==document.documentElement.lang)Object.assign(S,{moved:'',addmsg:'',outCat:null,og:{},open:{},cname:''})}}catch(e){}
-if(!S.seen)S.step='learn';
+if(!S.seen)S.step='door';
 const save=()=>{try{localStorage.setItem('superinv-all',JSON.stringify({...S,lang:document.documentElement.lang}))}catch(e){}};
 const $=s=>document.querySelector(s);
 const I18N={"Tech": "Tech", "Communication": "Communication", "Consommation": "Consumer", "Conso. de base": "Consumer staples", "Santé": "Health care", "Finance": "Financials", "Industrie": "Industrials", "Énergie": "Energy", "Matériaux": "Materials", "Services publics": "Utilities", "Immobilier": "Real estate", "Diversifié": "Diversified", "Or": "Gold", "Métaux": "Metals", "Matières premières": "Commodities", "Agriculture": "Agriculture", "Autres": "Others"};const tr=s=>I18N[s]??s;
@@ -1492,7 +1521,7 @@ function setVal(P,key,v,T){P[key]=Math.max(0,Math.min(100,Math.round(+v||0)));fi
 const ptT=cat=>S.ptouch[cat]=S.ptouch[cat]||[];
 function addPick(cat,id){const P=S.pick[cat]=S.pick[cat]||{};P[id]=0;const n=Object.keys(P).length;if(n===1)P[id]=100;else{P[id]=Math.round(100/n);fill100(P,id,ptT(cat))}}
 function rmPick(cat,id){const P=S.pick[cat],T=ptT(cat);delete P[id];const i=T.indexOf(id);if(i>=0)T.splice(i,1);if(Object.keys(P).length)fill100(P,null,T)}
-function stepsBar(){const L=S.mode==='mine'&&S.step!=='intro'?[['Cushion',['cushion']],['Profile',['quiz','profile']],['Allocation',['custom']],['Holdings',['cats']],['Analysis',['basket']]]:[['Cushion',['cushion']],['Profile',['quiz','profile']],['Allocation',['options','custom']],['Choice',['cats']],["Analysis",['basket']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${l[0]}</span>`).join('')}
+function stepsBar(){if(['door','light','learn'].includes(S.step)){$('#steps').innerHTML='';return}const L=S.mode==='mine'&&S.step!=='intro'?[['Cushion',['cushion']],['Profile',['quiz','profile']],['Allocation',['custom']],['Holdings',['cats']],['Analysis',['basket']]]:[['Cushion',['cushion']],['Profile',['quiz','profile']],['Allocation',['options','custom']],['Choice',['cats']],["Analysis",['basket']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${l[0]}</span>`).join('')}
 
 /* Page d'explication au premier lancement : ce que veut dire « investir comme un pro ». Sources : SEC (Investor.gov), Vanguard. */
 const LEARN=[
@@ -1559,11 +1588,34 @@ function vLearn(){return `<h1>What does investing like a pro mean?</h1><p class=
 <div class="card soft" style="margin-top:14px"><h3>What the Super Investor does</h3><ol class="pl" style="margin-top:8px"><li>It understands your profile with a few questions.</li><li>It calculates your safety cushion, outside the portfolio.</li><li>It suggests allocations inspired by professionals, which you adjust.</li><li>It analyzes your portfolio: diversification, overexposure, current context.</li></ol></div>
 <p class="small" style="margin-top:12px">Sources: <a href="https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset" target="_blank" rel="noopener">SEC, guide to asset allocation and diversification</a> · <a href="https://corporate.vanguard.com/content/corporatesite/us/en/corp/about-our-funds/how-we-invest/principles-for-investing-success.html" target="_blank" rel="noopener">Vanguard, principles for investing success</a>. Educational game, not investment advice.</p>
 <div class="nav"><button class="btn acc" data-act="learned">Let’s start</button></div>`}
+/* Version légère : pour découvrir, sans toucher au portefeuille en cours. */
+const LT={"bk": "Back", "cur": "$", "door": ["Welcome! What brings you here?", "Pick what you feel like. You can change at any time.", "Just exploring", "3 quick questions, 1 minute. Imaginary money, zero headaches.", "Doing it seriously", "A real look at your profile, then your full portfolio and its analysis. About 10 minutes."], "q": [["Imagine you’re given {m}. What is it for?", ["✈️", "A trip, in less than 2 years"], ["🚗", "A big purchase, in 2 to 5 years"], ["🏠", "A great project, in 5 to 10 years"], ["🌴", "Peace of mind, in more than 10 years"]], ["One morning, your {m} is only worth {m7}. What do you do?", ["😱", "Sell everything, fast"], ["😬", "I’m stressed, but I wait"], ["😌", "I wait calmly"], ["🤑", "It’s on sale: I buy more"]], ["Shall we add a pinch of Bitcoin?", ["🌶️", "Yes, just a pinch"], ["🙅", "No thanks"]]], "cnt": "Question {i}", "one": "Just one or two more, promise.", "an": {"ultra": ["🐢", "The Turtle", "You move slowly, but without getting hurt."], "def": ["🐿️", "The Squirrel", "You stash things safely, with a touch of daring."], "mod": ["🦊", "The Fox", "Clever: a bit of risk, a bit of safety."], "off": ["🦅", "The Eagle", "You look far ahead and turbulence doesn’t scare you."]}, "prof": "{p} profile", "where": "Where your {m} would go", "rows": {"etf": "in more than a thousand companies around the world", "oblig": "lent, mostly to governments, in exchange for interest", "oblig0": "lent to governments for a short time, in exchange for interest", "or": "in gold", "crypto": "in Bitcoin", "cash": "kept calm and quickly available"}, "why": {"hor": "Why? You need this money fairly soon, so we avoid big swings.", "fear": "Why? Big drops stress you out, so less goes into the stock market.", "free": "Why? You have time and can handle drops, so most of it goes into the stock market.", "mid": "Why? A balance between your project and the drops you can handle."}, "can": "What could happen?", "bad": "Big crisis, like 2008", "good": "{y} years at the 2016–2025 pace", "nb": "Bitcoin is counted with no gain: too unpredictable.", "note": "Estimates based on the past, which may not repeat itself. 2016–2025 was a very good period for stocks.", "lesT": "If you remember just one thing", "les": {"ultra": "Money you need soon should stay calm.", "def": "Only put in the stock market what you can leave alone.", "mod": "Never put all your eggs in one basket.", "off": "Time is your best friend: the longer you wait, the better your chances of getting through crises."}, "redo": "Change my answers", "go": "Go further", "disc": "This is a game with imaginary money, not investment advice.", "hT": "Just exploring", "hD": "3 quick questions, 1 minute, with imaginary money.", "hB": "Let’s go"};
+const ltM=()=>(S.cu||{}).money||LT.cur;
+function ltCalc(){const[h,f,b]=S.lt,m=ltM(),A={hor:h,perte:[1,1,2,3][f],chute:[0,1,1,2][f],cry:b===0?0:2};
+ return asP({mode:'guided',ans:A,cu:{money:m},alloc:{},pick:{},prof:null},()=>{const c=capEq(),k=S.prof=calcProf(),x=FXM[m]||FXM['€'];let a={...OPTS[k][k==='ultra'?2:0].a};
+  if(k==='mod'||k==='off'){const w=b===0&&c>40?(c===100?5:2):0;a.etf+=a.crypto-w;a.crypto=w}
+  a=capAlloc(a);a.etf+=a.actions;a.actions=0;S.alloc=a;
+  S.pick=k==='ultra'?safePick(2):{etf:{ACW:100},oblig:h<=1||c<=20?{[x[2]]:100}:{AGG:60,[x[2]]:40},or:{GLD:100},crypto:{BTC:100},cash:{[x[0]]:100}};
+  let g=0;for(const z of CATS)for(const id in S.pick[z.k]||{})g+=(a[z.k]||0)*S.pick[z.k][id]/10000*(id==='BTC'?0:avgOf(id)||0);
+  const hc=CAPS.hor[h],fc=Math.min(CAPS.perte[A.perte],CAPS.chute[A.chute]);
+  return{k,a,c,y:[2,5,10,10][h],bad:Math.round((100-stress().w)/1)*10,good:Math.round(Math.pow(1+g/100,[2,5,10,10][h])*100)*10,why:c>=70?'free':hc<=30&&hc<=fc?'hor':fc<=40&&fc<hc?'fear':'mid'}})}
+const ltV=n=>asP({ans:{},cu:{money:ltM()},alloc:{},pick:{}},()=>'<bdi style="white-space:nowrap">'+money(n)+'</bdi>');
+const ltT=s=>s.replace('{m7}',ltV(700)).replace('{m}',ltV(1000));
+function vDoor(){const D=LT.door;return `<h1>${D[0]}</h1><p class="lead">${D[1]}</p><div class="opts door"><button class="opt" data-act="dlight"><span class="em">🎈</span><span><b>${D[2]}</b><small>${D[3]}</small></span></button><button class="opt" data-act="dser"><span class="em">🎯</span><span><b>${D[4]}</b><small>${D[5]}</small></span></button></div>`}
+function vLight(){const L=S.lt=S.lt||[],n=L.length,cap2=n>=2?ltCalc().c:0;
+ if(n<2||n===2&&cap2>40){const q=LT.q[n];return `<div class="qhead"><span class="small">${LT.cnt.replace('{i}',n+1)}</span>${n===1?`<span class="small">${LT.one}</span>`:''}</div><h2>${ltT(q[0])}</h2><div class="opts door">${q.slice(1).map((o,i)=>`<button class="opt" data-act="lans" data-i="${i}"><span class="em">${o[0]}</span><span><b>${o[1]}</b></span></button>`).join('')}</div>`}
+ const r=ltCalc(),an=LT.an[r.k],R=LT.rows;
+ return `<div class="ltop"><div class="big" aria-hidden="true">${an[0]}</div><h1>${an[1]}</h1><p class="small">${LT.prof.replace('{p}',PROF[r.k].n)}${ib('profil')}</p><p class="lead" style="margin:8px auto 18px">${an[2]}</p></div>
+<div class="card"><h3>${ltT(LT.where)}</h3><div style="margin:14px 0 6px">${bar(r.a,1)}</div>${CATS.filter(c=>r.a[c.k]>0).sort((x,y)=>r.a[y.k]-r.a[x.k]).map(c=>`<div class="lrow"><em style="background:${c.c}"></em><b>${ltV(r.a[c.k]*10)}</b><span>${c.k==='oblig'&&r.k==='ultra'?R.oblig0:R[c.k]}${ib(c.k)}</span></div>`).join('')}<p style="margin:14px 0 0">${LT.why[r.why]}</p></div>
+<div class="card" style="margin-top:14px"><h3>${LT.can}</h3><div class="sub" style="margin-top:10px"><span>😖 ${LT.bad}${ib('crise')}</span><b>≈ ${ltV(r.bad)}</b><span>😀 ${LT.good.replace('{y}',r.y).replace('2 שנים ','שנתיים ')}</span><b>≈ ${ltV(r.good)}</b></div><p class="small" style="margin:10px 0 0">${LT.note}${r.a.crypto?' '+LT.nb:''}</p></div>
+<div class="card soft" style="margin-top:14px"><p class="small" style="margin:0">💡 ${LT.lesT}</p><p style="margin:4px 0 0;font-size:18px;font-weight:600">${LT.les[r.k]}</p></div>
+<p class="small" style="margin:14px 0 0">${LT.disc}</p><div class="nav"><button class="btn ghost" data-act="lredo">${LT.redo}</button><button class="btn acc" data-act="lgo">${LT.go}</button></div>`}
 function vIntro(){return `<h1>Build your portfolio like a pro</h1><p class="lead">Build a portfolio that fits your profile, or get an analysis of the one you already have. Everything is in percentages; the amount is optional.</p>
 <div class="card soft">${bar({actions:30,etf:30,oblig:25,or:10,cash:5})}<p class="small" style="margin:10px 0 0">Example portfolio, Moderate profile</p></div>
 <div style="margin-top:14px">${amtCard()}</div><label class="chk"><input type="checkbox" id="ok" data-in="ok" ${S.ok?'checked':''}><span>I understand: this is an educational, theoretical game, not investment advice.</span></label>
-${S.hstep&&!['intro','learn','ports'].includes(S.hstep)?`<div style="margin:0 0 14px"><button class="btn" data-act="resume">Resume my portfolio in progress</button></div>`:''}${S.nc?`<div class="alert" role="alert" style="margin-bottom:14px">Your portfolio in progress isn't saved. Tap again to erase it and start a new one, or resume it above.</div>`:''}<div class="grid2"><div class="card choice"><h3>Build my portfolio</h3><p class="small">Your safety cushion, a few questions about you, then 3 allocations that fit your profile and the choice of your holdings.</p><button class="btn acc" data-act="start" ${S.ok?'':'disabled'}>Start</button></div>
+${S.hstep&&!['intro','learn','ports','door','light'].includes(S.hstep)?`<div style="margin:0 0 14px"><button class="btn" data-act="resume">Resume my portfolio in progress</button></div>`:''}${S.nc?`<div class="alert" role="alert" style="margin-bottom:14px">Your portfolio in progress isn't saved. Tap again to erase it and start a new one, or resume it above.</div>`:''}<div class="grid2"><div class="card choice"><h3>Build my portfolio</h3><p class="small">Your safety cushion, a few questions about you, then 3 allocations that fit your profile and the choice of your holdings.</p><button class="btn acc" data-act="start" ${S.ok?'':'disabled'}>Start</button></div>
 <div class="card choice"><h3>Analyze my portfolio</h3><p class="small">Your safety cushion and a few questions about you, then what you already own. You get an analysis suited to your situation.</p><button class="btn" data-act="mine" ${S.ok?'':'disabled'}>Analyze my portfolio</button></div></div>
+<div class="card choice" style="margin-top:14px"><h3>🎈 ${LT.hT}</h3><p class="small">${LT.hD}</p><button class="btn ghost" data-act="dlight">${LT.hB}</button></div>
 ${ports().length?`<div class="card choice" style="margin-top:14px"><h3>My portfolios (${ports().length})</h3><p class="small">Your saved portfolios. Open one to review or change it.</p><button class="btn ghost" data-act="ports">See my portfolios</button></div>`:''}${agendaHTML()}${contextHTML()}
 <div class="resetbox">${S.rdone?'<p class="small" style="margin:0 0 8px;color:var(--ok);font-weight:600">Everything has been reset.</p>':''}<button class="btn ghost" data-act="resetall">${S.rc?'Confirm: erase everything':'Reset everything'}</button><p class="small" style="margin:8px 0 0">${S.rc?'Tap again to confirm. Your answers, cushion and choices will be erased.':'Erases your answers, cushion and choices to start from scratch.'}</p><button class="btn ghost" style="margin-top:12px" data-act="tolearn">Reread: investing like a pro</button></div>`}
 
@@ -1906,7 +1958,7 @@ function portAct(a,d){const L=ports(),p=L.find(x=>x.id===d.id);
   case'pimp':try{const N=readPorts($('#pimp').value),ids=new Set(N.map(x=>x.id));PMEM=L.filter(x=>!ids.has(x.id)).concat(N);savePorts();S.pimsg='ok'}catch(e){S.pimsg='ko'}break;
  }}
 
-function render(){if(S.qi>=Q.length)S.qi=Q.length-1;if(S.prof&&!PROF[S.prof])S.prof=calcProf();stepsBar();const v={learn:vLearn,intro:vIntro,quiz:vQuiz,profile:vProfil,cushion:vCushion,options:vOptions,custom:vCustom,cats:vCats,basket:vBasket,ports:vPorts}[S.step]||vIntro;const BK={ports:"Back",quiz:S.qi?'Previous question':'Back to the safety cushion',profile:'Back to the questionnaire',options:'Back to profile',cushion:'Back to home',custom:S.mode==='mine'?'Back to profile':'Back to allocations',cats:S.ci?'Previous category':(S.mode==='mine'?'Back to allocation':'Back to allocations'),basket:S.mode==='mine'?'Back to holdings':'Back to choices'}[S.step];
+function render(){if(S.qi>=Q.length)S.qi=Q.length-1;if(S.prof&&!PROF[S.prof])S.prof=calcProf();stepsBar();const v={door:vDoor,light:vLight,learn:vLearn,intro:vIntro,quiz:vQuiz,profile:vProfil,cushion:vCushion,options:vOptions,custom:vCustom,cats:vCats,basket:vBasket,ports:vPorts}[S.step]||vIntro;const BK={light:LT.bk,ports:"Back",quiz:S.qi?'Previous question':'Back to the safety cushion',profile:'Back to the questionnaire',options:'Back to profile',cushion:'Back to home',custom:S.mode==='mine'?'Back to profile':'Back to allocations',cats:S.ci?'Previous category':(S.mode==='mine'?'Back to allocation':'Back to allocations'),basket:S.mode==='mine'?'Back to holdings':'Back to choices'}[S.step];
  $('#app').innerHTML=(BK?`<button class="back" data-act="back">${BK}</button>`:'')+v();if(S.step==='cats')updSel();const pn=document.getElementById('pfn');if(pn){pn.textContent=ports().length||'';pn.parentNode.setAttribute('aria-label',"My portfolios");pn.parentNode.title="My portfolios"}}
 
 /* « Autre » : on cherche d'abord dans le catalogue, puis on tente de reconnaître le titre (nom, code, catégorie, zone, secteur). */
@@ -1950,17 +2002,22 @@ Rules: "found" false if you do not recognise it. "listed" true only if it can be
 /* Nouveau portefeuille : on garde la personne (coussin, montant), on efface le portefeuille et les réponses. */
 const unsaved=()=>{const has=CATS.some(c=>(S.alloc[c.k]||0)>0&&Object.keys(S.pick[c.k]||{}).length),p=curP();return has&&(!p||pSig(p)!==pSig(S))};
 const newP=()=>Object.assign(S,{pid:null,hstep:'',pick:{},ptouch:{},calloc:null,ctouch:[],outCat:null,alloc:{},tilt:[],og:{},wm:{},st:'',ans:{},prof:null,pforce:'',qi:0,ci:0,optKey:'',ckey:'',optName:'',moved:'',camt:{},tamt:{},cmp:''});
-function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back','home'].includes(a))S.addmsg='';const before=S.step+S.qi+'.'+S.ci,c=active()[S.ci];
+function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back','home'].includes(a))S.addmsg='';const before=S.step+S.qi+'.'+S.ci+'.'+(S.lt||[]).length,c=active()[S.ci];
  if(a!=='psave'&&a!=='pcopy')S.pmsg='';if(a!==S.nc)S.nc='';if(a!=='reset')S.rst=0;
  switch(a){
   case'ports':case'ptab':case'psave':case'pcopy':case'popen':case'pren':case'prenok':case'pdel':case'pexp':case'pimp':if(portAct(a,d))return;break;
-  case'back':{const st=S.step;if(st==='ports')S.step=S.pback&&S.pback!=='ports'?S.pback:'intro';else if(st==='quiz'){if(S.qi>0)S.qi--;else S.step='cushion'}else if(st==='profile'){S.step='quiz';S.qi=Q.length-1}else if(st==='options')S.step='profile';else if(st==='cushion')S.step='intro';else if(st==='custom')S.step=S.mode==='mine'?'profile':'options';
+  case'back':{const st=S.step;if(st==='light'){if((S.lt||[]).length)S.lt.pop();else S.step=S.lhome?'intro':'door'}else if(st==='ports')S.step=S.pback&&S.pback!=='ports'?S.pback:'intro';else if(st==='quiz'){if(S.qi>0)S.qi--;else S.step='cushion'}else if(st==='profile'){S.step='quiz';S.qi=Q.length-1}else if(st==='options')S.step='profile';else if(st==='cushion')S.step='intro';else if(st==='custom')S.step=S.mode==='mine'?'profile':'options';
    else if(st==='cats'){S.moved='';if(S.ci>0)S.ci--;else S.step=S.mode==='mine'?'custom':'options'}else if(st==='basket'){S.step='cats';S.ci=Math.max(0,active().length-1)}break}
   case'all':{const P=S.pick[c.k]=S.pick[c.k]||{},ids=allIds(c.k,d.scope),on=ids.every(id=>id in P);
    if(on)ids.forEach(id=>delete P[id]);else ids.forEach(id=>{if(!(id in P))P[id]=0});S.ptouch[c.k]=[];split(c.k);break}
-  case'resetall':if(S.rc){const ok=S.ok;S=fresh();S.ok=ok;S.rdone=1}else{S.rc=1;S.rdone=0}break;
+  case'resetall':if(S.rc){const ok=S.ok;S=fresh();S.ok=ok;S.rdone=1;S.seen=1;S.step='intro'}else{S.rc=1;S.rdone=0}break;
   case'lang':{const n=document.documentElement.lang==='he'?'fr':'he';try{localStorage.setItem('si-lang',n)}catch(e){}location.hash=n;location.reload();return}
-  case'home':{const h=S.step==='ports'?S.pback:S.step;if(h&&!['intro','learn','ports'].includes(h))S.hstep=h}S.step='intro';S.moved='';break;
+  case'home':{const h=S.step==='ports'?S.pback:S.step;if(h&&!['intro','learn','ports','door','light'].includes(h))S.hstep=h}S.step='intro';S.moved='';break;
+  case'dlight':S.lhome=S.step==='intro'?1:0;S.seen=1;S.lt=[];S.step='light';break;
+  case'dser':S.step='learn';break;
+  case'lans':S.lt=(S.lt||[]).concat(+d.i);break;
+  case'lredo':S.lt=[];break;
+  case'lgo':S.step='intro';break;
   case'learned':S.step='intro';S.seen=1;break;
   case'tolearn':S.step='learn';break;
   case'start':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.mode='guided';S.step='cushion';break;
@@ -2004,7 +2061,7 @@ function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back'
    const b=$('#copy');const box=$('#copybox'),show=ok=>{box.innerHTML=`<p class="small" style="margin:0 0 6px">${ok?'Copied. You can now paste it wherever you want: Notes, WhatsApp, an email… Here is the text:':'Automatic copying is blocked here. Long-press the text below, then “Select all” and “Copy”.'}</p><textarea id="copytxt" readonly rows="10" style="width:100%;font:14px/1.5 inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)"></textarea>`;const t=$('#copytxt');t.value=txt;if(!ok){t.focus();t.select()}b.textContent=ok?'Copied ✓':'Text shown below'};
    try{navigator.clipboard.writeText(txt).then(()=>show(true),()=>show(false))}catch(e){show(false)}return}
  }
- save();render();if(before!==S.step+S.qi+'.'+S.ci)window.scrollTo(0,0)}
+ save();render();if(before!==S.step+S.qi+'.'+S.ci+'.'+(S.lt||[]).length)window.scrollTo(0,0)}
 function next(){if(S.qi<Q.length-1)S.qi++;else{S.prof=calcProf();S.pforce='';S.step='profile'}}
 function setAlloc(a,n){S.addmsg='';S.alloc={...a};S.optName=n;S.ci=0;S.geoF='all';S.step='cats';for(const k in S.pick)if(!(S.alloc[k]>0))delete S.pick[k]}
 
@@ -2227,10 +2284,10 @@ const PROF={
  def:{n:'סולידי',d:'העדיפות ליציבות: כ־25% מניות, חצי באג״ח ועתודת מזומן טובה.'},
  mod:{n:'מאוזן',d:'המטרה: איזון: קצת יותר ממחצית במניות, שליש באג״ח, מעט זהב.'},
  off:{n:'אגרסיבי',d:'המטרה: צמיחה, עם נכונות לירידות חדות: כמעט 80% מניות, והשאר אג״ח, זהב ומעט קריפטו.'}};
-const fresh=()=>({step:'learn',ok:false,qi:0,ans:{},prof:null,alloc:{},optName:'',calloc:null,ctouch:[],ci:0,pick:{},ptouch:{},custom:[],geoF:'all'});
+const fresh=()=>({step:'door',ok:false,qi:0,ans:{},prof:null,alloc:{},optName:'',calloc:null,ctouch:[],ci:0,pick:{},ptouch:{},custom:[],geoF:'all'});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem('superinv-all')||localStorage.getItem('superinv-he')||'null');if(s&&s.step){S=Object.assign(fresh(),s);if(s.lang!==document.documentElement.lang)Object.assign(S,{moved:'',addmsg:'',outCat:null,og:{},open:{},cname:''})}}catch(e){}
-if(!S.seen)S.step='learn';
+if(!S.seen)S.step='door';
 const save=()=>{try{localStorage.setItem('superinv-all',JSON.stringify({...S,lang:document.documentElement.lang}))}catch(e){}};
 const $=s=>document.querySelector(s);
 const I18N={"Tech": "טכנולוגיה", "Communication": "תקשורת", "Consommation": "צריכה", "Conso. de base": "צריכה בסיסית", "Santé": "בריאות", "Finance": "פיננסים", "Industrie": "תעשייה", "Énergie": "אנרגיה", "Matériaux": "חומרים", "Services publics": "תשתיות", "Immobilier": "נדל״ן", "Diversifié": "מגוון", "Or": "זהב", "Métaux": "מתכות", "Matières premières": "סחורות", "Agriculture": "חקלאות", "Autres": "אחרים"};const tr=s=>I18N[s]??s;
@@ -2369,7 +2426,7 @@ function setVal(P,key,v,T){P[key]=Math.max(0,Math.min(100,Math.round(+v||0)));fi
 const ptT=cat=>S.ptouch[cat]=S.ptouch[cat]||[];
 function addPick(cat,id){const P=S.pick[cat]=S.pick[cat]||{};P[id]=0;const n=Object.keys(P).length;if(n===1)P[id]=100;else{P[id]=Math.round(100/n);fill100(P,id,ptT(cat))}}
 function rmPick(cat,id){const P=S.pick[cat],T=ptT(cat);delete P[id];const i=T.indexOf(id);if(i>=0)T.splice(i,1);if(Object.keys(P).length)fill100(P,null,T)}
-function stepsBar(){const L=S.mode==='mine'&&S.step!=='intro'?[['כרית ביטחון',['cushion']],['פרופיל',['quiz','profile']],['חלוקה',['custom']],['ניירות',['cats']],['ניתוח',['basket']]]:[['כרית ביטחון',['cushion']],['פרופיל',['quiz','profile']],['חלוקה',['options','custom']],['בחירה',['cats']],["ניתוח",['basket']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${l[0]}</span>`).join('')}
+function stepsBar(){if(['door','light','learn'].includes(S.step)){$('#steps').innerHTML='';return}const L=S.mode==='mine'&&S.step!=='intro'?[['כרית ביטחון',['cushion']],['פרופיל',['quiz','profile']],['חלוקה',['custom']],['ניירות',['cats']],['ניתוח',['basket']]]:[['כרית ביטחון',['cushion']],['פרופיל',['quiz','profile']],['חלוקה',['options','custom']],['בחירה',['cats']],["ניתוח",['basket']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${l[0]}</span>`).join('')}
 
 /* Page d'explication au premier lancement : ce que veut dire « investir comme un pro ». Sources : SEC (Investor.gov), Vanguard. */
 const LEARN=[
@@ -2436,11 +2493,34 @@ function vLearn(){return `<h1>מה זה להשקיע כמו מקצוען?</h1><p
 <div class="card soft" style="margin-top:14px"><h3>מה הסופר אינבסטור עושה</h3><ol class="pl" style="margin-top:8px"><li>מבין את הפרופיל שלך בעזרת כמה שאלות.</li><li>מחשב את כרית הביטחון שלך, מחוץ לתיק.</li><li>מציע לך חלוקות בהשראת אנשי המקצוע, שאפשר לכוונן.</li><li>מנתח את התיק שלך: פיזור, חשיפת יתר, המצב הנוכחי.</li></ol></div>
 <p class="small" style="margin-top:12px">מקורות: <a href="https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset" target="_blank" rel="noopener">SEC, מדריך לחלוקה ולפיזור</a> · <a href="https://corporate.vanguard.com/content/corporatesite/us/en/corp/about-our-funds/how-we-invest/principles-for-investing-success.html" target="_blank" rel="noopener">Vanguard, עקרונות להשקעה נכונה</a>. משחק לימודי, לא ייעוץ השקעות.</p>
 <div class="nav"><button class="btn acc" data-act="learned">בואו נתחיל</button></div>`}
+/* Version légère : pour découvrir, sans toucher au portefeuille en cours. */
+const LT={"bk": "חזרה", "cur": "₪", "door": ["ברוכים הבאים! מה מביא אותך לכאן?", "אפשר לבחור מה שמתאים, ולשנות בכל רגע.", "רק לגלות", "3 שאלות קצרות, דקה אחת. כסף דמיוני, בלי כאב ראש.", "לעשות את זה ברצינות", "היכרות אמיתית עם הפרופיל שלך, ואז תיק השקעות מלא והניתוח שלו. בערך 10 דקות."], "q": [["קיבלת במתנה {m}. למה הכסף מיועד?", ["✈️", "טיול, בעוד פחות משנתיים"], ["🚗", "קנייה גדולה, בעוד 2 עד 5 שנים"], ["🏠", "פרויקט יפה, בעוד 5 עד 10 שנים"], ["🌴", "שקט נפשי, בעוד יותר מ־10 שנים"]], ["בוקר אחד, מתוך {m} נשארו רק {m7}. מה עושים?", ["😱", "למכור הכול, מהר"], ["😬", "לחוץ לי, אבל לחכות"], ["😌", "לחכות ברוגע"], ["🤑", "יש מבצע: לקנות עוד"]], ["להוסיף קורט ביטקוין?", ["🌶️", "כן, רק קורט"], ["🙅", "לא תודה"]]], "cnt": "שאלה {i}", "one": "עוד אחת או שתיים, מבטיחים.", "an": {"ultra": ["🐢", "הצב", "לאט לאט, ובלי להיפגע."], "def": ["🐿️", "הסנאי", "לשמור בצד במקום בטוח, עם קצת תעוזה."], "mod": ["🦊", "השועל", "חכם: קצת סיכון, קצת ביטחון."], "off": ["🦅", "הנשר", "מבט רחוק, בלי פחד מטלטלות."]}, "prof": "פרופיל {p}", "where": "לאן ילכו {m}", "rows": {"etf": "ביותר מאלף חברות מכל העולם", "oblig": "בהלוואה, בעיקר למדינות, תמורת ריבית", "oblig0": "בהלוואה קצרה למדינות, תמורת ריבית", "or": "בזהב", "crypto": "בביטקוין", "cash": "במקום רגוע, זמינים במהירות"}, "why": {"hor": "למה? הכסף נדרש די בקרוב, ולכן עדיף שלא יזוז יותר מדי.", "fear": "למה? ירידות גדולות מלחיצות אותך, ולכן פחות כסף הולך לבורסה.", "free": "למה? יש זמן, וירידות הן לא בעיה, ולכן רוב הכסף הולך לבורסה.", "mid": "למה? איזון בין הפרויקט שלך לבין הירידות שאפשר לספוג."}, "can": "מה יכול לקרות?", "bad": "משבר גדול, כמו ב־2008", "good": "{y} שנים בקצב של 2016–2025", "nb": "הביטקוין מחושב בלי רווח: קשה מדי לחזות אותו.", "note": "הערכות לפי העבר, שלא בהכרח יחזור. השנים 2016–2025 היו תקופה טובה מאוד לבורסה.", "lesT": "אם זוכרים רק דבר אחד", "les": {"ultra": "כסף שנדרש בקרוב צריך להישאר רגוע.", "def": "בבורסה שמים רק כסף שאפשר להשאיר בצד.", "mod": "לא שמים את כל הביצים בסל אחד.", "off": "הזמן הוא החבר הכי טוב: ככל שמחכים יותר, כך גדל הסיכוי לעבור משברים."}, "redo": "לשנות את התשובות", "go": "להמשיך הלאה", "disc": "זה משחק עם כסף דמיוני, לא ייעוץ השקעות.", "hT": "רק לגלות", "hD": "3 שאלות קצרות, דקה אחת, עם כסף דמיוני.", "hB": "קדימה"};
+const ltM=()=>(S.cu||{}).money||LT.cur;
+function ltCalc(){const[h,f,b]=S.lt,m=ltM(),A={hor:h,perte:[1,1,2,3][f],chute:[0,1,1,2][f],cry:b===0?0:2};
+ return asP({mode:'guided',ans:A,cu:{money:m},alloc:{},pick:{},prof:null},()=>{const c=capEq(),k=S.prof=calcProf(),x=FXM[m]||FXM['€'];let a={...OPTS[k][k==='ultra'?2:0].a};
+  if(k==='mod'||k==='off'){const w=b===0&&c>40?(c===100?5:2):0;a.etf+=a.crypto-w;a.crypto=w}
+  a=capAlloc(a);a.etf+=a.actions;a.actions=0;S.alloc=a;
+  S.pick=k==='ultra'?safePick(2):{etf:{ACW:100},oblig:h<=1||c<=20?{[x[2]]:100}:{AGG:60,[x[2]]:40},or:{GLD:100},crypto:{BTC:100},cash:{[x[0]]:100}};
+  let g=0;for(const z of CATS)for(const id in S.pick[z.k]||{})g+=(a[z.k]||0)*S.pick[z.k][id]/10000*(id==='BTC'?0:avgOf(id)||0);
+  const hc=CAPS.hor[h],fc=Math.min(CAPS.perte[A.perte],CAPS.chute[A.chute]);
+  return{k,a,c,y:[2,5,10,10][h],bad:Math.round((100-stress().w)/1)*10,good:Math.round(Math.pow(1+g/100,[2,5,10,10][h])*100)*10,why:c>=70?'free':hc<=30&&hc<=fc?'hor':fc<=40&&fc<hc?'fear':'mid'}})}
+const ltV=n=>asP({ans:{},cu:{money:ltM()},alloc:{},pick:{}},()=>'<bdi style="white-space:nowrap">'+money(n)+'</bdi>');
+const ltT=s=>s.replace('{m7}',ltV(700)).replace('{m}',ltV(1000));
+function vDoor(){const D=LT.door;return `<h1>${D[0]}</h1><p class="lead">${D[1]}</p><div class="opts door"><button class="opt" data-act="dlight"><span class="em">🎈</span><span><b>${D[2]}</b><small>${D[3]}</small></span></button><button class="opt" data-act="dser"><span class="em">🎯</span><span><b>${D[4]}</b><small>${D[5]}</small></span></button></div>`}
+function vLight(){const L=S.lt=S.lt||[],n=L.length,cap2=n>=2?ltCalc().c:0;
+ if(n<2||n===2&&cap2>40){const q=LT.q[n];return `<div class="qhead"><span class="small">${LT.cnt.replace('{i}',n+1)}</span>${n===1?`<span class="small">${LT.one}</span>`:''}</div><h2>${ltT(q[0])}</h2><div class="opts door">${q.slice(1).map((o,i)=>`<button class="opt" data-act="lans" data-i="${i}"><span class="em">${o[0]}</span><span><b>${o[1]}</b></span></button>`).join('')}</div>`}
+ const r=ltCalc(),an=LT.an[r.k],R=LT.rows;
+ return `<div class="ltop"><div class="big" aria-hidden="true">${an[0]}</div><h1>${an[1]}</h1><p class="small">${LT.prof.replace('{p}',PROF[r.k].n)}${ib('profil')}</p><p class="lead" style="margin:8px auto 18px">${an[2]}</p></div>
+<div class="card"><h3>${ltT(LT.where)}</h3><div style="margin:14px 0 6px">${bar(r.a,1)}</div>${CATS.filter(c=>r.a[c.k]>0).sort((x,y)=>r.a[y.k]-r.a[x.k]).map(c=>`<div class="lrow"><em style="background:${c.c}"></em><b>${ltV(r.a[c.k]*10)}</b><span>${c.k==='oblig'&&r.k==='ultra'?R.oblig0:R[c.k]}${ib(c.k)}</span></div>`).join('')}<p style="margin:14px 0 0">${LT.why[r.why]}</p></div>
+<div class="card" style="margin-top:14px"><h3>${LT.can}</h3><div class="sub" style="margin-top:10px"><span>😖 ${LT.bad}${ib('crise')}</span><b>≈ ${ltV(r.bad)}</b><span>😀 ${LT.good.replace('{y}',r.y).replace('2 שנים ','שנתיים ')}</span><b>≈ ${ltV(r.good)}</b></div><p class="small" style="margin:10px 0 0">${LT.note}${r.a.crypto?' '+LT.nb:''}</p></div>
+<div class="card soft" style="margin-top:14px"><p class="small" style="margin:0">💡 ${LT.lesT}</p><p style="margin:4px 0 0;font-size:18px;font-weight:600">${LT.les[r.k]}</p></div>
+<p class="small" style="margin:14px 0 0">${LT.disc}</p><div class="nav"><button class="btn ghost" data-act="lredo">${LT.redo}</button><button class="btn acc" data-act="lgo">${LT.go}</button></div>`}
 function vIntro(){return `<h1>לבנות תיק השקעות כמו המקצוענים</h1><p class="lead">אפשר לבנות תיק השקעות שמתאים לפרופיל שלך, או לקבל ניתוח של התיק שכבר יש לך. הכול באחוזים; הסכום לא חובה.</p>
 <div class="card soft">${bar({actions:30,etf:30,oblig:25,or:10,cash:5})}<p class="small" style="margin:10px 0 0">דוגמה לתיק השקעות, פרופיל מאוזן</p></div>
 <div style="margin-top:14px">${amtCard()}</div><label class="chk"><input type="checkbox" id="ok" data-in="ok" ${S.ok?'checked':''}><span>הבנתי: זה משחק לימודי ותיאורטי, לא ייעוץ השקעות.</span></label>
-${S.hstep&&!['intro','learn','ports'].includes(S.hstep)?`<div style="margin:0 0 14px"><button class="btn" data-act="resume">להמשיך את התיק שבתהליך</button></div>`:''}${S.nc?`<div class="alert" role="alert" style="margin-bottom:14px">התיק שבתהליך לא נשמר. לחיצה נוספת תמחק אותו ותתחיל תיק חדש, או שאפשר להמשיך אותו למעלה.</div>`:''}<div class="grid2"><div class="card choice"><h3>לבנות את תיק ההשקעות שלי</h3><p class="small">כרית הביטחון שלך, כמה שאלות עליך, ואז 3 חלוקות שמתאימות לפרופיל שלך ובחירת הניירות.</p><button class="btn acc" data-act="start" ${S.ok?'':'disabled'}>להתחיל</button></div>
+${S.hstep&&!['intro','learn','ports','door','light'].includes(S.hstep)?`<div style="margin:0 0 14px"><button class="btn" data-act="resume">להמשיך את התיק שבתהליך</button></div>`:''}${S.nc?`<div class="alert" role="alert" style="margin-bottom:14px">התיק שבתהליך לא נשמר. לחיצה נוספת תמחק אותו ותתחיל תיק חדש, או שאפשר להמשיך אותו למעלה.</div>`:''}<div class="grid2"><div class="card choice"><h3>לבנות את תיק ההשקעות שלי</h3><p class="small">כרית הביטחון שלך, כמה שאלות עליך, ואז 3 חלוקות שמתאימות לפרופיל שלך ובחירת הניירות.</p><button class="btn acc" data-act="start" ${S.ok?'':'disabled'}>להתחיל</button></div>
 <div class="card choice"><h3>לנתח את תיק ההשקעות שלי</h3><p class="small">כרית הביטחון שלך וכמה שאלות עליך, ואז מה שכבר יש לך. בסוף: ניתוח שמתאים למצב שלך.</p><button class="btn" data-act="mine" ${S.ok?'':'disabled'}>לנתח את תיק ההשקעות שלי</button></div></div>
+<div class="card choice" style="margin-top:14px"><h3>🎈 ${LT.hT}</h3><p class="small">${LT.hD}</p><button class="btn ghost" data-act="dlight">${LT.hB}</button></div>
 ${ports().length?`<div class="card choice" style="margin-top:14px"><h3>התיקים שלי (${ports().length})</h3><p class="small">התיקים ששמרת. אפשר לפתוח תיק כדי לראות או לשנות אותו.</p><button class="btn ghost" data-act="ports">לתיקים שלי</button></div>`:''}${agendaHTML()}${contextHTML()}
 <div class="resetbox">${S.rdone?'<p class="small" style="margin:0 0 8px;color:var(--ok);font-weight:600">הכול אופס.</p>':''}<button class="btn ghost" data-act="resetall">${S.rc?'לאשר: למחוק הכול':'איפוס מלא'}</button><p class="small" style="margin:8px 0 0">${S.rc?'לחיצה נוספת תאשר. התשובות, הכרית והבחירות שלך יימחקו.':'מוחק את התשובות, הכרית והבחירות שלך כדי להתחיל מאפס.'}</p><button class="btn ghost" style="margin-top:12px" data-act="tolearn">לקרוא שוב: להשקיע כמו מקצוען</button></div>`}
 
@@ -2783,7 +2863,7 @@ function portAct(a,d){const L=ports(),p=L.find(x=>x.id===d.id);
   case'pimp':try{const N=readPorts($('#pimp').value),ids=new Set(N.map(x=>x.id));PMEM=L.filter(x=>!ids.has(x.id)).concat(N);savePorts();S.pimsg='ok'}catch(e){S.pimsg='ko'}break;
  }}
 
-function render(){if(S.qi>=Q.length)S.qi=Q.length-1;if(S.prof&&!PROF[S.prof])S.prof=calcProf();stepsBar();const v={learn:vLearn,intro:vIntro,quiz:vQuiz,profile:vProfil,cushion:vCushion,options:vOptions,custom:vCustom,cats:vCats,basket:vBasket,ports:vPorts}[S.step]||vIntro;const BK={ports:"חזרה",quiz:S.qi?'השאלה הקודמת':'חזרה לכרית הביטחון',profile:'חזרה לשאלון',options:'חזרה לפרופיל',cushion:'חזרה למסך הבית',custom:S.mode==='mine'?'חזרה לפרופיל':'חזרה לחלוקות',cats:S.ci?'הקטגוריה הקודמת':(S.mode==='mine'?'חזרה לחלוקה':'חזרה לחלוקות'),basket:S.mode==='mine'?'חזרה לניירות':'חזרה לבחירות'}[S.step];
+function render(){if(S.qi>=Q.length)S.qi=Q.length-1;if(S.prof&&!PROF[S.prof])S.prof=calcProf();stepsBar();const v={door:vDoor,light:vLight,learn:vLearn,intro:vIntro,quiz:vQuiz,profile:vProfil,cushion:vCushion,options:vOptions,custom:vCustom,cats:vCats,basket:vBasket,ports:vPorts}[S.step]||vIntro;const BK={light:LT.bk,ports:"חזרה",quiz:S.qi?'השאלה הקודמת':'חזרה לכרית הביטחון',profile:'חזרה לשאלון',options:'חזרה לפרופיל',cushion:'חזרה למסך הבית',custom:S.mode==='mine'?'חזרה לפרופיל':'חזרה לחלוקות',cats:S.ci?'הקטגוריה הקודמת':(S.mode==='mine'?'חזרה לחלוקה':'חזרה לחלוקות'),basket:S.mode==='mine'?'חזרה לניירות':'חזרה לבחירות'}[S.step];
  $('#app').innerHTML=(BK?`<button class="back" data-act="back">${BK}</button>`:'')+v();if(S.step==='cats')updSel();const pn=document.getElementById('pfn');if(pn){pn.textContent=ports().length||'';pn.parentNode.setAttribute('aria-label',"התיקים שלי");pn.parentNode.title="התיקים שלי"}}
 
 /* « Autre » : on cherche d'abord dans le catalogue, puis on tente de reconnaître le titre (nom, code, catégorie, zone, secteur). */
@@ -2827,17 +2907,22 @@ Rules: "found" false if you do not recognise it. "listed" true only if it can be
 /* Nouveau portefeuille : on garde la personne (coussin, montant), on efface le portefeuille et les réponses. */
 const unsaved=()=>{const has=CATS.some(c=>(S.alloc[c.k]||0)>0&&Object.keys(S.pick[c.k]||{}).length),p=curP();return has&&(!p||pSig(p)!==pSig(S))};
 const newP=()=>Object.assign(S,{pid:null,hstep:'',pick:{},ptouch:{},calloc:null,ctouch:[],outCat:null,alloc:{},tilt:[],og:{},wm:{},st:'',ans:{},prof:null,pforce:'',qi:0,ci:0,optKey:'',ckey:'',optName:'',moved:'',camt:{},tamt:{},cmp:''});
-function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back','home'].includes(a))S.addmsg='';const before=S.step+S.qi+'.'+S.ci,c=active()[S.ci];
+function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back','home'].includes(a))S.addmsg='';const before=S.step+S.qi+'.'+S.ci+'.'+(S.lt||[]).length,c=active()[S.ci];
  if(a!=='psave'&&a!=='pcopy')S.pmsg='';if(a!==S.nc)S.nc='';if(a!=='reset')S.rst=0;
  switch(a){
   case'ports':case'ptab':case'psave':case'pcopy':case'popen':case'pren':case'prenok':case'pdel':case'pexp':case'pimp':if(portAct(a,d))return;break;
-  case'back':{const st=S.step;if(st==='ports')S.step=S.pback&&S.pback!=='ports'?S.pback:'intro';else if(st==='quiz'){if(S.qi>0)S.qi--;else S.step='cushion'}else if(st==='profile'){S.step='quiz';S.qi=Q.length-1}else if(st==='options')S.step='profile';else if(st==='cushion')S.step='intro';else if(st==='custom')S.step=S.mode==='mine'?'profile':'options';
+  case'back':{const st=S.step;if(st==='light'){if((S.lt||[]).length)S.lt.pop();else S.step=S.lhome?'intro':'door'}else if(st==='ports')S.step=S.pback&&S.pback!=='ports'?S.pback:'intro';else if(st==='quiz'){if(S.qi>0)S.qi--;else S.step='cushion'}else if(st==='profile'){S.step='quiz';S.qi=Q.length-1}else if(st==='options')S.step='profile';else if(st==='cushion')S.step='intro';else if(st==='custom')S.step=S.mode==='mine'?'profile':'options';
    else if(st==='cats'){S.moved='';if(S.ci>0)S.ci--;else S.step=S.mode==='mine'?'custom':'options'}else if(st==='basket'){S.step='cats';S.ci=Math.max(0,active().length-1)}break}
   case'all':{const P=S.pick[c.k]=S.pick[c.k]||{},ids=allIds(c.k,d.scope),on=ids.every(id=>id in P);
    if(on)ids.forEach(id=>delete P[id]);else ids.forEach(id=>{if(!(id in P))P[id]=0});S.ptouch[c.k]=[];split(c.k);break}
-  case'resetall':if(S.rc){const ok=S.ok;S=fresh();S.ok=ok;S.rdone=1}else{S.rc=1;S.rdone=0}break;
+  case'resetall':if(S.rc){const ok=S.ok;S=fresh();S.ok=ok;S.rdone=1;S.seen=1;S.step='intro'}else{S.rc=1;S.rdone=0}break;
   case'lang':{const n=document.documentElement.lang==='he'?'fr':'he';try{localStorage.setItem('si-lang',n)}catch(e){}location.hash=n;location.reload();return}
-  case'home':{const h=S.step==='ports'?S.pback:S.step;if(h&&!['intro','learn','ports'].includes(h))S.hstep=h}S.step='intro';S.moved='';break;
+  case'home':{const h=S.step==='ports'?S.pback:S.step;if(h&&!['intro','learn','ports','door','light'].includes(h))S.hstep=h}S.step='intro';S.moved='';break;
+  case'dlight':S.lhome=S.step==='intro'?1:0;S.seen=1;S.lt=[];S.step='light';break;
+  case'dser':S.step='learn';break;
+  case'lans':S.lt=(S.lt||[]).concat(+d.i);break;
+  case'lredo':S.lt=[];break;
+  case'lgo':S.step='intro';break;
   case'learned':S.step='intro';S.seen=1;break;
   case'tolearn':S.step='learn';break;
   case'start':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.mode='guided';S.step='cushion';break;
@@ -2881,7 +2966,7 @@ function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back'
    const b=$('#copy');const box=$('#copybox'),show=ok=>{box.innerHTML=`<p class="small" style="margin:0 0 6px">${ok?'הועתק. עכשיו אפשר להדביק איפה שרוצים: פתקים, וואטסאפ, מייל… הנה הטקסט:':'ההעתקה האוטומטית חסומה כאן. לחיצה ארוכה על הטקסט למטה, ואז ״בחר הכול״ ו״העתק״.'}</p><textarea id="copytxt" readonly rows="10" style="width:100%;font:14px/1.5 inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)"></textarea>`;const t=$('#copytxt');t.value=txt;if(!ok){t.focus();t.select()}b.textContent=ok?'הועתק ✓':'הטקסט מוצג למטה'};
    try{navigator.clipboard.writeText(txt).then(()=>show(true),()=>show(false))}catch(e){show(false)}return}
  }
- save();render();if(before!==S.step+S.qi+'.'+S.ci)window.scrollTo(0,0)}
+ save();render();if(before!==S.step+S.qi+'.'+S.ci+'.'+(S.lt||[]).length)window.scrollTo(0,0)}
 function next(){if(S.qi<Q.length-1)S.qi++;else{S.prof=calcProf();S.pforce='';S.step='profile'}}
 function setAlloc(a,n){S.addmsg='';S.alloc={...a};S.optName=n;S.ci=0;S.geoF='all';S.step='cats';for(const k in S.pick)if(!(S.alloc[k]>0))delete S.pick[k]}
 
