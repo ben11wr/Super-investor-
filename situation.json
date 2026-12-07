@@ -1,0 +1,83 @@
+{
+ "d": "2026-12-07",
+ "fr": [
+  "Situation actuelle",
+  "Ce n'est pas un krach général, mais une correction : la bourse américaine a perdu jusqu'à 12 % environ depuis son sommet, et la tech plus de 20 %. L'or a perdu un tiers et le Bitcoin environ la moitié depuis janvier.",
+  "En cause : inflation, taux élevés, doutes sur l'IA et tensions au détroit d'Ormuz."
+ ],
+ "en": [
+  "Current situation",
+  "This is not a general crash but a correction: US stocks fell by up to about 12% from their peak, and tech by more than 20%. Gold lost a third and Bitcoin about half since January.",
+  "The causes: inflation, high rates, doubts about AI and tensions in the Strait of Hormuz."
+ ],
+ "he": [
+  "המצב הנוכחי",
+  "זו לא קריסה כללית אלא תיקון: הבורסה האמריקאית ירדה עד כ־12% מהשיא, והטכנולוגיה ביותר מ־20%. מאז ינואר הזהב איבד שליש והביטקוין בערך חצי.",
+  "הסיבות: אינפלציה, ריבית גבוהה, ספקות לגבי הבינה המלאכותית ומתיחות במצר הורמוז."
+ ],
+ "sec": {
+  "Tech": 22,
+  "Communication": 12,
+  "Consommation": 10,
+  "Conso. de base": 0,
+  "Santé": 0,
+  "Finance": 5,
+  "Industrie": 8,
+  "Énergie": 12,
+  "Matériaux": 6,
+  "Services publics": 3,
+  "Immobilier": 8,
+  "_": 10
+ },
+ "oblig": {
+  "AGG": 4,
+  "UST": 7,
+  "USL": 12,
+  "IGC": 5,
+  "EIG": 4,
+  "HY": 3,
+  "EMB": 5,
+  "CVT": 8,
+  "TIP": 4,
+  "CSU": 1,
+  "CSE": 1,
+  "CSI": 1,
+  "ILG": 3,
+  "_": 5
+ },
+ "autre": {
+  "BTC": 50,
+  "crypto": 60,
+  "GLD": 33,
+  "OIL": 20,
+  "CMD": 5,
+  "or": 20
+ },
+ "f": {
+  "tech": {
+   "fr": "{x} en tech et réseaux sociaux : c'est ce qui a le plus baissé en bourse.",
+   "en": "{x} in tech and social media: what has fallen most in the stock market.",
+   "he": "{x} בטכנולוגיה וברשתות חברתיות: מה שירד הכי הרבה בבורסה."
+  },
+  "or": {
+   "fr": "{x} en or : il a perdu un tiers depuis janvier.",
+   "en": "{x} in gold: it has lost a third since January.",
+   "he": "{x} בזהב: הוא איבד שליש מאז ינואר."
+  },
+  "crypto": {
+   "fr": "{x} en crypto : elle a perdu environ la moitié depuis janvier.",
+   "en": "{x} in crypto: it has lost about half since January.",
+   "he": "{x} בקריפטו: הוא איבד בערך חצי מאז ינואר."
+  },
+  "oblig": {
+   "fr": "{x} en obligations plus longues : leur prix baisse tant que les taux montent.",
+   "en": "{x} in longer bonds: their price falls as long as rates rise.",
+   "he": "{x} באג״ח ארוכות יותר: המחיר שלהן יורד כל עוד הריבית עולה."
+  },
+  "court": {
+   "fr": "{x} en placements courts : un bon point, ils profitent des taux élevés.",
+   "en": "{x} in short-term investments: a plus, they benefit from high rates.",
+   "he": "{x} בהשקעות קצרות: נקודה טובה, הן נהנות מהריבית הגבוהה."
+  }
+ }
+}
