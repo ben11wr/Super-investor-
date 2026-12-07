@@ -250,5 +250,127 @@
     "https://streamlinefeed.co.ke/news/us-benchmark-yield-tops-5-as-inflation-data-loom"
    ]
   ]
- }
+ },
+ "agenda": [
+  {
+   "t": "2026-12-09T19:00:00Z",
+   "fr": [
+    "Décision de la Fed (États-Unis)",
+    "La banque centrale américaine annonce son taux. C'est le rendez-vous le plus suivi : il influence les actions, les obligations et le dollar."
+   ],
+   "en": [
+    "Fed decision (United States)",
+    "The US central bank announces its rate. It is the most watched event: it affects stocks, bonds and the dollar."
+   ],
+   "he": [
+    "החלטת הפד (ארה״ב)",
+    "הבנק המרכזי האמריקאי מודיע על הריבית. זה האירוע החשוב ביותר: הוא משפיע על מניות, אג״ח והדולר."
+   ]
+  },
+  {
+   "t": "2026-12-10T13:30:00Z",
+   "fr": [
+    "Inflation aux États-Unis",
+    "On saura si les prix montent encore vite (chiffres de novembre). Plus l'inflation est forte, plus les taux risquent de rester hauts."
+   ],
+   "en": [
+    "US inflation",
+    "Shows whether prices are still rising fast (November figures). The higher inflation is, the longer rates may stay high."
+   ],
+   "he": [
+    "האינפלציה בארה״ב",
+    "נדע אם המחירים ממשיכים לעלות מהר (נתוני נובמבר). ככל שהאינפלציה גבוהה יותר, הריבית עלולה להישאר גבוהה."
+   ]
+  },
+  {
+   "t": "2026-12-17T13:15:00Z",
+   "fr": [
+    "Décision de la BCE (Europe)",
+    "La banque centrale européenne annonce ses taux. Important pour les crédits, l'épargne et les obligations en euros."
+   ],
+   "en": [
+    "ECB decision (Europe)",
+    "The European Central Bank announces its rates. Matters for loans, savings and bonds in euros."
+   ],
+   "he": [
+    "החלטת הבנק המרכזי האירופי",
+    "הבנק המרכזי של אירופה מודיע על הריבית. חשוב להלוואות, לחיסכון ולאג״ח באירו."
+   ]
+  },
+  {
+   "t": "2027-01-04T14:00:00Z",
+   "fr": [
+    "Décision de la Banque d'Israël",
+    "Elle annonce son taux. Important pour les crédits, l'épargne et le shekel."
+   ],
+   "en": [
+    "Bank of Israel decision",
+    "It announces its rate. Matters for loans, savings and the shekel."
+   ],
+   "he": [
+    "החלטת בנק ישראל",
+    "הבנק מודיע על הריבית. חשוב למשכנתאות, לחיסכון ולשקל."
+   ]
+  },
+  {
+   "t": "2027-01-08T13:30:00Z",
+   "fr": [
+    "Emploi aux États-Unis",
+    "Combien d'emplois ont été créés en décembre : un bon aperçu de la santé de l'économie américaine."
+   ],
+   "en": [
+    "US jobs report",
+    "How many jobs were created in December: a good look at the health of the US economy."
+   ],
+   "he": [
+    "נתוני התעסוקה בארה״ב",
+    "כמה משרות נוספו בדצמבר: מדד טוב למצב הכלכלה האמריקאית."
+   ]
+  },
+  {
+   "t": "2027-01-13T13:30:00Z",
+   "fr": [
+    "Inflation aux États-Unis",
+    "On saura si les prix montent encore vite (chiffres de décembre). Plus l'inflation est forte, plus les taux risquent de rester hauts."
+   ],
+   "en": [
+    "US inflation",
+    "Shows whether prices are still rising fast (December figures). The higher inflation is, the longer rates may stay high."
+   ],
+   "he": [
+    "האינפלציה בארה״ב",
+    "נדע אם המחירים ממשיכים לעלות מהר (נתוני דצמבר). ככל שהאינפלציה גבוהה יותר, הריבית עלולה להישאר גבוהה."
+   ]
+  },
+  {
+   "t": "2027-01-27T19:00:00Z",
+   "fr": [
+    "Décision de la Fed (États-Unis)",
+    "La banque centrale américaine annonce son taux. C'est le rendez-vous le plus suivi : il influence les actions, les obligations et le dollar."
+   ],
+   "en": [
+    "Fed decision (United States)",
+    "The US central bank announces its rate. It is the most watched event: it affects stocks, bonds and the dollar."
+   ],
+   "he": [
+    "החלטת הפד (ארה״ב)",
+    "הבנק המרכזי האמריקאי מודיע על הריבית. זה האירוע החשוב ביותר: הוא משפיע על מניות, אג״ח והדולר."
+   ]
+  },
+  {
+   "t": "2027-02-04T13:15:00Z",
+   "fr": [
+    "Décision de la BCE (Europe)",
+    "La banque centrale européenne annonce ses taux. Important pour les crédits, l'épargne et les obligations en euros."
+   ],
+   "en": [
+    "ECB decision (Europe)",
+    "The European Central Bank announces its rates. Matters for loans, savings and bonds in euros."
+   ],
+   "he": [
+    "החלטת הבנק המרכזי האירופי",
+    "הבנק המרכזי של אירופה מודיע על הריבית. חשוב להלוואות, לחיסכון ולאג״ח באירו."
+   ]
+  }
+ ]
 }
