@@ -1108,7 +1108,7 @@ function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back'
    if(on)ids.forEach(id=>delete P[id]);else ids.forEach(id=>{if(!(id in P))P[id]=0});S.ptouch[c.k]=[];split(c.k);break}
   case'resetall':if(S.rc){S=fresh();S.rdone=1;S.seen=1;S.step='intro'}else{S.rc=1;S.rdone=0}break;
   case'lang':{const n=document.documentElement.lang==='he'?'fr':'he';try{localStorage.setItem('si-lang',n)}catch(e){}location.hash=n;location.reload();return}
-  case'home':{const h=S.step==='ports'?S.pback:S.step;if(h&&!['intro','learn','ports','door','light'].includes(h))S.hstep=h}S.step='intro';S.moved='';break;
+  case'home':{const h=S.step==='ports'?S.pback:S.step;if(h&&!['intro','learn','ports','door','light'].includes(h))S.hstep=h}S.step='learn';S.moved='';break;
   case'dlight':S.lhome=S.step==='intro'?1:0;S.seen=1;S.lt=[];S.step='light';break;
   case'dser':S.step='learn';break;
   case'lans':S.lt=(S.lt||[]).concat(+d.i);break;
@@ -2014,7 +2014,7 @@ function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back'
    if(on)ids.forEach(id=>delete P[id]);else ids.forEach(id=>{if(!(id in P))P[id]=0});S.ptouch[c.k]=[];split(c.k);break}
   case'resetall':if(S.rc){S=fresh();S.rdone=1;S.seen=1;S.step='intro'}else{S.rc=1;S.rdone=0}break;
   case'lang':{const n=document.documentElement.lang==='he'?'fr':'he';try{localStorage.setItem('si-lang',n)}catch(e){}location.hash=n;location.reload();return}
-  case'home':{const h=S.step==='ports'?S.pback:S.step;if(h&&!['intro','learn','ports','door','light'].includes(h))S.hstep=h}S.step='intro';S.moved='';break;
+  case'home':{const h=S.step==='ports'?S.pback:S.step;if(h&&!['intro','learn','ports','door','light'].includes(h))S.hstep=h}S.step='learn';S.moved='';break;
   case'dlight':S.lhome=S.step==='intro'?1:0;S.seen=1;S.lt=[];S.step='light';break;
   case'dser':S.step='learn';break;
   case'lans':S.lt=(S.lt||[]).concat(+d.i);break;
@@ -2920,7 +2920,7 @@ function act(a,d){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back'
    if(on)ids.forEach(id=>delete P[id]);else ids.forEach(id=>{if(!(id in P))P[id]=0});S.ptouch[c.k]=[];split(c.k);break}
   case'resetall':if(S.rc){S=fresh();S.rdone=1;S.seen=1;S.step='intro'}else{S.rc=1;S.rdone=0}break;
   case'lang':{const n=document.documentElement.lang==='he'?'fr':'he';try{localStorage.setItem('si-lang',n)}catch(e){}location.hash=n;location.reload();return}
-  case'home':{const h=S.step==='ports'?S.pback:S.step;if(h&&!['intro','learn','ports','door','light'].includes(h))S.hstep=h}S.step='intro';S.moved='';break;
+  case'home':{const h=S.step==='ports'?S.pback:S.step;if(h&&!['intro','learn','ports','door','light'].includes(h))S.hstep=h}S.step='learn';S.moved='';break;
   case'dlight':S.lhome=S.step==='intro'?1:0;S.seen=1;S.lt=[];S.step='light';break;
   case'dser':S.step='learn';break;
   case'lans':S.lt=(S.lt||[]).concat(+d.i);break;
