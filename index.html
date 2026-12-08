@@ -150,7 +150,7 @@ STO:['Europe/Stockholm',['09:00-17:25'],W,{...d('2026','12-24 12-25 12-31'),...d
 MAIN=['NY','LON','PAR','FRA','TLV','HKG','TYO'],MORE=['ZRH','RUH','DXB','BOM','SHA','SEL','SYD'];
 /* Où se négocie chaque placement du site. */
 const S=s=>s.split(' '),P={LON:S('RIO ULVR SHEL BP AZN GSK HSBA BARC LLOY GLEN BATS DGE RR BA. LSEG REL CSPX IWDA EQQQ AGGH VUSA VUAA IUSA SPXS CNDX IUIT SWRD HMWO SSAC VWRL FWRG VHYL WSML IWQU DFNS INRG RBOT ISF EIMI VFEM FLXI SJPA SEMI IB01 DTLA VAGF SGLN SGLD ENOG NG VOD TSCO.L NWG STAN PRU.L AAL.L CPG RKT HLN IMB IHG NXT EXPN SSE AV IAG'),FRA:S('SAP SIE ALV DTE MBG BMW VOW3 BAS BAYN ADS MUV2 IFX DBK RHM ENR VWCE BUND SXR8 SPY5 XDEW EUNL XDWD SPYY WEBN XAIX EXSA EXW1 EXS1 XMME VEUR IEGA IEAC IBGS VGEA IHYG IBCI 4GLD DB1 DHL EOAN RWE FRE SHL MRK.DE HEI HNR1 BEI HEN3 MTX VNA CON DTG ZAL'),ZRH:S('NESN ROG NOVN UBSG ZURN ABBN CFR SIKA LONN HOLN GIVN SREN ALC SCMN PGHN'),NY:S('SPOT NXPI ARM MDT LIN SONY HMC TAK PDD JD BIDU NTES NIO LI HDB INFY IBN WIT SE GRAB BABA TCEHY TSM TM CHKP WIX MNDY GLBE FROG INMD SPNS EIS KSA SAU EMB EMM CHN NBIS KLAR MBLY CLBT FVRR SEDG ZIM ETOR ODD VGK IEUR EZU FEZ EWU EWG EWQ EWL EWI EWP ITEQ IBIT FBTC ETHA'),SEL:S('005930 000660'),TYO:S('7974 6861 8306 9984 8035 9983 6501 4063 6098 4568'),HKG:S('1211 1810 3690 2318 1398 0941 0857'),SHA:S('600519 300750'),BOM:S('RELIANCE TCS'),SIN:['D05'],RUH:S('2222 1120 2010 7010 1211.SR 2082'),DXB:S('ENBD EMAAR DEWA FAB IHC ADNOCDRILL EAND'),DOH:S('QNBK IQCD'),SYD:S('BHP CBA CSL'),STO:S('ERIC-B VOLV-B ATCO-A NOKIA NDA-FI INVE-B HM-B SAND'),CPH:S('NOVO-B MAERSK-B DSV'),OSL:['EQNR'],PAR:S('WLD CW8 MEUD ESE PSP5 PUST WPEA DCAM CAC PAEEM IMAE TDIV')},TWO=S('TEVA NICE ESLT NVMI TSEM ICL ENLT CAMT ORA.TA KEN FORTY GILT AUDC ALLT KMDA');
-const where=a=>{const k=a.tk||a.id;if(a.cat==='cash')return'csh';if(k==='ANT')return'non';if(a.cat==='actions'&&a.geo==='US')return['NY'];if(/^\d{7}$/.test(k))return['TLV'];if(TWO.includes(k)&&a.geo==='MO')return['TLV','NY'];for(const m in P)if(P[m].includes(k))return[m];if(a.cat==='crypto')return'al';if(a.cat==='or')return['NY'];return[a.geo==='EU'?'PAR':a.geo==='MO'?'TLV':'NY']};
+const where=a=>{const k=a.tk||a.id;if(a.cat==='cash')return'csh';if(k==='ANT')return['NY'];if(a.cat==='actions'&&a.geo==='US')return['NY'];if(/^\d{7}$/.test(k))return['TLV'];if(TWO.includes(k)&&a.geo==='MO')return['TLV','NY'];for(const m in P)if(P[m].includes(k))return[m];if(a.cat==='crypto')return'al';if(a.cat==='or')return['NY'];return[a.geo==='EU'?'PAR':a.geo==='MO'?'TLV':'NY']};
 /* Temps */
 const fm={},pt=(tz,ms)=>{fm[tz]=fm[tz]||new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});const o={};for(const p of fm[tz].formatToParts(ms))o[p.type]=+p.value;return o},
 utc=(tz,y,m,dd,h,mi)=>{const g=Date.UTC(y,m-1,dd,h,mi);let r=g;for(let i=0;i<2;i++){const o=pt(tz,r);r+=g-Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute)}return r},
@@ -513,7 +513,7 @@ const noAlert=k=>{const a=byId(k);return a.cat==='oblig'||a.cat==='cash'||['CMD'
 /* Moyenne annuelle approximative 2016-2025 (dividendes inclus, devise d'origine). Ordre de grandeur, à remplacer par des données réelles.
    Valeur seule = %/an ; [valeur, note] ; [null, note] = pas assez d'historique. */
 const AVG={ACW:12,CSU:3,CSE:1,CSI:2,TIS:3,MMI:1,MKM:1,EBL:1,STU:2,STE:1,STI:1,AAPL:26,MSFT:25,NVDA:70,AMZN:21,META:20,GOOGL:22,KO:8,JNJ:8,JPM:19,V:17,XOM:7,BA:4,MC:14,ASML:25,TTE:9,NESN:2,SAN:4,AIR:14,LIN:15,AI:10,RIO:14,NEE:11,IBE:13,PLD:12,O:6,
- SPCX:[null,'cotée depuis 2026'],ANT:[null,'pas encore en bourse'],BABA:4,TCEHY:12,TSM:30,TM:8,'2222':[2,'depuis 2019'],ENBD:19,TEVA:-8,
+ SPCX:[null,'cotée depuis 2026'],ANT:[null,'en bourse depuis novembre 2026'],BABA:4,TCEHY:12,TSM:30,TM:8,'2222':[2,'depuis 2019'],ENBD:19,TEVA:-8,
  SPX:14,NDX:19,WLD:12,STX:7,EMM:6,CHN:3,SAU:8,DIV:8,XLK:22,XLC:[10,'depuis 2018'],XLY:12,XLP:8,XLV:9,XLF:13,XLI:12,XLE:7,XLB:9,XLU:10,XLRE:6,
  TBL:2,UST:1,USL:-1,TIP:2,EGB:0,BUND:-1,OAT:0,ILG:1,IGC:3,EIG:1,HY:5,CVT:8,EMB:3,AGG:1,GRN:0,
  GLD:13,SLV:13,PLT:6,OIL:2,GAS:-5,CPR:8,WHT:0,AGR:0,CMD:4,
@@ -1665,7 +1665,7 @@ const noAlert=k=>{const a=byId(k);return a.cat==='oblig'||a.cat==='cash'||['CMD'
 /* Moyenne annuelle approximative 2016-2025 (dividendes inclus, devise d'origine). Ordre de grandeur, à remplacer par des données réelles.
    Valeur seule = %/an ; [valeur, note] ; [null, note] = pas assez d'historique. */
 const AVG={ACW:12,CSU:3,CSE:1,CSI:2,TIS:3,MMI:1,MKM:1,EBL:1,STU:2,STE:1,STI:1,AAPL:26,MSFT:25,NVDA:70,AMZN:21,META:20,GOOGL:22,KO:8,JNJ:8,JPM:19,V:17,XOM:7,BA:4,MC:14,ASML:25,TTE:9,NESN:2,SAN:4,AIR:14,LIN:15,AI:10,RIO:14,NEE:11,IBE:13,PLD:12,O:6,
- SPCX:[null,'listed since 2026'],ANT:[null,'not listed yet'],BABA:4,TCEHY:12,TSM:30,TM:8,'2222':[2,'since 2019'],ENBD:19,TEVA:-8,
+ SPCX:[null,'listed since 2026'],ANT:[null,'listed since November 2026'],BABA:4,TCEHY:12,TSM:30,TM:8,'2222':[2,'since 2019'],ENBD:19,TEVA:-8,
  SPX:14,NDX:19,WLD:12,STX:7,EMM:6,CHN:3,SAU:8,DIV:8,XLK:22,XLC:[10,'since 2018'],XLY:12,XLP:8,XLV:9,XLF:13,XLI:12,XLE:7,XLB:9,XLU:10,XLRE:6,
  TBL:2,UST:1,USL:-1,TIP:2,EGB:0,BUND:-1,OAT:0,ILG:1,IGC:3,EIG:1,HY:5,CVT:8,EMB:3,AGG:1,GRN:0,
  GLD:13,SLV:13,PLT:6,OIL:2,GAS:-5,CPR:8,WHT:0,AGR:0,CMD:4,
@@ -2817,7 +2817,7 @@ const noAlert=k=>{const a=byId(k);return a.cat==='oblig'||a.cat==='cash'||['CMD'
 /* Moyenne annuelle approximative 2016-2025 (dividendes inclus, devise d'origine). Ordre de grandeur, à remplacer par des données réelles.
    Valeur seule = %/an ; [valeur, note] ; [null, note] = pas assez d'historique. */
 const AVG={ACW:12,CSU:3,CSE:1,CSI:2,TIS:3,MMI:1,MKM:1,EBL:1,STU:2,STE:1,STI:1,AAPL:26,MSFT:25,NVDA:70,AMZN:21,META:20,GOOGL:22,KO:8,JNJ:8,JPM:19,V:17,XOM:7,BA:4,MC:14,ASML:25,TTE:9,NESN:2,SAN:4,AIR:14,LIN:15,AI:10,RIO:14,NEE:11,IBE:13,PLD:12,O:6,
- SPCX:[null,'נסחרת מאז 2026'],ANT:[null,'עדיין לא בבורסה'],BABA:4,TCEHY:12,TSM:30,TM:8,'2222':[2,'מאז 2019'],ENBD:19,TEVA:-8,
+ SPCX:[null,'נסחרת מאז 2026'],ANT:[null,'בבורסה מאז נובמבר 2026'],BABA:4,TCEHY:12,TSM:30,TM:8,'2222':[2,'מאז 2019'],ENBD:19,TEVA:-8,
  SPX:14,NDX:19,WLD:12,STX:7,EMM:6,CHN:3,SAU:8,DIV:8,XLK:22,XLC:[10,'מאז 2018'],XLY:12,XLP:8,XLV:9,XLF:13,XLI:12,XLE:7,XLB:9,XLU:10,XLRE:6,
  TBL:2,UST:1,USL:-1,TIP:2,EGB:0,BUND:-1,OAT:0,ILG:1,IGC:3,EIG:1,HY:5,CVT:8,EMB:3,AGG:1,GRN:0,
  GLD:13,SLV:13,PLT:6,OIL:2,GAS:-5,CPR:8,WHT:0,AGR:0,CMD:4,
