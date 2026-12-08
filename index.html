@@ -3725,7 +3725,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-fic]
  else if(a.cat==='actions'){const z=a.geo==='MO'?(GULF.includes(a.id||a.tk)||!st?'MO':'IL'):a.geo;h=(T.z[st||a.geo!=='MO'?z:'_']||T.z._)+(st?' '+T.d.replace('{x}',st[L]):'');m=sc;r='one'}
  else{m=r={oblig:'l',or:'m',crypto:'y',cash:'k'}[a.cat]}
  let mv=m&&D.mv[m]?D.mv[m][L]:'';if(L===0&&a.cat==='etf')mv=mv.replace(/\bElle\b/g,'Il').replace(/\belle\b/g,'il');
- P.push([T.q,h||T.g]);if(mv)P.push([T.m,mv]);const rk=D.rk[r]?D.rk[r][L]:'';P.push([T.r,rk+(a.w&&a.w[0]==='−'?'\n'+T.w+'⁦≈ '+a.w+'⁩':'')]);if(a.x)P.push([T.k,a.x]);
+ P.push([T.q,h||T.g]);if(mv)P.push([T.m,mv]);const rk=D.rk[r]?D.rk[r][L]:'';P.push([T.r,rk+(a.w&&a.w[0]==='−'?'\n'+T.w+'⁦≈ '+a.w.replace(/\s/g,' ')+'⁩':'')]);if(a.x)P.push([T.k,a.x]);
  let d=document.getElementById('ficd');if(!d){d=document.createElement('dialog');d.className='sheet';d.id='ficd';document.body.appendChild(d);d.addEventListener('click',v=>{if(v.target===d||v.target.closest('[data-x]'))d.close()})}
  d.innerHTML='<h3 id="fict"></h3><div></div><button type="button" class="btn" data-x="1"></button>';d.setAttribute('aria-labelledby','fict');d.children[0].textContent=a.n;for(const[t,x]of P){const i=document.createElement('h4'),p=document.createElement('p');i.textContent=t;p.textContent=x;p.style.whiteSpace='pre-line';d.children[1].append(i,p)}d.children[2].textContent=T.ok;d.showModal();d.scrollTop=0},true)})();
 </script>
