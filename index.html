@@ -1365,7 +1365,7 @@ Rules: "found" false if you do not recognise it. "listed" true only if it can be
 const unsaved=()=>{const has=CATS.some(c=>(S.alloc[c.k]||0)>0&&Object.keys(S.pick[c.k]||{}).length),p=curP();return has&&(!p||pSig(p)!==pSig(S))};
 /* Un seul coussin, commun à tous les portefeuilles, avec sa propre monnaie. */
 function setCu(f,v){const u=cuU(),w={mon:u.money||LT.cur,[f]:v};S.cu={...u,money:(S.cu||{}).money||u.money,...w};for(const q of ports())q.cu={...q.cu,...w};savePorts()}
-const newP=()=>Object.assign(S,curPref()?{cu:{...S.cu,money:curPref()}}:{},{pid:null,undo:null,ik:'',hstep:'',pick:{},ptouch:{},calloc:null,ctouch:[],outCat:null,alloc:{},tilt:[],og:{},wm:{},st:'',ans:{},prof:null,pforce:'',eqT:0,qi:0,ci:0,optKey:'',ckey:'',optName:'',moved:'',camt:{},tamt:{},amt0:0,cmp:''});
+const newP=()=>Object.assign(S,curPref()?{cu:{...S.cu,money:curPref()}}:{},{pid:null,undo:null,ik:'',hstep:'',pick:{},ptouch:{},calloc:null,ctouch:[],outCat:null,alloc:{},tilt:[],og:{},wm:{},st:'',ans:{},prof:null,pforce:'',eqT:0,qi:0,ci:0,optKey:'',ckey:'',optName:'',moved:'',camt:{},tamt:{},amt0:0,mopen:0,cmp:''});
 function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back','home'].includes(a))S.addmsg='';const before=S.step+S.qi+'.'+S.ci+'.'+(S.lt||[]).length+(['hedge','cush'].includes(S.ptab)?S.ptab+(S.hs||''):'')+(S.step==='imp'?S.ik||'':''),c=active()[S.ci];
  if(a!=='psave'&&a!=='pcopy')S.pmsg='';if(a!==S.nc)S.nc='';if(a!=='reset')S.rst=0;
  switch(a){
@@ -1419,7 +1419,7 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'custom':S.step='custom';S.ckey='perso';S.cname='Ma répartition';S.cst='';S.cbase={...options()[0].a};if(!S.calloc){S.calloc={...S.cbase};S.ctouch=[]}break;
   case'optadj':{const o=options().find(x=>x.k===d.k);S.calloc={...o.a};S.cbase={...o.a};S.ctouch=[];S.ckey=S.prof+'ABC'.indexOf(d.k)+'*';S.cname=o.n+' (ajustée)';S.cst=o.st;S.step='custom';break}
   case'creset':S.calloc={...(S.cbase||options()[0].a)};S.ctouch=[];break;
-  case'amtk':if(d.v==='old')S.amt=S.amt0,S.camt={};else S.amt0=S.amt;break;
+  case'amtk':if(d.v==='old')S.amt=S.amt0,S.camt={},S.mopen=1;else S.amt0=S.amt;break;
   case'cok':{if(amtBad()&&+(($('#camtw')||{dataset:{}}).dataset.a)!==S.amt){render();$('#camtw').scrollIntoView({block:'center'});return}const cl=classify(S.calloc),was=S.prof;S.outCat=cl.out?{n:cl.n,risk:cl.risk}:null;S.prof=cl.out?(cl.k==='ultra'?'def':cl.k==='or'?nearMain(S.calloc):'off'):cl.k;
    if(S.mode==='mine')S.moved=`D'après ta répartition, ton portefeuille ressemble à un profil ${cl.n}${cl.out?', hors des 4 profils (risque '+cl.risk.toLowerCase()+')':''}.`;else S.moved=cl.out?`Ton portefeuille est classé « ${cl.n} », hors des 4 profils (risque ${cl.risk.toLowerCase()}).`:(cl.k!==was?`Ton portefeuille est classé « ${cl.n} ». Ton profil à toi ne change pas.`:'');
    S.optKey=S.ckey||'perso';setAlloc(S.calloc,S.cname||'Ma répartition');S.st=S.cst||'';break}
@@ -2479,7 +2479,7 @@ Rules: "found" false if you do not recognise it. "listed" true only if it can be
 const unsaved=()=>{const has=CATS.some(c=>(S.alloc[c.k]||0)>0&&Object.keys(S.pick[c.k]||{}).length),p=curP();return has&&(!p||pSig(p)!==pSig(S))};
 /* Un seul coussin, commun à tous les portefeuilles, avec sa propre monnaie. */
 function setCu(f,v){const u=cuU(),w={mon:u.money||LT.cur,[f]:v};S.cu={...u,money:(S.cu||{}).money||u.money,...w};for(const q of ports())q.cu={...q.cu,...w};savePorts()}
-const newP=()=>Object.assign(S,curPref()?{cu:{...S.cu,money:curPref()}}:{},{pid:null,undo:null,ik:'',hstep:'',pick:{},ptouch:{},calloc:null,ctouch:[],outCat:null,alloc:{},tilt:[],og:{},wm:{},st:'',ans:{},prof:null,pforce:'',eqT:0,qi:0,ci:0,optKey:'',ckey:'',optName:'',moved:'',camt:{},tamt:{},amt0:0,cmp:''});
+const newP=()=>Object.assign(S,curPref()?{cu:{...S.cu,money:curPref()}}:{},{pid:null,undo:null,ik:'',hstep:'',pick:{},ptouch:{},calloc:null,ctouch:[],outCat:null,alloc:{},tilt:[],og:{},wm:{},st:'',ans:{},prof:null,pforce:'',eqT:0,qi:0,ci:0,optKey:'',ckey:'',optName:'',moved:'',camt:{},tamt:{},amt0:0,mopen:0,cmp:''});
 function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back','home'].includes(a))S.addmsg='';const before=S.step+S.qi+'.'+S.ci+'.'+(S.lt||[]).length+(['hedge','cush'].includes(S.ptab)?S.ptab+(S.hs||''):'')+(S.step==='imp'?S.ik||'':''),c=active()[S.ci];
  if(a!=='psave'&&a!=='pcopy')S.pmsg='';if(a!==S.nc)S.nc='';if(a!=='reset')S.rst=0;
  switch(a){
@@ -2533,7 +2533,7 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'custom':S.step='custom';S.ckey='perso';S.cname='My allocation';S.cst='';S.cbase={...options()[0].a};if(!S.calloc){S.calloc={...S.cbase};S.ctouch=[]}break;
   case'optadj':{const o=options().find(x=>x.k===d.k);S.calloc={...o.a};S.cbase={...o.a};S.ctouch=[];S.ckey=S.prof+'ABC'.indexOf(d.k)+'*';S.cname=o.n+' (adjusted)';S.cst=o.st;S.step='custom';break}
   case'creset':S.calloc={...(S.cbase||options()[0].a)};S.ctouch=[];break;
-  case'amtk':if(d.v==='old')S.amt=S.amt0,S.camt={};else S.amt0=S.amt;break;
+  case'amtk':if(d.v==='old')S.amt=S.amt0,S.camt={},S.mopen=1;else S.amt0=S.amt;break;
   case'cok':{if(amtBad()&&+(($('#camtw')||{dataset:{}}).dataset.a)!==S.amt){render();$('#camtw').scrollIntoView({block:'center'});return}const cl=classify(S.calloc),was=S.prof;S.outCat=cl.out?{n:cl.n,risk:cl.risk}:null;S.prof=cl.out?(cl.k==='ultra'?'def':cl.k==='or'?nearMain(S.calloc):'off'):cl.k;
    if(S.mode==='mine')S.moved=`Based on your allocation, your portfolio looks like a profile ${cl.n}${cl.out?', outside the 4 profiles (risk '+cl.risk.toLowerCase()+')':''}.`;else S.moved=cl.out?`Your portfolio is classified as “ ${cl.n} ”, outside the 4 profiles (risk ${cl.risk.toLowerCase()}).`:(cl.k!==was?`Your portfolio is classified as “${cl.n}”. Your own profile does not change.`:'');
    S.optKey=S.ckey||'perso';setAlloc(S.calloc,S.cname||'My allocation');S.st=S.cst||'';break}
@@ -3593,7 +3593,7 @@ Rules: "found" false if you do not recognise it. "listed" true only if it can be
 const unsaved=()=>{const has=CATS.some(c=>(S.alloc[c.k]||0)>0&&Object.keys(S.pick[c.k]||{}).length),p=curP();return has&&(!p||pSig(p)!==pSig(S))};
 /* Un seul coussin, commun à tous les portefeuilles, avec sa propre monnaie. */
 function setCu(f,v){const u=cuU(),w={mon:u.money||LT.cur,[f]:v};S.cu={...u,money:(S.cu||{}).money||u.money,...w};for(const q of ports())q.cu={...q.cu,...w};savePorts()}
-const newP=()=>Object.assign(S,curPref()?{cu:{...S.cu,money:curPref()}}:{},{pid:null,undo:null,ik:'',hstep:'',pick:{},ptouch:{},calloc:null,ctouch:[],outCat:null,alloc:{},tilt:[],og:{},wm:{},st:'',ans:{},prof:null,pforce:'',eqT:0,qi:0,ci:0,optKey:'',ckey:'',optName:'',moved:'',camt:{},tamt:{},amt0:0,cmp:''});
+const newP=()=>Object.assign(S,curPref()?{cu:{...S.cu,money:curPref()}}:{},{pid:null,undo:null,ik:'',hstep:'',pick:{},ptouch:{},calloc:null,ctouch:[],outCat:null,alloc:{},tilt:[],og:{},wm:{},st:'',ans:{},prof:null,pforce:'',eqT:0,qi:0,ci:0,optKey:'',ckey:'',optName:'',moved:'',camt:{},tamt:{},amt0:0,mopen:0,cmp:''});
 function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back','home'].includes(a))S.addmsg='';const before=S.step+S.qi+'.'+S.ci+'.'+(S.lt||[]).length+(['hedge','cush'].includes(S.ptab)?S.ptab+(S.hs||''):'')+(S.step==='imp'?S.ik||'':''),c=active()[S.ci];
  if(a!=='psave'&&a!=='pcopy')S.pmsg='';if(a!==S.nc)S.nc='';if(a!=='reset')S.rst=0;
  switch(a){
@@ -3647,7 +3647,7 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'custom':S.step='custom';S.ckey='perso';S.cname='החלוקה שלי';S.cst='';S.cbase={...options()[0].a};if(!S.calloc){S.calloc={...S.cbase};S.ctouch=[]}break;
   case'optadj':{const o=options().find(x=>x.k===d.k);S.calloc={...o.a};S.cbase={...o.a};S.ctouch=[];S.ckey=S.prof+'ABC'.indexOf(d.k)+'*';S.cname=o.n+' (מכוונן)';S.cst=o.st;S.step='custom';break}
   case'creset':S.calloc={...(S.cbase||options()[0].a)};S.ctouch=[];break;
-  case'amtk':if(d.v==='old')S.amt=S.amt0,S.camt={};else S.amt0=S.amt;break;
+  case'amtk':if(d.v==='old')S.amt=S.amt0,S.camt={},S.mopen=1;else S.amt0=S.amt;break;
   case'cok':{if(amtBad()&&+(($('#camtw')||{dataset:{}}).dataset.a)!==S.amt){render();$('#camtw').scrollIntoView({block:'center'});return}const cl=classify(S.calloc),was=S.prof;S.outCat=cl.out?{n:cl.n,risk:cl.risk}:null;S.prof=cl.out?(cl.k==='ultra'?'def':cl.k==='or'?nearMain(S.calloc):'off'):cl.k;
    if(S.mode==='mine')S.moved=`לפי החלוקה שלך, התיק שלך דומה לפרופיל ${cl.n}${cl.out?', מחוץ ל־4 הפרופילים (סיכון '+cl.risk.toLowerCase()+')':''}.`;else S.moved=cl.out?`התיק שלך מסווג כ־״ ${cl.n} ״, מחוץ ל־4 הפרופילים (סיכון ${cl.risk.toLowerCase()}).`:(cl.k!==was?`התיק שלך מסווג כ־״${cl.n}״. הפרופיל שלך לא משתנה.`:'');
    S.optKey=S.ckey||'perso';setAlloc(S.calloc,S.cname||'החלוקה שלי');S.st=S.cst||'';break}
