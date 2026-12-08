@@ -840,8 +840,8 @@ ${S.prof==='ultra'?'':secn('tilt',"Ajuster les propositions (facultatif)",`<p cl
 
 function vCustom(){const a=S.calloc,t=CATS.reduce((s,c)=>s+a[c.k],0);if(S.mode==='mine'){return `<h2>Ton portefeuille actuel</h2><p class="lead">Indique la part de chaque catégorie dans ton portefeuille, en pourcentage. Mets 0 % pour ce que tu n'as pas. Les autres catégories s'ajustent pour rester à 100 %.</p>
 ${catAmt()}<div class="card"><div id="cbar">${bar(a,2)}</div>${CATS.map(c=>`<div class="crow"><label for="r-${c.k}">${c.n}${ib(c.k)}</label><input type="range" id="r-${c.k}" min="0" max="100" step="1" value="${a[c.k]}" data-in="cal" data-k="${c.k}"><output id="cv-${c.k}">${a[c.k]} %${mon(catP(c.k,a[c.k]))}</output></div>`).join('')}
-<div class="tot ${t===100?'good':'bad'}" id="ctot"><span>Total</span><span>${t} %</span></div></div><div id="cwarn"></div><div id="cmove" style="margin-top:14px">${moveHTML(a)}</div>
-<div class="nav"><button class="btn acc" id="cok" data-act="cok" ${t===100?'':'disabled'}>Continuer : indiquer mes titres</button></div>`}
+<div class="tot ${t===100?'good':'bad'}" id="ctot"><span>Total</span><span>${t} %</span></div></div><div id="cwarn"></div><div id="cmove" style="margin-top:14px">${moveHTML(a)}</div><div id="camtb">${amtWarn()}</div>
+<div class="nav"><button class="btn acc" id="cok" data-act="cok" ${t===100?'':'disabled'}>${amtBad()?AW.go.replace("{x}",bm(S.amt)):'Continuer : indiquer mes titres'}</button></div>`}
  return `<h2>Ta répartition</h2><p class="lead">Bouge une catégorie : les autres s'ajustent toutes seules pour rester à 100 %. Le jeu prend d'abord sur ce que tu n'as pas encore touché, et ce que tu as réglé avant bouge en dernier.</p>
 <div class="card"><div id="cbar">${bar(a,2)}</div>${CATS.map(c=>`<div class="crow"><label for="r-${c.k}">${c.n}${ib(c.k)}</label><input type="range" id="r-${c.k}" min="0" max="100" step="1" value="${a[c.k]}" data-in="cal" data-k="${c.k}"><output id="cv-${c.k}">${a[c.k]} %${mon(catP(c.k,a[c.k]))}</output></div>`).join('')}
 <div class="tot ${t===100?'good':'bad'}" id="ctot"><span>Total</span><span>${t} %</span></div></div><div id="cwarn" style="margin-top:14px">${cohHTML(a)}</div><div id="cmove" style="margin-top:14px">${moveHTML(a)}</div>
@@ -1122,13 +1122,18 @@ const amtCard=()=>`<div class="card soft" style="margin-bottom:14px"><label for=
 function toPct(o){const k=Object.keys(o),t=k.reduce((s,x)=>s+o[x],0),r={};if(!(t>0))return null;k.forEach(x=>r[x]=o[x]>0?Math.max(1,Math.floor(o[x]/t*100)):0);let d=100-k.reduce((s,x)=>s+r[x],0);const byRest=k.filter(x=>o[x]>0).sort((x,y)=>(o[y]/t*100-r[y])-(o[x]/t*100-r[x]));
  for(let i=0;d>0&&byRest.length;i++){r[byRest[i%byRest.length]]++;d--}while(d<0){const m=k.slice().sort((x,y)=>r[y]-r[x])[0];if(r[m]<=1)break;r[m]--;d++}return r}
 const amtRows=(L,v,ch)=>L.map(([id,n])=>`<div class="deprow"><label for="${ch}-${esc(id)}"><b>${n}</b></label><input type="number" id="${ch}-${esc(id)}" inputmode="decimal" min="0" step="any" placeholder="0" value="${v[id]>0?v[id]:''}" data-ch="${ch}" data-id="${esc(id)}"></div>`).join('');
+const AW={"up": "Attention : tu as indiqué <b>{a}</b> au départ, mais tes montants font <b>{b}</b>. Lequel est le bon ?", "dn": "Tu as indiqué <b>{a}</b> au départ, mais tu n'as réparti que <b>{b}</b>. Il reste <b>{c}</b> à placer.", "k": "Garder {x}", "go": "Continuer avec {x}", "ti": "Attention : tes montants font <b>{b}</b>, alors que cette catégorie vaut environ <b>{a}</b>. Seuls les pourcentages seront gardés."},bm=v=>'<bdi style="white-space:nowrap">'+money(v)+'</bdi>';
+/* Montants saisis par catégorie différents du total annoncé au départ : on prévient, on ne bloque pas. */
+const amtBad=()=>S.mode==='mine'&&S.amt0>0&&Object.values(S.camt||{}).some(x=>x>0)&&Math.abs(S.amt-S.amt0)>=1;
+const amtWarn=()=>amtBad()?`<div class="alert" id="camtw" data-a="${S.amt}" role="alert" style="margin:14px 0 0">${(S.amt>S.amt0?AW.up:AW.dn).replace('{a}',bm(S.amt0)).replace('{b}',bm(S.amt)).replace('{c}',bm(S.amt0-S.amt))}<div class="chips" style="margin-top:10px"><button class="chip" data-act="amtk" data-v="old">${AW.k.replace('{x}',bm(S.amt0))}</button><button class="chip" data-act="amtk" data-v="new">${AW.k.replace('{x}',bm(S.amt))}</button></div></div>`:'';
+const titWarn=(c,ids,v)=>{if(!(S.amt>0)||!ids.every(i=>v[i]>0))return '';const b=ids.reduce((x,i)=>x+v[i],0),a=S.amt*catP(c.k,S.alloc[c.k])/100;return Math.abs(a-b)>Math.max(1,S.amt*.02)?`<div class="alert" role="alert" style="margin:12px 0 0">${AW.ti.replace('{a}',bm(a)).replace('{b}',bm(b))}</div>`:''};
 const catAmt=()=>{const v=S.camt||{},has=Object.values(v).some(x=>x>0);return `<details class="grp" style="margin:0 0 14px" ${has||S.mopen?'open':''}><summary><span>Je préfère entrer mes montants</span>${has?`<span class="gc">${money(S.amt||0)}</span>`:''}</summary><div style="padding-bottom:14px"><div class="row" style="flex-wrap:nowrap;justify-content:space-between"><p class="small" style="margin:0">Indique ce que tu as dans chaque catégorie, tout dans la même monnaie. Les pourcentages se calculent tout seuls.</p>${curSel()}</div>${amtRows(CATS.map(c=>[c.k,c.n]),v,'camt')}</div></details>`};
-const titAmt=(c,ids)=>{if(S.mode!=='mine'||ids.length<2)return '';const v=(S.tamt||{})[c.k]||{},has=ids.some(i=>v[i]>0);return `<details class="grp" style="margin:12px 0 0" ${has?'open':''}><summary><span>Je préfère entrer mes montants</span></summary><div style="padding-bottom:14px"><p class="small" style="margin:0">Indique ce que tu as dans chaque placement. Les pourcentages se calculent quand tout est rempli.</p>${amtRows(ids.map(i=>[i,nm(byId(i))]),v,'tamt')}</div></details>`};
+const titAmt=(c,ids)=>{if(S.mode!=='mine'||ids.length<2)return '';const v=(S.tamt||{})[c.k]||{},has=ids.some(i=>v[i]>0);return `<details class="grp" style="margin:12px 0 0" ${has?'open':''}><summary><span>Je préfère entrer mes montants</span></summary><div style="padding-bottom:14px"><p class="small" style="margin:0">Indique ce que tu as dans chaque placement. Les pourcentages se calculent quand tout est rempli.</p>${amtRows(ids.map(i=>[i,nm(byId(i))]),v,'tamt')}${titWarn(c,ids,v)}</div></details>`};
 function reRender(){save();setTimeout(()=>{const f=document.activeElement&&document.activeElement.id;render();const e=f&&document.getElementById(f);if(e)e.focus({preventScroll:true})},0)}
 function amtChange(t){const k=t.dataset.ch,v=Math.min(1e12,Math.max(0,+t.value||0)),id=t.dataset.id;
- if(k==='amt'){S.amt=v;S.camt={};S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0]}
+ if(k==='amt'){S.amt=S.amt0=v;S.camt={};S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0]}
  else if(k==='amtcur'){S.cu=S.cu||{};S.cu.money=t.value}
- else if(k==='camt'){S.camt=S.camt||{};S.camt[id]=v;S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0];const o=Object.fromEntries(CATS.map(c=>[c.k,S.camt[c.k]||0])),r=toPct(o);if(r){S.amt=Object.values(o).reduce((x,y)=>x+y,0);S.calloc=r;S.ctouch=[]}}
+ else if(k==='camt'){S.camt=S.camt||{};S.camt[id]=v;S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0];const o=Object.fromEntries(CATS.map(c=>[c.k,S.camt[c.k]||0])),r=toPct(o);if(r){S.amt=Object.values(o).reduce((x,y)=>x+y,0);S.calloc=r;S.ctouch=[]}else if(S.amt0>0)S.amt=S.amt0}
  else if(k==='tamt'){const c=active()[S.ci];S.tamt=S.tamt||{};const m=S.tamt[c.k]=S.tamt[c.k]||{};m[id]=v;const ids=Object.keys(S.pick[c.k]||{});if(ids.length&&ids.every(i=>m[i]>0)){const r=toPct(Object.fromEntries(ids.map(i=>[i,m[i]])));if(r){S.pick[c.k]=r;S.ptouch[c.k]=[]}}}
  reRender()}
 
@@ -1301,7 +1306,7 @@ function portAct(a,d){const L=ports(),p=L.find(x=>x.id===d.id);
   case'ports':if(S.step!=='ports')S.pback=S.step;S.step='ports';S.ptab=S.ptab==='all'?'all':'list';S.pdel=S.pren=S.pimsg='';break;
   case'ptab':S.ptab=d.k;break;
   case'psave':case'pcopy':{const n=(($('#pname')||{}).value||'').trim().slice(0,40)||defName(),o=a==='psave'&&curP(),now=Date.now();if(o)Object.assign(o,snap(),{name:n,u:now});else{const q={id:'P'+now.toString(36)+Math.floor(Math.random()*99),name:a==='pcopy'&&L.some(x=>x.name===n)?n.slice(0,36)+' (2)':n,t:now,u:now,...snap()};L.push(q);S.pid=q.id}S.pmsg=savePorts()?'ok':'ko';break}
-  case'popen':if(p){const q=clone(p),ids=new Set(q.custom.map(x=>x.id));Object.assign(S,{undo:null,ik:'',optKey:q.optKey||'',ckey:q.optKey||'',amt:q.amt||0,camt:{},tamt:{},mode:q.mode,optName:q.optName,prof:q.prof,ans:q.ans,cu:Object.assign({},S.cu,q.cu,(S.cu||{}).sit?S.cu:{},(q.cu||{}).money?{money:q.cu.money}:{}),alloc:Object.assign(Object.fromEntries(CATS.map(c=>[c.k,0])),q.alloc),pick:q.pick,custom:S.custom.filter(x=>!ids.has(x.id)).concat(q.custom),calloc:Object.assign(Object.fromEntries(CATS.map(c=>[c.k,0])),q.alloc),ctouch:[],ptouch:{},tilt:[],outCat:null,moved:'',ci:0,pid:q.id,eqT:0,pforce:'',step:'basket',cname:q.optName})}break;
+  case'popen':if(p){const q=clone(p),ids=new Set(q.custom.map(x=>x.id));Object.assign(S,{undo:null,ik:'',optKey:q.optKey||'',ckey:q.optKey||'',amt:q.amt||0,amt0:q.amt||0,camt:{},tamt:{},mode:q.mode,optName:q.optName,prof:q.prof,ans:q.ans,cu:Object.assign({},S.cu,q.cu,(S.cu||{}).sit?S.cu:{},(q.cu||{}).money?{money:q.cu.money}:{}),alloc:Object.assign(Object.fromEntries(CATS.map(c=>[c.k,0])),q.alloc),pick:q.pick,custom:S.custom.filter(x=>!ids.has(x.id)).concat(q.custom),calloc:Object.assign(Object.fromEntries(CATS.map(c=>[c.k,0])),q.alloc),ctouch:[],ptouch:{},tilt:[],outCat:null,moved:'',ci:0,pid:q.id,eqT:0,pforce:'',step:'basket',cname:q.optName})}break;
   case'pren':S.pren=S.pren===d.id?'':d.id;S.pdel='';break;
   case'prenok':{const v=($('#pren').value||'').trim().slice(0,40);if(p&&v){p.name=v;savePorts()}S.pren='';break}
   case'pdel':if(S.pdel===d.id){PMEM=L.filter(x=>x.id!==d.id);savePorts();if(S.pid===d.id)S.pid=null;S.pdel=''}else S.pdel=d.id;break;
@@ -1360,7 +1365,7 @@ Rules: "found" false if you do not recognise it. "listed" true only if it can be
 const unsaved=()=>{const has=CATS.some(c=>(S.alloc[c.k]||0)>0&&Object.keys(S.pick[c.k]||{}).length),p=curP();return has&&(!p||pSig(p)!==pSig(S))};
 /* Un seul coussin, commun à tous les portefeuilles, avec sa propre monnaie. */
 function setCu(f,v){const u=cuU(),w={mon:u.money||LT.cur,[f]:v};S.cu={...u,money:(S.cu||{}).money||u.money,...w};for(const q of ports())q.cu={...q.cu,...w};savePorts()}
-const newP=()=>Object.assign(S,curPref()?{cu:{...S.cu,money:curPref()}}:{},{pid:null,undo:null,ik:'',hstep:'',pick:{},ptouch:{},calloc:null,ctouch:[],outCat:null,alloc:{},tilt:[],og:{},wm:{},st:'',ans:{},prof:null,pforce:'',eqT:0,qi:0,ci:0,optKey:'',ckey:'',optName:'',moved:'',camt:{},tamt:{},cmp:''});
+const newP=()=>Object.assign(S,curPref()?{cu:{...S.cu,money:curPref()}}:{},{pid:null,undo:null,ik:'',hstep:'',pick:{},ptouch:{},calloc:null,ctouch:[],outCat:null,alloc:{},tilt:[],og:{},wm:{},st:'',ans:{},prof:null,pforce:'',eqT:0,qi:0,ci:0,optKey:'',ckey:'',optName:'',moved:'',camt:{},tamt:{},amt0:0,cmp:''});
 function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back','home'].includes(a))S.addmsg='';const before=S.step+S.qi+'.'+S.ci+'.'+(S.lt||[]).length+(['hedge','cush'].includes(S.ptab)?S.ptab+(S.hs||''):'')+(S.step==='imp'?S.ik||'':''),c=active()[S.ci];
  if(a!=='psave'&&a!=='pcopy')S.pmsg='';if(a!==S.nc)S.nc='';if(a!=='reset')S.rst=0;
  switch(a){
@@ -1405,7 +1410,7 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'requiz':S.step='quiz';S.qi=0;break;
   case'eqt':{const v=+d.v,c=capEq();S.eqT=v>Math.min(80,c)?v:0;S.prof=!S.eqT?calcProf():v<=10?'ultra':v<=30?'def':v<=60?'mod':'off';S.pforce=RANK.indexOf(S.prof)>RANK.indexOf(calcProf())?S.prof:'';break}
   case'prof':S.eqT=0;S.prof=d.k;S.pforce=RANK.indexOf(d.k)>RANK.indexOf(calcProf())?d.k:'';break;
-  case'tocu':S.step='cushion';break;
+  case'tocu':if(S.step==='amount')S.amt0=S.amt||0;S.step='cushion';break;
   case'cunext':S.step='quiz';S.qi=0;break;
   case'cu':S.qd=1;S.eqT=0;S.pforce='';S.cu=S.cu||{money:'€'};S.cu[d.f]=S.cu[d.f]===d.v?'':d.v;break;
   case'toopt':S.step=S.mode==='mine'?'custom':'options';break;
@@ -1414,7 +1419,8 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'custom':S.step='custom';S.ckey='perso';S.cname='Ma répartition';S.cst='';S.cbase={...options()[0].a};if(!S.calloc){S.calloc={...S.cbase};S.ctouch=[]}break;
   case'optadj':{const o=options().find(x=>x.k===d.k);S.calloc={...o.a};S.cbase={...o.a};S.ctouch=[];S.ckey=S.prof+'ABC'.indexOf(d.k)+'*';S.cname=o.n+' (ajustée)';S.cst=o.st;S.step='custom';break}
   case'creset':S.calloc={...(S.cbase||options()[0].a)};S.ctouch=[];break;
-  case'cok':{const cl=classify(S.calloc),was=S.prof;S.outCat=cl.out?{n:cl.n,risk:cl.risk}:null;S.prof=cl.out?(cl.k==='ultra'?'def':cl.k==='or'?nearMain(S.calloc):'off'):cl.k;
+  case'amtk':if(d.v==='old')S.amt=S.amt0,S.camt={};else S.amt0=S.amt;break;
+  case'cok':{if(amtBad()&&+(($('#camtw')||{dataset:{}}).dataset.a)!==S.amt){render();$('#camtw').scrollIntoView({block:'center'});return}const cl=classify(S.calloc),was=S.prof;S.outCat=cl.out?{n:cl.n,risk:cl.risk}:null;S.prof=cl.out?(cl.k==='ultra'?'def':cl.k==='or'?nearMain(S.calloc):'off'):cl.k;
    if(S.mode==='mine')S.moved=`D'après ta répartition, ton portefeuille ressemble à un profil ${cl.n}${cl.out?', hors des 4 profils (risque '+cl.risk.toLowerCase()+')':''}.`;else S.moved=cl.out?`Ton portefeuille est classé « ${cl.n} », hors des 4 profils (risque ${cl.risk.toLowerCase()}).`:(cl.k!==was?`Ton portefeuille est classé « ${cl.n} ». Ton profil à toi ne change pas.`:'');
    S.optKey=S.ckey||'perso';setAlloc(S.calloc,S.cname||'Ma répartition');S.st=S.cst||'';break}
   case'tilt':{let t=(S.tilt||[]).filter(x=>x!==d.w);if(!(S.tilt||[]).includes(d.w)){t.push(d.w);if(d.w==='plusact')t=t.filter(x=>x!=='plusetf');if(d.w==='plusetf')t=t.filter(x=>x!=='plusact')}S.tilt=t;break}
@@ -1459,7 +1465,7 @@ document.addEventListener('input',e=>{const t=e.target,k=t.dataset.in;if(!k)retu
  else if(k==='pinc'){S.pinc=t.checked}
  else if(k==='othq'){suggest(t.value);return}
  else if(k==='cudep'||k==='cumoney'){S.cu=S.cu||{money:'€'};if(k==='cudep'){S.cu.deps=S.cu.deps||{};S.cu.deps[t.dataset.k]=t.value}else{S.cu.money=t.value;if(S.cu.mon)S.cu.mon=t.value}const r=$('#cures');if(r)r.innerHTML=cuResult();const tt=$('#cutot');if(tt)tt.innerHTML=`<span>Total par mois</span><span>${money(cuDep())}</span>`}
- else if(k==='cal'){S.camt={};setVal(S.calloc,t.dataset.k,t.value,S.ctouch);const tt=CATS.reduce((s,x)=>s+S.calloc[x.k],0);
+ else if(k==='cal'){if(amtBad()){S.amt=S.amt0;S.camt={};reRender()}S.camt={};setVal(S.calloc,t.dataset.k,t.value,S.ctouch);const tt=CATS.reduce((s,x)=>s+S.calloc[x.k],0);
   for(const x of CATS){const r=$('#r-'+x.k);if(r&&r!==t)r.value=S.calloc[x.k];$('#cv-'+x.k).innerHTML=S.calloc[x.k]+' %'+mon(S.calloc[x.k])}
   $('#cbar').innerHTML=bar(S.calloc,2);const ct=$('#ctot');ct.className='tot '+(tt===100?'good':'bad');ct.innerHTML=`<span>Total</span><span>${tt} %</span>`;$('#cok').disabled=tt!==100;$('#cwarn').innerHTML=cohHTML(S.calloc);$('#cmove').innerHTML=moveHTML(S.calloc)}
  save()});
@@ -1948,8 +1954,8 @@ ${S.prof==='ultra'?'':secn('tilt',"Adjust the suggestions (optional)",`<p class=
 
 function vCustom(){const a=S.calloc,t=CATS.reduce((s,c)=>s+a[c.k],0);if(S.mode==='mine'){return `<h2>Your current portfolio</h2><p class="lead">Enter the share of each category in your portfolio, as a percentage. Put 0% for what you don’t own. The other categories adjust to stay at 100%.</p>
 ${catAmt()}<div class="card"><div id="cbar">${bar(a,2)}</div>${CATS.map(c=>`<div class="crow"><label for="r-${c.k}">${c.n}${ib(c.k)}</label><input type="range" id="r-${c.k}" min="0" max="100" step="1" value="${a[c.k]}" data-in="cal" data-k="${c.k}"><output id="cv-${c.k}">${a[c.k]}%${mon(catP(c.k,a[c.k]))}</output></div>`).join('')}
-<div class="tot ${t===100?'good':'bad'}" id="ctot"><span>Total</span><span>${t}%</span></div></div><div id="cwarn"></div><div id="cmove" style="margin-top:14px">${moveHTML(a)}</div>
-<div class="nav"><button class="btn acc" id="cok" data-act="cok" ${t===100?'':'disabled'}>Continue: enter my holdings</button></div>`}
+<div class="tot ${t===100?'good':'bad'}" id="ctot"><span>Total</span><span>${t}%</span></div></div><div id="cwarn"></div><div id="cmove" style="margin-top:14px">${moveHTML(a)}</div><div id="camtb">${amtWarn()}</div>
+<div class="nav"><button class="btn acc" id="cok" data-act="cok" ${t===100?'':'disabled'}>${amtBad()?AW.go.replace("{x}",bm(S.amt)):'Continue: enter my holdings'}</button></div>`}
  return `<h2>Your allocation</h2><p class="lead">Move a category: the others adjust on their own to stay at 100%. The game first takes from what you haven’t touched yet, and what you set before moves last.</p>
 <div class="card"><div id="cbar">${bar(a,2)}</div>${CATS.map(c=>`<div class="crow"><label for="r-${c.k}">${c.n}${ib(c.k)}</label><input type="range" id="r-${c.k}" min="0" max="100" step="1" value="${a[c.k]}" data-in="cal" data-k="${c.k}"><output id="cv-${c.k}">${a[c.k]}%${mon(catP(c.k,a[c.k]))}</output></div>`).join('')}
 <div class="tot ${t===100?'good':'bad'}" id="ctot"><span>Total</span><span>${t}%</span></div></div><div id="cwarn" style="margin-top:14px">${cohHTML(a)}</div><div id="cmove" style="margin-top:14px">${moveHTML(a)}</div>
@@ -2230,13 +2236,18 @@ const amtCard=()=>`<div class="card soft" style="margin-bottom:14px"><label for=
 function toPct(o){const k=Object.keys(o),t=k.reduce((s,x)=>s+o[x],0),r={};if(!(t>0))return null;k.forEach(x=>r[x]=o[x]>0?Math.max(1,Math.floor(o[x]/t*100)):0);let d=100-k.reduce((s,x)=>s+r[x],0);const byRest=k.filter(x=>o[x]>0).sort((x,y)=>(o[y]/t*100-r[y])-(o[x]/t*100-r[x]));
  for(let i=0;d>0&&byRest.length;i++){r[byRest[i%byRest.length]]++;d--}while(d<0){const m=k.slice().sort((x,y)=>r[y]-r[x])[0];if(r[m]<=1)break;r[m]--;d++}return r}
 const amtRows=(L,v,ch)=>L.map(([id,n])=>`<div class="deprow"><label for="${ch}-${esc(id)}"><b>${n}</b></label><input type="number" id="${ch}-${esc(id)}" inputmode="decimal" min="0" step="any" placeholder="0" value="${v[id]>0?v[id]:''}" data-ch="${ch}" data-id="${esc(id)}"></div>`).join('');
+const AW={"up": "Careful: you said <b>{a}</b> at the start, but your amounts add up to <b>{b}</b>. Which one is right?", "dn": "You said <b>{a}</b> at the start, but you have only split <b>{b}</b>. <b>{c}</b> is left to place.", "k": "Keep {x}", "go": "Continue with {x}", "ti": "Careful: your amounts add up to <b>{b}</b>, but this category is worth about <b>{a}</b>. Only the percentages will be kept."},bm=v=>'<bdi style="white-space:nowrap">'+money(v)+'</bdi>';
+/* Montants saisis par catégorie différents du total annoncé au départ : on prévient, on ne bloque pas. */
+const amtBad=()=>S.mode==='mine'&&S.amt0>0&&Object.values(S.camt||{}).some(x=>x>0)&&Math.abs(S.amt-S.amt0)>=1;
+const amtWarn=()=>amtBad()?`<div class="alert" id="camtw" data-a="${S.amt}" role="alert" style="margin:14px 0 0">${(S.amt>S.amt0?AW.up:AW.dn).replace('{a}',bm(S.amt0)).replace('{b}',bm(S.amt)).replace('{c}',bm(S.amt0-S.amt))}<div class="chips" style="margin-top:10px"><button class="chip" data-act="amtk" data-v="old">${AW.k.replace('{x}',bm(S.amt0))}</button><button class="chip" data-act="amtk" data-v="new">${AW.k.replace('{x}',bm(S.amt))}</button></div></div>`:'';
+const titWarn=(c,ids,v)=>{if(!(S.amt>0)||!ids.every(i=>v[i]>0))return '';const b=ids.reduce((x,i)=>x+v[i],0),a=S.amt*catP(c.k,S.alloc[c.k])/100;return Math.abs(a-b)>Math.max(1,S.amt*.02)?`<div class="alert" role="alert" style="margin:12px 0 0">${AW.ti.replace('{a}',bm(a)).replace('{b}',bm(b))}</div>`:''};
 const catAmt=()=>{const v=S.camt||{},has=Object.values(v).some(x=>x>0);return `<details class="grp" style="margin:0 0 14px" ${has||S.mopen?'open':''}><summary><span>I'd rather enter my amounts</span>${has?`<span class="gc">${money(S.amt||0)}</span>`:''}</summary><div style="padding-bottom:14px"><div class="row" style="flex-wrap:nowrap;justify-content:space-between"><p class="small" style="margin:0">Enter what you have in each category, all in the same currency. Percentages are worked out for you.</p>${curSel()}</div>${amtRows(CATS.map(c=>[c.k,c.n]),v,'camt')}</div></details>`};
-const titAmt=(c,ids)=>{if(S.mode!=='mine'||ids.length<2)return '';const v=(S.tamt||{})[c.k]||{},has=ids.some(i=>v[i]>0);return `<details class="grp" style="margin:12px 0 0" ${has?'open':''}><summary><span>I'd rather enter my amounts</span></summary><div style="padding-bottom:14px"><p class="small" style="margin:0">Enter what you have in each investment. Percentages are worked out once everything is filled in.</p>${amtRows(ids.map(i=>[i,nm(byId(i))]),v,'tamt')}</div></details>`};
+const titAmt=(c,ids)=>{if(S.mode!=='mine'||ids.length<2)return '';const v=(S.tamt||{})[c.k]||{},has=ids.some(i=>v[i]>0);return `<details class="grp" style="margin:12px 0 0" ${has?'open':''}><summary><span>I'd rather enter my amounts</span></summary><div style="padding-bottom:14px"><p class="small" style="margin:0">Enter what you have in each investment. Percentages are worked out once everything is filled in.</p>${amtRows(ids.map(i=>[i,nm(byId(i))]),v,'tamt')}${titWarn(c,ids,v)}</div></details>`};
 function reRender(){save();setTimeout(()=>{const f=document.activeElement&&document.activeElement.id;render();const e=f&&document.getElementById(f);if(e)e.focus({preventScroll:true})},0)}
 function amtChange(t){const k=t.dataset.ch,v=Math.min(1e12,Math.max(0,+t.value||0)),id=t.dataset.id;
- if(k==='amt'){S.amt=v;S.camt={};S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0]}
+ if(k==='amt'){S.amt=S.amt0=v;S.camt={};S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0]}
  else if(k==='amtcur'){S.cu=S.cu||{};S.cu.money=t.value}
- else if(k==='camt'){S.camt=S.camt||{};S.camt[id]=v;S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0];const o=Object.fromEntries(CATS.map(c=>[c.k,S.camt[c.k]||0])),r=toPct(o);if(r){S.amt=Object.values(o).reduce((x,y)=>x+y,0);S.calloc=r;S.ctouch=[]}}
+ else if(k==='camt'){S.camt=S.camt||{};S.camt[id]=v;S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0];const o=Object.fromEntries(CATS.map(c=>[c.k,S.camt[c.k]||0])),r=toPct(o);if(r){S.amt=Object.values(o).reduce((x,y)=>x+y,0);S.calloc=r;S.ctouch=[]}else if(S.amt0>0)S.amt=S.amt0}
  else if(k==='tamt'){const c=active()[S.ci];S.tamt=S.tamt||{};const m=S.tamt[c.k]=S.tamt[c.k]||{};m[id]=v;const ids=Object.keys(S.pick[c.k]||{});if(ids.length&&ids.every(i=>m[i]>0)){const r=toPct(Object.fromEntries(ids.map(i=>[i,m[i]])));if(r){S.pick[c.k]=r;S.ptouch[c.k]=[]}}}
  reRender()}
 
@@ -2409,7 +2420,7 @@ function portAct(a,d){const L=ports(),p=L.find(x=>x.id===d.id);
   case'ports':if(S.step!=='ports')S.pback=S.step;S.step='ports';S.ptab=S.ptab==='all'?'all':'list';S.pdel=S.pren=S.pimsg='';break;
   case'ptab':S.ptab=d.k;break;
   case'psave':case'pcopy':{const n=(($('#pname')||{}).value||'').trim().slice(0,40)||defName(),o=a==='psave'&&curP(),now=Date.now();if(o)Object.assign(o,snap(),{name:n,u:now});else{const q={id:'P'+now.toString(36)+Math.floor(Math.random()*99),name:a==='pcopy'&&L.some(x=>x.name===n)?n.slice(0,36)+' (2)':n,t:now,u:now,...snap()};L.push(q);S.pid=q.id}S.pmsg=savePorts()?'ok':'ko';break}
-  case'popen':if(p){const q=clone(p),ids=new Set(q.custom.map(x=>x.id));Object.assign(S,{undo:null,ik:'',optKey:q.optKey||'',ckey:q.optKey||'',amt:q.amt||0,camt:{},tamt:{},mode:q.mode,optName:q.optName,prof:q.prof,ans:q.ans,cu:Object.assign({},S.cu,q.cu,(S.cu||{}).sit?S.cu:{},(q.cu||{}).money?{money:q.cu.money}:{}),alloc:Object.assign(Object.fromEntries(CATS.map(c=>[c.k,0])),q.alloc),pick:q.pick,custom:S.custom.filter(x=>!ids.has(x.id)).concat(q.custom),calloc:Object.assign(Object.fromEntries(CATS.map(c=>[c.k,0])),q.alloc),ctouch:[],ptouch:{},tilt:[],outCat:null,moved:'',ci:0,pid:q.id,eqT:0,pforce:'',step:'basket',cname:q.optName})}break;
+  case'popen':if(p){const q=clone(p),ids=new Set(q.custom.map(x=>x.id));Object.assign(S,{undo:null,ik:'',optKey:q.optKey||'',ckey:q.optKey||'',amt:q.amt||0,amt0:q.amt||0,camt:{},tamt:{},mode:q.mode,optName:q.optName,prof:q.prof,ans:q.ans,cu:Object.assign({},S.cu,q.cu,(S.cu||{}).sit?S.cu:{},(q.cu||{}).money?{money:q.cu.money}:{}),alloc:Object.assign(Object.fromEntries(CATS.map(c=>[c.k,0])),q.alloc),pick:q.pick,custom:S.custom.filter(x=>!ids.has(x.id)).concat(q.custom),calloc:Object.assign(Object.fromEntries(CATS.map(c=>[c.k,0])),q.alloc),ctouch:[],ptouch:{},tilt:[],outCat:null,moved:'',ci:0,pid:q.id,eqT:0,pforce:'',step:'basket',cname:q.optName})}break;
   case'pren':S.pren=S.pren===d.id?'':d.id;S.pdel='';break;
   case'prenok':{const v=($('#pren').value||'').trim().slice(0,40);if(p&&v){p.name=v;savePorts()}S.pren='';break}
   case'pdel':if(S.pdel===d.id){PMEM=L.filter(x=>x.id!==d.id);savePorts();if(S.pid===d.id)S.pid=null;S.pdel=''}else S.pdel=d.id;break;
@@ -2468,7 +2479,7 @@ Rules: "found" false if you do not recognise it. "listed" true only if it can be
 const unsaved=()=>{const has=CATS.some(c=>(S.alloc[c.k]||0)>0&&Object.keys(S.pick[c.k]||{}).length),p=curP();return has&&(!p||pSig(p)!==pSig(S))};
 /* Un seul coussin, commun à tous les portefeuilles, avec sa propre monnaie. */
 function setCu(f,v){const u=cuU(),w={mon:u.money||LT.cur,[f]:v};S.cu={...u,money:(S.cu||{}).money||u.money,...w};for(const q of ports())q.cu={...q.cu,...w};savePorts()}
-const newP=()=>Object.assign(S,curPref()?{cu:{...S.cu,money:curPref()}}:{},{pid:null,undo:null,ik:'',hstep:'',pick:{},ptouch:{},calloc:null,ctouch:[],outCat:null,alloc:{},tilt:[],og:{},wm:{},st:'',ans:{},prof:null,pforce:'',eqT:0,qi:0,ci:0,optKey:'',ckey:'',optName:'',moved:'',camt:{},tamt:{},cmp:''});
+const newP=()=>Object.assign(S,curPref()?{cu:{...S.cu,money:curPref()}}:{},{pid:null,undo:null,ik:'',hstep:'',pick:{},ptouch:{},calloc:null,ctouch:[],outCat:null,alloc:{},tilt:[],og:{},wm:{},st:'',ans:{},prof:null,pforce:'',eqT:0,qi:0,ci:0,optKey:'',ckey:'',optName:'',moved:'',camt:{},tamt:{},amt0:0,cmp:''});
 function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back','home'].includes(a))S.addmsg='';const before=S.step+S.qi+'.'+S.ci+'.'+(S.lt||[]).length+(['hedge','cush'].includes(S.ptab)?S.ptab+(S.hs||''):'')+(S.step==='imp'?S.ik||'':''),c=active()[S.ci];
  if(a!=='psave'&&a!=='pcopy')S.pmsg='';if(a!==S.nc)S.nc='';if(a!=='reset')S.rst=0;
  switch(a){
@@ -2513,7 +2524,7 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'requiz':S.step='quiz';S.qi=0;break;
   case'eqt':{const v=+d.v,c=capEq();S.eqT=v>Math.min(80,c)?v:0;S.prof=!S.eqT?calcProf():v<=10?'ultra':v<=30?'def':v<=60?'mod':'off';S.pforce=RANK.indexOf(S.prof)>RANK.indexOf(calcProf())?S.prof:'';break}
   case'prof':S.eqT=0;S.prof=d.k;S.pforce=RANK.indexOf(d.k)>RANK.indexOf(calcProf())?d.k:'';break;
-  case'tocu':S.step='cushion';break;
+  case'tocu':if(S.step==='amount')S.amt0=S.amt||0;S.step='cushion';break;
   case'cunext':S.step='quiz';S.qi=0;break;
   case'cu':S.qd=1;S.eqT=0;S.pforce='';S.cu=S.cu||{money:'$'};S.cu[d.f]=S.cu[d.f]===d.v?'':d.v;break;
   case'toopt':S.step=S.mode==='mine'?'custom':'options';break;
@@ -2522,7 +2533,8 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'custom':S.step='custom';S.ckey='perso';S.cname='My allocation';S.cst='';S.cbase={...options()[0].a};if(!S.calloc){S.calloc={...S.cbase};S.ctouch=[]}break;
   case'optadj':{const o=options().find(x=>x.k===d.k);S.calloc={...o.a};S.cbase={...o.a};S.ctouch=[];S.ckey=S.prof+'ABC'.indexOf(d.k)+'*';S.cname=o.n+' (adjusted)';S.cst=o.st;S.step='custom';break}
   case'creset':S.calloc={...(S.cbase||options()[0].a)};S.ctouch=[];break;
-  case'cok':{const cl=classify(S.calloc),was=S.prof;S.outCat=cl.out?{n:cl.n,risk:cl.risk}:null;S.prof=cl.out?(cl.k==='ultra'?'def':cl.k==='or'?nearMain(S.calloc):'off'):cl.k;
+  case'amtk':if(d.v==='old')S.amt=S.amt0,S.camt={};else S.amt0=S.amt;break;
+  case'cok':{if(amtBad()&&+(($('#camtw')||{dataset:{}}).dataset.a)!==S.amt){render();$('#camtw').scrollIntoView({block:'center'});return}const cl=classify(S.calloc),was=S.prof;S.outCat=cl.out?{n:cl.n,risk:cl.risk}:null;S.prof=cl.out?(cl.k==='ultra'?'def':cl.k==='or'?nearMain(S.calloc):'off'):cl.k;
    if(S.mode==='mine')S.moved=`Based on your allocation, your portfolio looks like a profile ${cl.n}${cl.out?', outside the 4 profiles (risk '+cl.risk.toLowerCase()+')':''}.`;else S.moved=cl.out?`Your portfolio is classified as “ ${cl.n} ”, outside the 4 profiles (risk ${cl.risk.toLowerCase()}).`:(cl.k!==was?`Your portfolio is classified as “${cl.n}”. Your own profile does not change.`:'');
    S.optKey=S.ckey||'perso';setAlloc(S.calloc,S.cname||'My allocation');S.st=S.cst||'';break}
   case'tilt':{let t=(S.tilt||[]).filter(x=>x!==d.w);if(!(S.tilt||[]).includes(d.w)){t.push(d.w);if(d.w==='plusact')t=t.filter(x=>x!=='plusetf');if(d.w==='plusetf')t=t.filter(x=>x!=='plusact')}S.tilt=t;break}
@@ -2567,7 +2579,7 @@ document.addEventListener('input',e=>{const t=e.target,k=t.dataset.in;if(!k)retu
  else if(k==='pinc'){S.pinc=t.checked}
  else if(k==='othq'){suggest(t.value);return}
  else if(k==='cudep'||k==='cumoney'){S.cu=S.cu||{money:'$'};if(k==='cudep'){S.cu.deps=S.cu.deps||{};S.cu.deps[t.dataset.k]=t.value}else{S.cu.money=t.value;if(S.cu.mon)S.cu.mon=t.value}const r=$('#cures');if(r)r.innerHTML=cuResult();const tt=$('#cutot');if(tt)tt.innerHTML=`<span>Total per month</span><span>${money(cuDep())}</span>`}
- else if(k==='cal'){S.camt={};setVal(S.calloc,t.dataset.k,t.value,S.ctouch);const tt=CATS.reduce((s,x)=>s+S.calloc[x.k],0);
+ else if(k==='cal'){if(amtBad()){S.amt=S.amt0;S.camt={};reRender()}S.camt={};setVal(S.calloc,t.dataset.k,t.value,S.ctouch);const tt=CATS.reduce((s,x)=>s+S.calloc[x.k],0);
   for(const x of CATS){const r=$('#r-'+x.k);if(r&&r!==t)r.value=S.calloc[x.k];$('#cv-'+x.k).innerHTML=S.calloc[x.k]+'%'+mon(S.calloc[x.k])}
   $('#cbar').innerHTML=bar(S.calloc,2);const ct=$('#ctot');ct.className='tot '+(tt===100?'good':'bad');ct.innerHTML=`<span>Total</span><span>${tt}%</span>`;$('#cok').disabled=tt!==100;$('#cwarn').innerHTML=cohHTML(S.calloc);$('#cmove').innerHTML=moveHTML(S.calloc)}
  save()});
@@ -3056,8 +3068,8 @@ ${S.prof==='ultra'?'':secn('tilt',"להתאים את ההצעות (לא חובה
 
 function vCustom(){const a=S.calloc,t=CATS.reduce((s,c)=>s+a[c.k],0);if(S.mode==='mine'){return `<h2>התיק הנוכחי שלך</h2><p class="lead">יש לציין את החלק של כל קטגוריה בתיק שלך, באחוזים, ו־0% על מה שאין לך. שאר הקטגוריות מתכווננות כדי להישאר על 100%.</p>
 ${catAmt()}<div class="card"><div id="cbar">${bar(a,2)}</div>${CATS.map(c=>`<div class="crow"><label for="r-${c.k}">${c.n}${ib(c.k)}</label><input type="range" id="r-${c.k}" min="0" max="100" step="1" value="${a[c.k]}" data-in="cal" data-k="${c.k}"><output id="cv-${c.k}">${a[c.k]}%${mon(catP(c.k,a[c.k]))}</output></div>`).join('')}
-<div class="tot ${t===100?'good':'bad'}" id="ctot"><span>סך הכול</span><span>${t}%</span></div></div><div id="cwarn"></div><div id="cmove" style="margin-top:14px">${moveHTML(a)}</div>
-<div class="nav"><button class="btn acc" id="cok" data-act="cok" ${t===100?'':'disabled'}>להמשיך: לציין את הניירות שלי</button></div>`}
+<div class="tot ${t===100?'good':'bad'}" id="ctot"><span>סך הכול</span><span>${t}%</span></div></div><div id="cwarn"></div><div id="cmove" style="margin-top:14px">${moveHTML(a)}</div><div id="camtb">${amtWarn()}</div>
+<div class="nav"><button class="btn acc" id="cok" data-act="cok" ${t===100?'':'disabled'}>${amtBad()?AW.go.replace("{x}",bm(S.amt)):'להמשיך: לציין את הניירות שלי'}</button></div>`}
  return `<h2>החלוקה שלך</h2><p class="lead">מזיזים קטגוריה: האחרות מתכווננות לבד כדי להישאר על 100%. המשחק לוקח קודם ממה שעוד לא נגעת בו, ומה שכבר כיוונת זז אחרון.</p>
 <div class="card"><div id="cbar">${bar(a,2)}</div>${CATS.map(c=>`<div class="crow"><label for="r-${c.k}">${c.n}${ib(c.k)}</label><input type="range" id="r-${c.k}" min="0" max="100" step="1" value="${a[c.k]}" data-in="cal" data-k="${c.k}"><output id="cv-${c.k}">${a[c.k]}%${mon(catP(c.k,a[c.k]))}</output></div>`).join('')}
 <div class="tot ${t===100?'good':'bad'}" id="ctot"><span>סך הכול</span><span>${t}%</span></div></div><div id="cwarn" style="margin-top:14px">${cohHTML(a)}</div><div id="cmove" style="margin-top:14px">${moveHTML(a)}</div>
@@ -3338,13 +3350,18 @@ const amtCard=()=>`<div class="card soft" style="margin-bottom:14px"><label for=
 function toPct(o){const k=Object.keys(o),t=k.reduce((s,x)=>s+o[x],0),r={};if(!(t>0))return null;k.forEach(x=>r[x]=o[x]>0?Math.max(1,Math.floor(o[x]/t*100)):0);let d=100-k.reduce((s,x)=>s+r[x],0);const byRest=k.filter(x=>o[x]>0).sort((x,y)=>(o[y]/t*100-r[y])-(o[x]/t*100-r[x]));
  for(let i=0;d>0&&byRest.length;i++){r[byRest[i%byRest.length]]++;d--}while(d<0){const m=k.slice().sort((x,y)=>r[y]-r[x])[0];if(r[m]<=1)break;r[m]--;d++}return r}
 const amtRows=(L,v,ch)=>L.map(([id,n])=>`<div class="deprow"><label for="${ch}-${esc(id)}"><b>${n}</b></label><input type="number" id="${ch}-${esc(id)}" inputmode="decimal" min="0" step="any" placeholder="0" value="${v[id]>0?v[id]:''}" data-ch="${ch}" data-id="${esc(id)}"></div>`).join('');
+const AW={"up": "שימו לב: בהתחלה צוין <b>{a}</b>, אבל הסכומים מגיעים ל־<b>{b}</b>. מה נכון?", "dn": "בהתחלה צוין <b>{a}</b>, אבל חולקו רק <b>{b}</b>. נשאר לחלק <b>{c}</b>.", "k": "להשאיר {x}", "go": "להמשיך עם {x}", "ti": "שימו לב: הסכומים מגיעים ל־<b>{b}</b>, אבל הקטגוריה שווה בערך <b>{a}</b>. רק האחוזים יישמרו."},bm=v=>'<bdi style="white-space:nowrap">'+money(v)+'</bdi>';
+/* Montants saisis par catégorie différents du total annoncé au départ : on prévient, on ne bloque pas. */
+const amtBad=()=>S.mode==='mine'&&S.amt0>0&&Object.values(S.camt||{}).some(x=>x>0)&&Math.abs(S.amt-S.amt0)>=1;
+const amtWarn=()=>amtBad()?`<div class="alert" id="camtw" data-a="${S.amt}" role="alert" style="margin:14px 0 0">${(S.amt>S.amt0?AW.up:AW.dn).replace('{a}',bm(S.amt0)).replace('{b}',bm(S.amt)).replace('{c}',bm(S.amt0-S.amt))}<div class="chips" style="margin-top:10px"><button class="chip" data-act="amtk" data-v="old">${AW.k.replace('{x}',bm(S.amt0))}</button><button class="chip" data-act="amtk" data-v="new">${AW.k.replace('{x}',bm(S.amt))}</button></div></div>`:'';
+const titWarn=(c,ids,v)=>{if(!(S.amt>0)||!ids.every(i=>v[i]>0))return '';const b=ids.reduce((x,i)=>x+v[i],0),a=S.amt*catP(c.k,S.alloc[c.k])/100;return Math.abs(a-b)>Math.max(1,S.amt*.02)?`<div class="alert" role="alert" style="margin:12px 0 0">${AW.ti.replace('{a}',bm(a)).replace('{b}',bm(b))}</div>`:''};
 const catAmt=()=>{const v=S.camt||{},has=Object.values(v).some(x=>x>0);return `<details class="grp" style="margin:0 0 14px" ${has||S.mopen?'open':''}><summary><span>עדיף לי להזין סכומים</span>${has?`<span class="gc">${money(S.amt||0)}</span>`:''}</summary><div style="padding-bottom:14px"><div class="row" style="flex-wrap:nowrap;justify-content:space-between"><p class="small" style="margin:0">מזינים כמה יש לך בכל קטגוריה, הכול באותו מטבע. האחוזים מחושבים לבד.</p>${curSel()}</div>${amtRows(CATS.map(c=>[c.k,c.n]),v,'camt')}</div></details>`};
-const titAmt=(c,ids)=>{if(S.mode!=='mine'||ids.length<2)return '';const v=(S.tamt||{})[c.k]||{},has=ids.some(i=>v[i]>0);return `<details class="grp" style="margin:12px 0 0" ${has?'open':''}><summary><span>עדיף לי להזין סכומים</span></summary><div style="padding-bottom:14px"><p class="small" style="margin:0">מזינים כמה יש לך בכל השקעה. האחוזים מחושבים כשהכול מלא.</p>${amtRows(ids.map(i=>[i,nm(byId(i))]),v,'tamt')}</div></details>`};
+const titAmt=(c,ids)=>{if(S.mode!=='mine'||ids.length<2)return '';const v=(S.tamt||{})[c.k]||{},has=ids.some(i=>v[i]>0);return `<details class="grp" style="margin:12px 0 0" ${has?'open':''}><summary><span>עדיף לי להזין סכומים</span></summary><div style="padding-bottom:14px"><p class="small" style="margin:0">מזינים כמה יש לך בכל השקעה. האחוזים מחושבים כשהכול מלא.</p>${amtRows(ids.map(i=>[i,nm(byId(i))]),v,'tamt')}${titWarn(c,ids,v)}</div></details>`};
 function reRender(){save();setTimeout(()=>{const f=document.activeElement&&document.activeElement.id;render();const e=f&&document.getElementById(f);if(e)e.focus({preventScroll:true})},0)}
 function amtChange(t){const k=t.dataset.ch,v=Math.min(1e12,Math.max(0,+t.value||0)),id=t.dataset.id;
- if(k==='amt'){S.amt=v;S.camt={};S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0]}
+ if(k==='amt'){S.amt=S.amt0=v;S.camt={};S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0]}
  else if(k==='amtcur'){S.cu=S.cu||{};S.cu.money=t.value}
- else if(k==='camt'){S.camt=S.camt||{};S.camt[id]=v;S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0];const o=Object.fromEntries(CATS.map(c=>[c.k,S.camt[c.k]||0])),r=toPct(o);if(r){S.amt=Object.values(o).reduce((x,y)=>x+y,0);S.calloc=r;S.ctouch=[]}}
+ else if(k==='camt'){S.camt=S.camt||{};S.camt[id]=v;S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0];const o=Object.fromEntries(CATS.map(c=>[c.k,S.camt[c.k]||0])),r=toPct(o);if(r){S.amt=Object.values(o).reduce((x,y)=>x+y,0);S.calloc=r;S.ctouch=[]}else if(S.amt0>0)S.amt=S.amt0}
  else if(k==='tamt'){const c=active()[S.ci];S.tamt=S.tamt||{};const m=S.tamt[c.k]=S.tamt[c.k]||{};m[id]=v;const ids=Object.keys(S.pick[c.k]||{});if(ids.length&&ids.every(i=>m[i]>0)){const r=toPct(Object.fromEntries(ids.map(i=>[i,m[i]])));if(r){S.pick[c.k]=r;S.ptouch[c.k]=[]}}}
  reRender()}
 
@@ -3517,7 +3534,7 @@ function portAct(a,d){const L=ports(),p=L.find(x=>x.id===d.id);
   case'ports':if(S.step!=='ports')S.pback=S.step;S.step='ports';S.ptab=S.ptab==='all'?'all':'list';S.pdel=S.pren=S.pimsg='';break;
   case'ptab':S.ptab=d.k;break;
   case'psave':case'pcopy':{const n=(($('#pname')||{}).value||'').trim().slice(0,40)||defName(),o=a==='psave'&&curP(),now=Date.now();if(o)Object.assign(o,snap(),{name:n,u:now});else{const q={id:'P'+now.toString(36)+Math.floor(Math.random()*99),name:a==='pcopy'&&L.some(x=>x.name===n)?n.slice(0,36)+' (2)':n,t:now,u:now,...snap()};L.push(q);S.pid=q.id}S.pmsg=savePorts()?'ok':'ko';break}
-  case'popen':if(p){const q=clone(p),ids=new Set(q.custom.map(x=>x.id));Object.assign(S,{undo:null,ik:'',optKey:q.optKey||'',ckey:q.optKey||'',amt:q.amt||0,camt:{},tamt:{},mode:q.mode,optName:q.optName,prof:q.prof,ans:q.ans,cu:Object.assign({},S.cu,q.cu,(S.cu||{}).sit?S.cu:{},(q.cu||{}).money?{money:q.cu.money}:{}),alloc:Object.assign(Object.fromEntries(CATS.map(c=>[c.k,0])),q.alloc),pick:q.pick,custom:S.custom.filter(x=>!ids.has(x.id)).concat(q.custom),calloc:Object.assign(Object.fromEntries(CATS.map(c=>[c.k,0])),q.alloc),ctouch:[],ptouch:{},tilt:[],outCat:null,moved:'',ci:0,pid:q.id,eqT:0,pforce:'',step:'basket',cname:q.optName})}break;
+  case'popen':if(p){const q=clone(p),ids=new Set(q.custom.map(x=>x.id));Object.assign(S,{undo:null,ik:'',optKey:q.optKey||'',ckey:q.optKey||'',amt:q.amt||0,amt0:q.amt||0,camt:{},tamt:{},mode:q.mode,optName:q.optName,prof:q.prof,ans:q.ans,cu:Object.assign({},S.cu,q.cu,(S.cu||{}).sit?S.cu:{},(q.cu||{}).money?{money:q.cu.money}:{}),alloc:Object.assign(Object.fromEntries(CATS.map(c=>[c.k,0])),q.alloc),pick:q.pick,custom:S.custom.filter(x=>!ids.has(x.id)).concat(q.custom),calloc:Object.assign(Object.fromEntries(CATS.map(c=>[c.k,0])),q.alloc),ctouch:[],ptouch:{},tilt:[],outCat:null,moved:'',ci:0,pid:q.id,eqT:0,pforce:'',step:'basket',cname:q.optName})}break;
   case'pren':S.pren=S.pren===d.id?'':d.id;S.pdel='';break;
   case'prenok':{const v=($('#pren').value||'').trim().slice(0,40);if(p&&v){p.name=v;savePorts()}S.pren='';break}
   case'pdel':if(S.pdel===d.id){PMEM=L.filter(x=>x.id!==d.id);savePorts();if(S.pid===d.id)S.pid=null;S.pdel=''}else S.pdel=d.id;break;
@@ -3576,7 +3593,7 @@ Rules: "found" false if you do not recognise it. "listed" true only if it can be
 const unsaved=()=>{const has=CATS.some(c=>(S.alloc[c.k]||0)>0&&Object.keys(S.pick[c.k]||{}).length),p=curP();return has&&(!p||pSig(p)!==pSig(S))};
 /* Un seul coussin, commun à tous les portefeuilles, avec sa propre monnaie. */
 function setCu(f,v){const u=cuU(),w={mon:u.money||LT.cur,[f]:v};S.cu={...u,money:(S.cu||{}).money||u.money,...w};for(const q of ports())q.cu={...q.cu,...w};savePorts()}
-const newP=()=>Object.assign(S,curPref()?{cu:{...S.cu,money:curPref()}}:{},{pid:null,undo:null,ik:'',hstep:'',pick:{},ptouch:{},calloc:null,ctouch:[],outCat:null,alloc:{},tilt:[],og:{},wm:{},st:'',ans:{},prof:null,pforce:'',eqT:0,qi:0,ci:0,optKey:'',ckey:'',optName:'',moved:'',camt:{},tamt:{},cmp:''});
+const newP=()=>Object.assign(S,curPref()?{cu:{...S.cu,money:curPref()}}:{},{pid:null,undo:null,ik:'',hstep:'',pick:{},ptouch:{},calloc:null,ctouch:[],outCat:null,alloc:{},tilt:[],og:{},wm:{},st:'',ans:{},prof:null,pforce:'',eqT:0,qi:0,ci:0,optKey:'',ckey:'',optName:'',moved:'',camt:{},tamt:{},amt0:0,cmp:''});
 function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','back','home'].includes(a))S.addmsg='';const before=S.step+S.qi+'.'+S.ci+'.'+(S.lt||[]).length+(['hedge','cush'].includes(S.ptab)?S.ptab+(S.hs||''):'')+(S.step==='imp'?S.ik||'':''),c=active()[S.ci];
  if(a!=='psave'&&a!=='pcopy')S.pmsg='';if(a!==S.nc)S.nc='';if(a!=='reset')S.rst=0;
  switch(a){
@@ -3621,7 +3638,7 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'requiz':S.step='quiz';S.qi=0;break;
   case'eqt':{const v=+d.v,c=capEq();S.eqT=v>Math.min(80,c)?v:0;S.prof=!S.eqT?calcProf():v<=10?'ultra':v<=30?'def':v<=60?'mod':'off';S.pforce=RANK.indexOf(S.prof)>RANK.indexOf(calcProf())?S.prof:'';break}
   case'prof':S.eqT=0;S.prof=d.k;S.pforce=RANK.indexOf(d.k)>RANK.indexOf(calcProf())?d.k:'';break;
-  case'tocu':S.step='cushion';break;
+  case'tocu':if(S.step==='amount')S.amt0=S.amt||0;S.step='cushion';break;
   case'cunext':S.step='quiz';S.qi=0;break;
   case'cu':S.qd=1;S.eqT=0;S.pforce='';S.cu=S.cu||{money:'₪'};S.cu[d.f]=S.cu[d.f]===d.v?'':d.v;break;
   case'toopt':S.step=S.mode==='mine'?'custom':'options';break;
@@ -3630,7 +3647,8 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'custom':S.step='custom';S.ckey='perso';S.cname='החלוקה שלי';S.cst='';S.cbase={...options()[0].a};if(!S.calloc){S.calloc={...S.cbase};S.ctouch=[]}break;
   case'optadj':{const o=options().find(x=>x.k===d.k);S.calloc={...o.a};S.cbase={...o.a};S.ctouch=[];S.ckey=S.prof+'ABC'.indexOf(d.k)+'*';S.cname=o.n+' (מכוונן)';S.cst=o.st;S.step='custom';break}
   case'creset':S.calloc={...(S.cbase||options()[0].a)};S.ctouch=[];break;
-  case'cok':{const cl=classify(S.calloc),was=S.prof;S.outCat=cl.out?{n:cl.n,risk:cl.risk}:null;S.prof=cl.out?(cl.k==='ultra'?'def':cl.k==='or'?nearMain(S.calloc):'off'):cl.k;
+  case'amtk':if(d.v==='old')S.amt=S.amt0,S.camt={};else S.amt0=S.amt;break;
+  case'cok':{if(amtBad()&&+(($('#camtw')||{dataset:{}}).dataset.a)!==S.amt){render();$('#camtw').scrollIntoView({block:'center'});return}const cl=classify(S.calloc),was=S.prof;S.outCat=cl.out?{n:cl.n,risk:cl.risk}:null;S.prof=cl.out?(cl.k==='ultra'?'def':cl.k==='or'?nearMain(S.calloc):'off'):cl.k;
    if(S.mode==='mine')S.moved=`לפי החלוקה שלך, התיק שלך דומה לפרופיל ${cl.n}${cl.out?', מחוץ ל־4 הפרופילים (סיכון '+cl.risk.toLowerCase()+')':''}.`;else S.moved=cl.out?`התיק שלך מסווג כ־״ ${cl.n} ״, מחוץ ל־4 הפרופילים (סיכון ${cl.risk.toLowerCase()}).`:(cl.k!==was?`התיק שלך מסווג כ־״${cl.n}״. הפרופיל שלך לא משתנה.`:'');
    S.optKey=S.ckey||'perso';setAlloc(S.calloc,S.cname||'החלוקה שלי');S.st=S.cst||'';break}
   case'tilt':{let t=(S.tilt||[]).filter(x=>x!==d.w);if(!(S.tilt||[]).includes(d.w)){t.push(d.w);if(d.w==='plusact')t=t.filter(x=>x!=='plusetf');if(d.w==='plusetf')t=t.filter(x=>x!=='plusact')}S.tilt=t;break}
@@ -3675,7 +3693,7 @@ document.addEventListener('input',e=>{const t=e.target,k=t.dataset.in;if(!k)retu
  else if(k==='pinc'){S.pinc=t.checked}
  else if(k==='othq'){suggest(t.value);return}
  else if(k==='cudep'||k==='cumoney'){S.cu=S.cu||{money:'₪'};if(k==='cudep'){S.cu.deps=S.cu.deps||{};S.cu.deps[t.dataset.k]=t.value}else{S.cu.money=t.value;if(S.cu.mon)S.cu.mon=t.value}const r=$('#cures');if(r)r.innerHTML=cuResult();const tt=$('#cutot');if(tt)tt.innerHTML=`<span>סך הכול בחודש</span><span>${money(cuDep())}</span>`}
- else if(k==='cal'){S.camt={};setVal(S.calloc,t.dataset.k,t.value,S.ctouch);const tt=CATS.reduce((s,x)=>s+S.calloc[x.k],0);
+ else if(k==='cal'){if(amtBad()){S.amt=S.amt0;S.camt={};reRender()}S.camt={};setVal(S.calloc,t.dataset.k,t.value,S.ctouch);const tt=CATS.reduce((s,x)=>s+S.calloc[x.k],0);
   for(const x of CATS){const r=$('#r-'+x.k);if(r&&r!==t)r.value=S.calloc[x.k];$('#cv-'+x.k).innerHTML=S.calloc[x.k]+'%'+mon(S.calloc[x.k])}
   $('#cbar').innerHTML=bar(S.calloc,2);const ct=$('#ctot');ct.className='tot '+(tt===100?'good':'bad');ct.innerHTML=`<span>סך הכול</span><span>${tt}%</span>`;$('#cok').disabled=tt!==100;$('#cwarn').innerHTML=cohHTML(S.calloc);$('#cmove').innerHTML=moveHTML(S.calloc)}
  save()});
