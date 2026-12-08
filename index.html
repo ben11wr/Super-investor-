@@ -29,6 +29,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1:has(.ib),h2:has(.ib),h3:has(.ib){text-wrap:wrap!important}.nw{white-space:nowrap}.an .nw .ib{margin-inline-end:6px}
 h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -3873,6 +3874,15 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-fic]
  P.push([T.q,h||T.g]);if(mv)P.push([T.m,mv]);const rk=D.rk[r]?D.rk[r][L]:'';P.push([T.r,rk+(a.w&&a.w[0]==='−'?'\n'+T.w+'⁦≈ '+a.w.replace(/\s/g,' ')+'⁩':'')]);const nt=(D.n||{})[a.id?('='+a.id in D.n?'='+a.id:a.id):a.tk];if(nt||a.x)P.push([T.k,[nt&&nt[L],a.x].filter(Boolean).join('\n')]);
  let d=document.getElementById('ficd');if(!d){d=document.createElement('dialog');d.className='sheet';d.id='ficd';document.body.appendChild(d);d.addEventListener('click',v=>{if(v.target===d||v.target.closest('[data-x]'))d.close()})}
  d.innerHTML='<h3 id="fict"></h3><div></div><button type="button" class="btn" data-x="1"></button>';d.setAttribute('aria-labelledby','fict');d.children[0].textContent=a.n;for(const[t,x]of P){const i=document.createElement('h4'),p=document.createElement('p');i.textContent=t;p.textContent=x;p.style.whiteSpace='pre-line';d.children[1].append(i,p)}d.children[2].textContent=T.ok;d.showModal();d.scrollTop=0},true)})();
+</script>
+<script>
+/* Le « i » reste collé au dernier mot de son titre, dès le premier affichage (avant même l'arrivée des polices). */
+(()=>{const fix=()=>{for(const b of document.querySelectorAll('.ib:not([data-nw])')){b.dataset.nw=1;const par=b.parentNode,p=b.previousSibling;if(!par||!p||/flex|grid/.test(getComputedStyle(par).display))continue;
+ const nw=document.createElement('span');nw.className='nw';
+ if(p.nodeType===3){const m=/^([\s\S]*?)(\S{1,26})\s*$/.exec(p.data);if(!m)continue;p.data=m[1];nw.append(m[2],b);p.after(nw)}
+ else if(p.nodeType===1&&/^(B|SPAN|BDI|STRONG)$/.test(p.tagName)&&getComputedStyle(p).display==='inline'){let t=p;while(t&&t.nodeType===1)t=t.lastChild;if(!t||t.nodeType!==3)continue;const m=/^([\s\S]*?)(\S{1,26})\s*$/.exec(t.data);if(!m)continue;t.data=m[1];nw.append(m[2],b);t.after(nw)}}};
+new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const h of document.querySelectorAll('h1,h2,h3')){const o=h.style.textWrap;h.style.textWrap='wrap';void h.offsetWidth;h.style.textWrap=o}})})();
 </script>
 </body>
 </html>
