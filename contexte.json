@@ -226,6 +226,37 @@
  },
  "agenda": [
   {
+   "t": "2026-12-01T10:00:00Z",
+   "k": "eucpi",
+   "fr": [
+    "Inflation en Europe",
+    "De combien les prix ont augmenté en un an dans la zone euro (chiffres de novembre). Cela pèse sur les décisions de la BCE."
+   ],
+   "en": [
+    "Euro area inflation",
+    "How much prices rose in one year in the euro area (November figures). It weighs on the ECB's decisions."
+   ],
+   "he": [
+    "אינפלציה באירופה",
+    "בכמה עלו המחירים בשנה בגוש האירו (נתוני נובמבר). זה משפיע על החלטות הבנק המרכזי האירופי."
+   ],
+   "p": {
+    "fr": "4 %",
+    "en": "4%",
+    "he": "4%"
+   },
+   "r": {
+    "fr": "3,7 %",
+    "en": "3.7%",
+    "he": "3.7%"
+   },
+   "a": {
+    "fr": "L'inflation baisse, de 4 % à 3,7 %, mais reste bien au-dessus de l'objectif de la BCE (2 %).",
+    "en": "Inflation fell from 4% to 3.7%, but stays well above the ECB's 2% target.",
+    "he": "האינפלציה ירדה מ־4% ל־3.7%, אבל עדיין גבוהה בהרבה מהיעד של הבנק המרכזי האירופי (2%)."
+   }
+  },
+  {
    "t": "2026-12-04T13:30:00Z",
    "k": "job",
    "fr": [
@@ -285,6 +316,32 @@
     "fr": "4 à 4,25 %",
     "en": "4–4.25%",
     "he": "4%–4.25%"
+   }
+  },
+  {
+   "t": "2026-12-09T21:15:00Z",
+   "k": "res-avgo",
+   "fr": [
+    "Résultats de Broadcom",
+    "Un géant des puces pour l'intelligence artificielle. On saura combien il a vendu en trois mois, en milliards de dollars. Heure approximative."
+   ],
+   "en": [
+    "Broadcom results",
+    "A giant in artificial intelligence chips. We will learn how much it sold in three months, in billions of dollars. Approximate time."
+   ],
+   "he": [
+    "הדוחות של ברודקום",
+    "ענקית שבבים לבינה מלאכותית. נדע כמה היא מכרה בשלושה חודשים, במיליארדי דולרים. השעה משוערת."
+   ],
+   "p": {
+    "fr": "29,6 Md $",
+    "en": "$29.6B",
+    "he": "29.6 מיליארד $"
+   },
+   "e": {
+    "fr": "34,9 Md $",
+    "en": "$34.9B",
+    "he": "34.9 מיליארד $"
    }
   },
   {
@@ -361,6 +418,32 @@
    }
   },
   {
+   "t": "2026-12-18T03:00:00Z",
+   "k": "boj",
+   "fr": [
+    "Décision de la Banque du Japon",
+    "Elle annonce son taux. Une surprise peut faire bouger les bourses du monde entier. L'heure est approximative."
+   ],
+   "en": [
+    "Bank of Japan decision",
+    "It announces its rate. A surprise can move stock markets around the world. The time is approximate."
+   ],
+   "he": [
+    "החלטת הבנק המרכזי של יפן",
+    "הוא מודיע על הריבית. הפתעה יכולה להזיז את הבורסות בכל העולם. השעה משוערת."
+   ],
+   "p": {
+    "fr": "1,25 %",
+    "en": "1.25%",
+    "he": "1.25%"
+   },
+   "e": {
+    "fr": "1,5 %",
+    "en": "1.5%",
+    "he": "1.5%"
+   }
+  },
+  {
    "t": "2027-01-04T14:00:00Z",
    "fr": [
     "Décision de la Banque d'Israël",
@@ -379,6 +462,27 @@
     "fr": "3,25 %",
     "en": "3.25%",
     "he": "3.25%"
+   }
+  },
+  {
+   "t": "2027-01-06T10:00:00Z",
+   "k": "eucpi",
+   "fr": [
+    "Inflation en Europe",
+    "De combien les prix ont augmenté en un an dans la zone euro (chiffres de décembre). Cela pèse sur les décisions de la BCE."
+   ],
+   "en": [
+    "Euro area inflation",
+    "How much prices rose in one year in the euro area (December figures). It weighs on the ECB's decisions."
+   ],
+   "he": [
+    "אינפלציה באירופה",
+    "בכמה עלו המחירים בשנה בגוש האירו (נתוני דצמבר). זה משפיע על החלטות הבנק המרכזי האירופי."
+   ],
+   "p": {
+    "fr": "3,7 %",
+    "en": "3.7%",
+    "he": "3.7%"
    }
   },
   {
@@ -419,6 +523,22 @@
    "k": "cpi"
   },
   {
+   "t": "2027-01-22T03:00:00Z",
+   "k": "boj",
+   "fr": [
+    "Décision de la Banque du Japon",
+    "Elle annonce son taux. Une surprise peut faire bouger les bourses du monde entier. L'heure est approximative."
+   ],
+   "en": [
+    "Bank of Japan decision",
+    "It announces its rate. A surprise can move stock markets around the world. The time is approximate."
+   ],
+   "he": [
+    "החלטת הבנק המרכזי של יפן",
+    "הוא מודיע על הריבית. הפתעה יכולה להזיז את הבורסות בכל העולם. השעה משוערת."
+   ]
+  },
+  {
    "t": "2027-01-27T19:00:00Z",
    "fr": [
     "Décision de la Fed (États-Unis)",
@@ -433,6 +553,22 @@
     "הבנק המרכזי האמריקאי מודיע על הריבית. זה האירוע החשוב ביותר: הוא משפיע על מניות, אג״ח והדולר."
    ],
    "k": "fed"
+  },
+  {
+   "t": "2027-02-02T10:00:00Z",
+   "k": "eucpi",
+   "fr": [
+    "Inflation en Europe",
+    "De combien les prix ont augmenté en un an dans la zone euro (chiffres de janvier). Cela pèse sur les décisions de la BCE."
+   ],
+   "en": [
+    "Euro area inflation",
+    "How much prices rose in one year in the euro area (January figures). It weighs on the ECB's decisions."
+   ],
+   "he": [
+    "אינפלציה באירופה",
+    "בכמה עלו המחירים בשנה בגוש האירו (נתוני ינואר). זה משפיע על החלטות הבנק המרכזי האירופי."
+   ]
   },
   {
    "t": "2027-02-04T13:15:00Z",
