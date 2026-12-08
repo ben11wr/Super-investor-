@@ -601,8 +601,8 @@ const PROF={
 const fresh=()=>({step:'learn',ok:false,qi:0,ans:{},prof:null,alloc:{},optName:'',calloc:null,ctouch:[],ci:0,pick:{},ptouch:{},custom:[],geoF:'all'});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem('superinv-all')||localStorage.getItem('superinv')||'null');if(s&&s.step){S=Object.assign(fresh(),s);if(s.lang!==document.documentElement.lang)Object.assign(S,{moved:'',addmsg:'',outCat:null,og:{},open:{},cname:''})}}catch(e){}
-/* La case « c'est un jeu » est à recocher à chaque visite (sauf simple changement de langue). */
-{let k=0;try{k=sessionStorage.getItem('si-keep');sessionStorage.removeItem('si-keep')}catch(e){}if(!k)S.ok=false}
+/* La case « c'est un jeu » est à recocher à chaque nouvelle visite, pas quand on recharge la page. */
+{let k=0;try{k=sessionStorage.getItem('si-keep')||sessionStorage.getItem('si-on');sessionStorage.removeItem('si-keep');sessionStorage.setItem('si-on','1')}catch(e){}if(!k)S.ok=false}
 const guard=()=>{if(!S.ok&&['amount','cushion','quiz','profile','options','custom','cats','basket','imp'].includes(S.step)){S.hstep=S.step;S.step='intro'}if(!S.ok&&(S.step==='light'||S.step==='ports'&&['hedge','cush'].includes(S.ptab))){S.step='intro';S.ptab='list'}};
 if(!S.seen||S.step==='door')S.step='learn';
 const save=()=>{try{localStorage.setItem('superinv-all',JSON.stringify({...S,lang:document.documentElement.lang}))}catch(e){}};
@@ -1763,8 +1763,8 @@ const PROF={
 const fresh=()=>({step:'learn',ok:false,qi:0,ans:{},prof:null,alloc:{},optName:'',calloc:null,ctouch:[],ci:0,pick:{},ptouch:{},custom:[],geoF:'all'});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem('superinv-all')||localStorage.getItem('superinv-en')||'null');if(s&&s.step){S=Object.assign(fresh(),s);if(s.lang!==document.documentElement.lang)Object.assign(S,{moved:'',addmsg:'',outCat:null,og:{},open:{},cname:''})}}catch(e){}
-/* La case « c'est un jeu » est à recocher à chaque visite (sauf simple changement de langue). */
-{let k=0;try{k=sessionStorage.getItem('si-keep');sessionStorage.removeItem('si-keep')}catch(e){}if(!k)S.ok=false}
+/* La case « c'est un jeu » est à recocher à chaque nouvelle visite, pas quand on recharge la page. */
+{let k=0;try{k=sessionStorage.getItem('si-keep')||sessionStorage.getItem('si-on');sessionStorage.removeItem('si-keep');sessionStorage.setItem('si-on','1')}catch(e){}if(!k)S.ok=false}
 const guard=()=>{if(!S.ok&&['amount','cushion','quiz','profile','options','custom','cats','basket','imp'].includes(S.step)){S.hstep=S.step;S.step='intro'}if(!S.ok&&(S.step==='light'||S.step==='ports'&&['hedge','cush'].includes(S.ptab))){S.step='intro';S.ptab='list'}};
 if(!S.seen||S.step==='door')S.step='learn';
 const save=()=>{try{localStorage.setItem('superinv-all',JSON.stringify({...S,lang:document.documentElement.lang}))}catch(e){}};
@@ -2925,8 +2925,8 @@ const PROF={
 const fresh=()=>({step:'learn',ok:false,qi:0,ans:{},prof:null,alloc:{},optName:'',calloc:null,ctouch:[],ci:0,pick:{},ptouch:{},custom:[],geoF:'all'});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem('superinv-all')||localStorage.getItem('superinv-he')||'null');if(s&&s.step){S=Object.assign(fresh(),s);if(s.lang!==document.documentElement.lang)Object.assign(S,{moved:'',addmsg:'',outCat:null,og:{},open:{},cname:''})}}catch(e){}
-/* La case « c'est un jeu » est à recocher à chaque visite (sauf simple changement de langue). */
-{let k=0;try{k=sessionStorage.getItem('si-keep');sessionStorage.removeItem('si-keep')}catch(e){}if(!k)S.ok=false}
+/* La case « c'est un jeu » est à recocher à chaque nouvelle visite, pas quand on recharge la page. */
+{let k=0;try{k=sessionStorage.getItem('si-keep')||sessionStorage.getItem('si-on');sessionStorage.removeItem('si-keep');sessionStorage.setItem('si-on','1')}catch(e){}if(!k)S.ok=false}
 const guard=()=>{if(!S.ok&&['amount','cushion','quiz','profile','options','custom','cats','basket','imp'].includes(S.step)){S.hstep=S.step;S.step='intro'}if(!S.ok&&(S.step==='light'||S.step==='ports'&&['hedge','cush'].includes(S.ptab))){S.step='intro';S.ptab='list'}};
 if(!S.seen||S.step==='door')S.step='learn';
 const save=()=>{try{localStorage.setItem('superinv-all',JSON.stringify({...S,lang:document.documentElement.lang}))}catch(e){}};
@@ -3883,6 +3883,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-fic]
  else if(p.nodeType===1&&/^(B|SPAN|BDI|STRONG)$/.test(p.tagName)&&getComputedStyle(p).display==='inline'){let t=p;while(t&&t.nodeType===1)t=t.lastChild;if(!t||t.nodeType!==3)continue;const m=/^([\s\S]*?)(\S{1,26})\s*$/.exec(t.data);if(!m)continue;t.data=m[1];nw.append(m[2],b);t.after(nw)}}};
 new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const h of document.querySelectorAll('h1,h2,h3')){const o=h.style.textWrap;h.style.textWrap='wrap';void h.offsetWidth;h.style.textWrap=o}})})();
+</script>
+<script>
+/* Recharger : on revient à la même page, au même endroit. */
+(()=>{const K='si-y',top=()=>(document.querySelector('#app h1,#app h2')||{}).textContent||'';addEventListener('pagehide',()=>{try{sessionStorage.setItem(K,JSON.stringify([scrollY,top(),[...document.querySelectorAll('#app details')].map(d=>d.open?1:0)]))}catch(e){}});
+try{const v=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);if(v&&v[1]===top()){const D=document.querySelectorAll('#app details');if(D.length===v[2].length)D.forEach((d,i)=>d.open=!!v[2][i]);const go=()=>scrollTo(0,v[0]);go();addEventListener('load',()=>{go();setTimeout(go,120)},{once:true})}}catch(e){}})();
 </script>
 </body>
 </html>
