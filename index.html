@@ -52,7 +52,7 @@ dialog.sheet p{margin:10px 0 18px}
 .top .wrap{grid-template-columns:auto minmax(0,1fr) auto auto auto auto auto auto!important}
 .top .home{grid-column:8!important}.top #gear{grid-column:7!important}.top #clk{grid-column:5!important}.top .home.cal{grid-column:4!important}.top .home.pf{grid-column:6!important;position:relative}.choice .btn:disabled{opacity:.4}
 #pfn{position:absolute;top:-4px;inset-inline-end:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--acc);color:#fff;font:700 12px/19px "Instrument Sans",sans-serif;text-align:center}#pfn:empty{display:none}
-@media(max-width:600px){.top .wrap{column-gap:6px!important}.top .logo{font-size:18px}.top .home{width:42px;height:42px}.top .lang{padding:0 2px 0 8px;gap:0}.top .steps{flex-wrap:nowrap;gap:0;justify-content:space-between!important}.top .steps:empty{display:none}.steps span{font-size:12.5px!important;padding:4px 7px!important;white-space:nowrap}}@media(max-width:479px){.top .wrap{column-gap:5px!important;padding-inline:14px!important}.top .home,.top .lang{width:37px!important;height:37px!important}.top .home::after{content:'';position:absolute;inset:-4px -2px}.top .home{position:relative}.top .home svg{width:19px;height:19px}.top .logo{font-size:17px!important}.top .lang{position:relative;display:grid!important;place-items:center;min-height:0!important;padding:0!important}.top .lang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0!important}.top .lang:focus-within{outline:3px solid var(--acc)}}@media(max-width:379px){.top .wrap{column-gap:4px!important;padding-inline:10px!important}.top .home,.top .lang{width:34px!important;height:34px!important}.top .logo{font-size:15px!important}}@media(max-width:340px){.top .wrap{column-gap:3px!important}.top .home,.top .lang{width:31px!important;height:31px!important}.top .logo{font-size:13px!important}}@media(max-width:350px){.top .wrap{column-gap:4px!important}.top .home{width:36px;height:36px}.top .lang svg{display:none}.top .logo{font-size:15px}.steps span{padding:4px 3px!important;font-size:12px!important}}
+@media(max-width:600px){.top .wrap{column-gap:6px!important}.top .logo{font-size:18px}.top .home{width:42px;height:42px}.top .lang{padding:0 2px 0 8px;gap:0}.top .steps{flex-wrap:nowrap;gap:0;justify-content:space-between!important}.top .steps:empty{display:none}.steps button{font-size:12.5px!important;padding:4px 7px!important;white-space:nowrap}}@media(max-width:479px){.top .wrap{column-gap:5px!important;padding-inline:14px!important}.top .home,.top .lang{width:37px!important;height:37px!important}.top .home::after{content:'';position:absolute;inset:-4px -2px}.top .home{position:relative}.top .home svg{width:19px;height:19px}.top .logo{font-size:17px!important}.top .lang{position:relative;display:grid!important;place-items:center;min-height:0!important;padding:0!important}.top .lang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0!important}.top .lang:focus-within{outline:3px solid var(--acc)}}@media(max-width:379px){.top .wrap{column-gap:4px!important;padding-inline:10px!important}.top .home,.top .lang{width:34px!important;height:34px!important}.top .logo{font-size:15px!important}}@media(max-width:340px){.top .wrap{column-gap:3px!important}.top .home,.top .lang{width:31px!important;height:31px!important}.top .logo{font-size:13px!important}}@media(max-width:350px){.top .wrap{column-gap:4px!important}.top .home{width:36px;height:36px}.top .lang svg{display:none}.top .logo{font-size:15px}.steps span{padding:4px 3px!important;font-size:12px!important}}
 .mny{font-size:12.5px;font-weight:400;color:var(--mut);white-space:nowrap;font-family:inherit;letter-spacing:0}
 .alist .mny,.dcat h3 .mny{margin-inline-end:10px}.crow output .mny,.ditem .mny,.sub .mny{display:block}
 .crow output{white-space:nowrap}.crow{grid-template-columns:minmax(0,10em) minmax(0,1fr) 6.5em!important}
@@ -92,9 +92,8 @@ p .avg{white-space:normal}.details .cmp,.sec .cmp{font-size:15px}
 .tr{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
 .home{width:44px;height:44px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
 .home:hover{border-color:var(--ink)}
-.steps span{font-size:13px;color:var(--mut);padding:4px 10px;border-radius:99px}
-.steps span.on{background:var(--ink);color:var(--bg)}
-.steps span.done{color:var(--ink)}
+.steps button{position:relative;border:0;background:none;font-family:inherit;line-height:inherit;font-size:13px;color:var(--ink);padding:4px 10px;border-radius:99px;cursor:pointer}.steps button::after{content:'';position:absolute;inset:-8px 0}.steps button:disabled{color:var(--mut);opacity:.6;cursor:default}@media(hover:hover){.steps button:not(.on):not(:disabled):hover{background:var(--soft)}}
+.steps button.on{background:var(--ink);color:var(--bg)}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
 main{padding-block:28px 40px}
 .lead{font-size:17px;color:var(--mut);margin:12px 0 22px;max-width:60ch}
@@ -706,7 +705,9 @@ function setVal(P,key,v,T){P[key]=Math.max(0,Math.min(100,Math.round(+v||0)));fi
 const ptT=cat=>S.ptouch[cat]=S.ptouch[cat]||[];
 function addPick(cat,id){const P=S.pick[cat]=S.pick[cat]||{};P[id]=0;const n=Object.keys(P).length;if(n===1)P[id]=100;else{P[id]=Math.round(100/n);fill100(P,id,ptT(cat))}}
 function rmPick(cat,id){const P=S.pick[cat],T=ptT(cat);delete P[id];const i=T.indexOf(id);if(i>=0)T.splice(i,1);if(Object.keys(P).length)fill100(P,null,T)}
-function stepsBar(){if(['intro','agenda','ports','light','learn'].includes(S.step)){$('#steps').innerHTML='';return}const L=S.mode==='mine'&&S.step!=='intro'?[['Coussin',['amount','cushion']],['Profil',['quiz','profile']],['Répartition',['custom']],['Titres',['cats']],['Analyse',['basket','imp']]]:[['Coussin',['amount','cushion']],['Profil',['quiz','profile']],['Répartition',['options','custom']],['Choix',['cats']],["Analyse",['basket','imp']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${l[0]}</span>`).join('')}
+function stepsBar(){if(['intro','agenda','ports','light','learn'].includes(S.step)){$('#steps').innerHTML='';return}const L=S.mode==='mine'&&S.step!=='intro'?[['Coussin',['amount','cushion']],['Profil',['quiz','profile']],['Répartition',['custom']],['Titres',['cats']],['Analyse',['basket','imp']]]:[['Coussin',['amount','cushion']],['Profil',['quiz','profile']],['Répartition',['options','custom']],['Choix',['cats']],["Analyse",['basket','imp']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<button type="button" data-act="tab" data-i="${i}" ${i===cur?'class="on" aria-current="step"':tabOk(i)?'':'disabled'}>${l[0]}</button>`).join('')}
+/* Onglets du haut : on peut aller à toute étape déjà accessible. */
+function tabOk(i){const has=active().length>0,A=S.ans||{};if(i<2)return true;if(i===2)return S.mode==='mine'&&has&&!!S.calloc||!!S.prof&&(Q.every(q=>q.m?(A[q.id]||[]).length:A[q.id]!=null)||has&&A.hor!=null);return has&&(i===3||active().some(c=>Object.keys(S.pick[c.k]||{}).length))}
 
 /* Page d'explication au premier lancement : ce que veut dire « investir comme un pro ». Sources : SEC (Investor.gov), Vanguard. */
 const LEARN=[
@@ -1373,15 +1374,18 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'start':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.mode='guided';S.step='amount';break;
   case'resume':S.step=S.hstep||'intro';break;
   case'mine':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.ckey='mine';S.camt={};S.tamt={};S.mode='mine';S.ans={};S.prof='mod';S.tilt=[];S.pick={};S.ptouch={};S.og={};S.outCat=null;S.st='';S.calloc={actions:30,etf:30,oblig:20,or:10,crypto:5,cash:5};S.cbase={...S.calloc};S.ctouch=[];S.cname='Mon portefeuille';S.cst='';S.step='amount';break;
-  case'ans':{const q=Q[S.qi],i=+d.i;if(q.m){const v=q.o[i][1],arr=S.ans[q.id]||[];S.ans[q.id]=arr.includes(v)?arr.filter(x=>x!==v):q.o[i][2]?[v]:arr.concat(v)}else{S.ans[q.id]=i;next()}break}
+  case'ans':{const q=Q[S.qi],i=+d.i;if(q.m){const v=q.o[i][1],arr=S.ans[q.id]||[];S.ans[q.id]=arr.includes(v)?arr.filter(x=>x!==v):q.o[i][2]?[v]:arr.concat(v)}else{if(S.ans[q.id]!==i)S.qd=1;S.ans[q.id]=i;next()}break}
   case'qnext':next();break;
   case'qback':if(S.qi>0)S.qi--;else S.step='intro';break;
+  case'tab':{const i=+d.i;if(S.step==='custom'&&i>2&&tabOk(i)&&S.calloc&&CATS.some(x=>(S.calloc[x.k]||0)!==(S.alloc[x.k]||0))){if(CATS.reduce((s,x)=>s+S.calloc[x.k],0)!==100)return;act('cok',{})}
+   if(!tabOk(i)&&i>1)break;S.ik='';S.moved='';S.addmsg='';S.geoF='all';
+   if(i===0)S.step='cushion';else if(i===1){S.step='quiz';S.qi=0}else if(i===2){if(S.mode!=='mine'&&S.qd){S.prof=calcProf();S.pforce='';S.eqT=0;S.qd=0}S.step=S.mode==='mine'?'custom':'options'}else if(i===3){S.step='cats';S.ci=0}else S.step='basket';window.scrollTo(0,0);break}
   case'requiz':S.step='quiz';S.qi=0;break;
   case'eqt':{const v=+d.v,c=capEq();S.eqT=v>Math.min(80,c)?v:0;S.prof=!S.eqT?calcProf():v<=10?'ultra':v<=30?'def':v<=60?'mod':'off';S.pforce=RANK.indexOf(S.prof)>RANK.indexOf(calcProf())?S.prof:'';break}
   case'prof':S.eqT=0;S.prof=d.k;S.pforce=RANK.indexOf(d.k)>RANK.indexOf(calcProf())?d.k:'';break;
   case'tocu':S.step='cushion';break;
   case'cunext':S.step='quiz';S.qi=0;break;
-  case'cu':S.eqT=0;S.pforce='';S.cu=S.cu||{money:'€'};S.cu[d.f]=S.cu[d.f]===d.v?'':d.v;break;
+  case'cu':S.qd=1;S.eqT=0;S.pforce='';S.cu=S.cu||{money:'€'};S.cu[d.f]=S.cu[d.f]===d.v?'':d.v;break;
   case'toopt':S.step=S.mode==='mine'?'custom':'options';break;
   case'toprof':S.step='profile';break;
   case'opt':{const o=options().find(x=>x.k===d.k);const up=S.prof==='ultra';S.optKey=S.prof+'ABC'.indexOf(d.k);setAlloc(o.a,o.n);if(up)S.pick=Object.fromEntries(Object.entries(safePick('ABC'.indexOf(d.k))).filter(([k])=>S.alloc[k]>0));S.st=o.st;S.outCat=null;S.moved='';break}
@@ -1420,7 +1424,7 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
  save();render();if(before!==S.step+S.qi+'.'+S.ci+'.'+(S.lt||[]).length+(['hedge','cush'].includes(S.ptab)?S.ptab+(S.hs||''):'')+(S.step==='imp'?S.ik||'':'')){if(!pop&&a!=='back')try{history.pushState({si:1},'')}catch(e){}window.scrollTo(0,0)}}
 /* Geste « retour » du téléphone : revient à l'écran précédent au lieu de quitter le site. */
 window.addEventListener('popstate',()=>{try{history.replaceState(history.state,'','#'+document.documentElement.lang)}catch(e){}const g=document.querySelector('dialog[open]');if(g){g.close();try{history.pushState({si:1},'')}catch(e){}return}if(S.step==='learn'){history.back();return}act('back',{},1)});
-function next(){if(S.qi<Q.length-1)S.qi++;else{S.prof=calcProf();S.pforce='';S.eqT=0;S.step='profile'}}
+function next(){if(S.qi<Q.length-1)S.qi++;else{S.prof=calcProf();S.pforce='';S.eqT=0;S.qd=0;S.step='profile'}}
 function setAlloc(a,n){S.addmsg='';S.alloc={...a};S.optName=n;S.ci=0;S.geoF='all';S.step='cats';for(const k in S.pick)if(!(S.alloc[k]>0))delete S.pick[k]}
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;act(t.dataset.act,t.dataset)});
@@ -1789,7 +1793,9 @@ function setVal(P,key,v,T){P[key]=Math.max(0,Math.min(100,Math.round(+v||0)));fi
 const ptT=cat=>S.ptouch[cat]=S.ptouch[cat]||[];
 function addPick(cat,id){const P=S.pick[cat]=S.pick[cat]||{};P[id]=0;const n=Object.keys(P).length;if(n===1)P[id]=100;else{P[id]=Math.round(100/n);fill100(P,id,ptT(cat))}}
 function rmPick(cat,id){const P=S.pick[cat],T=ptT(cat);delete P[id];const i=T.indexOf(id);if(i>=0)T.splice(i,1);if(Object.keys(P).length)fill100(P,null,T)}
-function stepsBar(){if(['intro','agenda','ports','light','learn'].includes(S.step)){$('#steps').innerHTML='';return}const L=S.mode==='mine'&&S.step!=='intro'?[['Cushion',['amount','cushion']],['Profile',['quiz','profile']],['Allocation',['custom']],['Holdings',['cats']],['Analysis',['basket','imp']]]:[['Cushion',['amount','cushion']],['Profile',['quiz','profile']],['Allocation',['options','custom']],['Choice',['cats']],["Analysis",['basket','imp']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${l[0]}</span>`).join('')}
+function stepsBar(){if(['intro','agenda','ports','light','learn'].includes(S.step)){$('#steps').innerHTML='';return}const L=S.mode==='mine'&&S.step!=='intro'?[['Cushion',['amount','cushion']],['Profile',['quiz','profile']],['Allocation',['custom']],['Holdings',['cats']],['Analysis',['basket','imp']]]:[['Cushion',['amount','cushion']],['Profile',['quiz','profile']],['Allocation',['options','custom']],['Choice',['cats']],["Analysis",['basket','imp']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<button type="button" data-act="tab" data-i="${i}" ${i===cur?'class="on" aria-current="step"':tabOk(i)?'':'disabled'}>${l[0]}</button>`).join('')}
+/* Onglets du haut : on peut aller à toute étape déjà accessible. */
+function tabOk(i){const has=active().length>0,A=S.ans||{};if(i<2)return true;if(i===2)return S.mode==='mine'&&has&&!!S.calloc||!!S.prof&&(Q.every(q=>q.m?(A[q.id]||[]).length:A[q.id]!=null)||has&&A.hor!=null);return has&&(i===3||active().some(c=>Object.keys(S.pick[c.k]||{}).length))}
 
 /* Page d'explication au premier lancement : ce que veut dire « investir comme un pro ». Sources : SEC (Investor.gov), Vanguard. */
 const LEARN=[
@@ -2456,15 +2462,18 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'start':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.mode='guided';S.step='amount';break;
   case'resume':S.step=S.hstep||'intro';break;
   case'mine':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.ckey='mine';S.camt={};S.tamt={};S.mode='mine';S.ans={};S.prof='mod';S.tilt=[];S.pick={};S.ptouch={};S.og={};S.outCat=null;S.st='';S.calloc={actions:30,etf:30,oblig:20,or:10,crypto:5,cash:5};S.cbase={...S.calloc};S.ctouch=[];S.cname='My portfolio';S.cst='';S.step='amount';break;
-  case'ans':{const q=Q[S.qi],i=+d.i;if(q.m){const v=q.o[i][1],arr=S.ans[q.id]||[];S.ans[q.id]=arr.includes(v)?arr.filter(x=>x!==v):q.o[i][2]?[v]:arr.concat(v)}else{S.ans[q.id]=i;next()}break}
+  case'ans':{const q=Q[S.qi],i=+d.i;if(q.m){const v=q.o[i][1],arr=S.ans[q.id]||[];S.ans[q.id]=arr.includes(v)?arr.filter(x=>x!==v):q.o[i][2]?[v]:arr.concat(v)}else{if(S.ans[q.id]!==i)S.qd=1;S.ans[q.id]=i;next()}break}
   case'qnext':next();break;
   case'qback':if(S.qi>0)S.qi--;else S.step='intro';break;
+  case'tab':{const i=+d.i;if(S.step==='custom'&&i>2&&tabOk(i)&&S.calloc&&CATS.some(x=>(S.calloc[x.k]||0)!==(S.alloc[x.k]||0))){if(CATS.reduce((s,x)=>s+S.calloc[x.k],0)!==100)return;act('cok',{})}
+   if(!tabOk(i)&&i>1)break;S.ik='';S.moved='';S.addmsg='';S.geoF='all';
+   if(i===0)S.step='cushion';else if(i===1){S.step='quiz';S.qi=0}else if(i===2){if(S.mode!=='mine'&&S.qd){S.prof=calcProf();S.pforce='';S.eqT=0;S.qd=0}S.step=S.mode==='mine'?'custom':'options'}else if(i===3){S.step='cats';S.ci=0}else S.step='basket';window.scrollTo(0,0);break}
   case'requiz':S.step='quiz';S.qi=0;break;
   case'eqt':{const v=+d.v,c=capEq();S.eqT=v>Math.min(80,c)?v:0;S.prof=!S.eqT?calcProf():v<=10?'ultra':v<=30?'def':v<=60?'mod':'off';S.pforce=RANK.indexOf(S.prof)>RANK.indexOf(calcProf())?S.prof:'';break}
   case'prof':S.eqT=0;S.prof=d.k;S.pforce=RANK.indexOf(d.k)>RANK.indexOf(calcProf())?d.k:'';break;
   case'tocu':S.step='cushion';break;
   case'cunext':S.step='quiz';S.qi=0;break;
-  case'cu':S.eqT=0;S.pforce='';S.cu=S.cu||{money:'$'};S.cu[d.f]=S.cu[d.f]===d.v?'':d.v;break;
+  case'cu':S.qd=1;S.eqT=0;S.pforce='';S.cu=S.cu||{money:'$'};S.cu[d.f]=S.cu[d.f]===d.v?'':d.v;break;
   case'toopt':S.step=S.mode==='mine'?'custom':'options';break;
   case'toprof':S.step='profile';break;
   case'opt':{const o=options().find(x=>x.k===d.k);const up=S.prof==='ultra';S.optKey=S.prof+'ABC'.indexOf(d.k);setAlloc(o.a,o.n);if(up)S.pick=Object.fromEntries(Object.entries(safePick('ABC'.indexOf(d.k))).filter(([k])=>S.alloc[k]>0));S.st=o.st;S.outCat=null;S.moved='';break}
@@ -2503,7 +2512,7 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
  save();render();if(before!==S.step+S.qi+'.'+S.ci+'.'+(S.lt||[]).length+(['hedge','cush'].includes(S.ptab)?S.ptab+(S.hs||''):'')+(S.step==='imp'?S.ik||'':'')){if(!pop&&a!=='back')try{history.pushState({si:1},'')}catch(e){}window.scrollTo(0,0)}}
 /* Geste « retour » du téléphone : revient à l'écran précédent au lieu de quitter le site. */
 window.addEventListener('popstate',()=>{try{history.replaceState(history.state,'','#'+document.documentElement.lang)}catch(e){}const g=document.querySelector('dialog[open]');if(g){g.close();try{history.pushState({si:1},'')}catch(e){}return}if(S.step==='learn'){history.back();return}act('back',{},1)});
-function next(){if(S.qi<Q.length-1)S.qi++;else{S.prof=calcProf();S.pforce='';S.eqT=0;S.step='profile'}}
+function next(){if(S.qi<Q.length-1)S.qi++;else{S.prof=calcProf();S.pforce='';S.eqT=0;S.qd=0;S.step='profile'}}
 function setAlloc(a,n){S.addmsg='';S.alloc={...a};S.optName=n;S.ci=0;S.geoF='all';S.step='cats';for(const k in S.pick)if(!(S.alloc[k]>0))delete S.pick[k]}
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;act(t.dataset.act,t.dataset)});
@@ -2872,7 +2881,9 @@ function setVal(P,key,v,T){P[key]=Math.max(0,Math.min(100,Math.round(+v||0)));fi
 const ptT=cat=>S.ptouch[cat]=S.ptouch[cat]||[];
 function addPick(cat,id){const P=S.pick[cat]=S.pick[cat]||{};P[id]=0;const n=Object.keys(P).length;if(n===1)P[id]=100;else{P[id]=Math.round(100/n);fill100(P,id,ptT(cat))}}
 function rmPick(cat,id){const P=S.pick[cat],T=ptT(cat);delete P[id];const i=T.indexOf(id);if(i>=0)T.splice(i,1);if(Object.keys(P).length)fill100(P,null,T)}
-function stepsBar(){if(['intro','agenda','ports','light','learn'].includes(S.step)){$('#steps').innerHTML='';return}const L=S.mode==='mine'&&S.step!=='intro'?[['כרית ביטחון',['amount','cushion']],['פרופיל',['quiz','profile']],['חלוקה',['custom']],['ניירות',['cats']],['ניתוח',['basket','imp']]]:[['כרית ביטחון',['amount','cushion']],['פרופיל',['quiz','profile']],['חלוקה',['options','custom']],['בחירה',['cats']],["ניתוח",['basket','imp']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${l[0]}</span>`).join('')}
+function stepsBar(){if(['intro','agenda','ports','light','learn'].includes(S.step)){$('#steps').innerHTML='';return}const L=S.mode==='mine'&&S.step!=='intro'?[['כרית ביטחון',['amount','cushion']],['פרופיל',['quiz','profile']],['חלוקה',['custom']],['ניירות',['cats']],['ניתוח',['basket','imp']]]:[['כרית ביטחון',['amount','cushion']],['פרופיל',['quiz','profile']],['חלוקה',['options','custom']],['בחירה',['cats']],["ניתוח",['basket','imp']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<button type="button" data-act="tab" data-i="${i}" ${i===cur?'class="on" aria-current="step"':tabOk(i)?'':'disabled'}>${l[0]}</button>`).join('')}
+/* Onglets du haut : on peut aller à toute étape déjà accessible. */
+function tabOk(i){const has=active().length>0,A=S.ans||{};if(i<2)return true;if(i===2)return S.mode==='mine'&&has&&!!S.calloc||!!S.prof&&(Q.every(q=>q.m?(A[q.id]||[]).length:A[q.id]!=null)||has&&A.hor!=null);return has&&(i===3||active().some(c=>Object.keys(S.pick[c.k]||{}).length))}
 
 /* Page d'explication au premier lancement : ce que veut dire « investir comme un pro ». Sources : SEC (Investor.gov), Vanguard. */
 const LEARN=[
@@ -3539,15 +3550,18 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'start':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.mode='guided';S.step='amount';break;
   case'resume':S.step=S.hstep||'intro';break;
   case'mine':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.ckey='mine';S.camt={};S.tamt={};S.mode='mine';S.ans={};S.prof='mod';S.tilt=[];S.pick={};S.ptouch={};S.og={};S.outCat=null;S.st='';S.calloc={actions:30,etf:30,oblig:20,or:10,crypto:5,cash:5};S.cbase={...S.calloc};S.ctouch=[];S.cname='התיק שלי';S.cst='';S.step='amount';break;
-  case'ans':{const q=Q[S.qi],i=+d.i;if(q.m){const v=q.o[i][1],arr=S.ans[q.id]||[];S.ans[q.id]=arr.includes(v)?arr.filter(x=>x!==v):q.o[i][2]?[v]:arr.concat(v)}else{S.ans[q.id]=i;next()}break}
+  case'ans':{const q=Q[S.qi],i=+d.i;if(q.m){const v=q.o[i][1],arr=S.ans[q.id]||[];S.ans[q.id]=arr.includes(v)?arr.filter(x=>x!==v):q.o[i][2]?[v]:arr.concat(v)}else{if(S.ans[q.id]!==i)S.qd=1;S.ans[q.id]=i;next()}break}
   case'qnext':next();break;
   case'qback':if(S.qi>0)S.qi--;else S.step='intro';break;
+  case'tab':{const i=+d.i;if(S.step==='custom'&&i>2&&tabOk(i)&&S.calloc&&CATS.some(x=>(S.calloc[x.k]||0)!==(S.alloc[x.k]||0))){if(CATS.reduce((s,x)=>s+S.calloc[x.k],0)!==100)return;act('cok',{})}
+   if(!tabOk(i)&&i>1)break;S.ik='';S.moved='';S.addmsg='';S.geoF='all';
+   if(i===0)S.step='cushion';else if(i===1){S.step='quiz';S.qi=0}else if(i===2){if(S.mode!=='mine'&&S.qd){S.prof=calcProf();S.pforce='';S.eqT=0;S.qd=0}S.step=S.mode==='mine'?'custom':'options'}else if(i===3){S.step='cats';S.ci=0}else S.step='basket';window.scrollTo(0,0);break}
   case'requiz':S.step='quiz';S.qi=0;break;
   case'eqt':{const v=+d.v,c=capEq();S.eqT=v>Math.min(80,c)?v:0;S.prof=!S.eqT?calcProf():v<=10?'ultra':v<=30?'def':v<=60?'mod':'off';S.pforce=RANK.indexOf(S.prof)>RANK.indexOf(calcProf())?S.prof:'';break}
   case'prof':S.eqT=0;S.prof=d.k;S.pforce=RANK.indexOf(d.k)>RANK.indexOf(calcProf())?d.k:'';break;
   case'tocu':S.step='cushion';break;
   case'cunext':S.step='quiz';S.qi=0;break;
-  case'cu':S.eqT=0;S.pforce='';S.cu=S.cu||{money:'₪'};S.cu[d.f]=S.cu[d.f]===d.v?'':d.v;break;
+  case'cu':S.qd=1;S.eqT=0;S.pforce='';S.cu=S.cu||{money:'₪'};S.cu[d.f]=S.cu[d.f]===d.v?'':d.v;break;
   case'toopt':S.step=S.mode==='mine'?'custom':'options';break;
   case'toprof':S.step='profile';break;
   case'opt':{const o=options().find(x=>x.k===d.k);const up=S.prof==='ultra';S.optKey=S.prof+'ABC'.indexOf(d.k);setAlloc(o.a,o.n);if(up)S.pick=Object.fromEntries(Object.entries(safePick('ABC'.indexOf(d.k))).filter(([k])=>S.alloc[k]>0));S.st=o.st;S.outCat=null;S.moved='';break}
@@ -3586,7 +3600,7 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
  save();render();if(before!==S.step+S.qi+'.'+S.ci+'.'+(S.lt||[]).length+(['hedge','cush'].includes(S.ptab)?S.ptab+(S.hs||''):'')+(S.step==='imp'?S.ik||'':'')){if(!pop&&a!=='back')try{history.pushState({si:1},'')}catch(e){}window.scrollTo(0,0)}}
 /* Geste « retour » du téléphone : revient à l'écran précédent au lieu de quitter le site. */
 window.addEventListener('popstate',()=>{try{history.replaceState(history.state,'','#'+document.documentElement.lang)}catch(e){}const g=document.querySelector('dialog[open]');if(g){g.close();try{history.pushState({si:1},'')}catch(e){}return}if(S.step==='learn'){history.back();return}act('back',{},1)});
-function next(){if(S.qi<Q.length-1)S.qi++;else{S.prof=calcProf();S.pforce='';S.eqT=0;S.step='profile'}}
+function next(){if(S.qi<Q.length-1)S.qi++;else{S.prof=calcProf();S.pforce='';S.eqT=0;S.qd=0;S.step='profile'}}
 function setAlloc(a,n){S.addmsg='';S.alloc={...a};S.optName=n;S.ci=0;S.geoF='all';S.step='cats';for(const k in S.pick)if(!(S.alloc[k]>0))delete S.pick[k]}
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;act(t.dataset.act,t.dataset)});
