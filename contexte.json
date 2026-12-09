@@ -340,6 +340,16 @@
     "fr": "4 à 4,25 %",
     "en": "4–4.25%",
     "he": "4%–4.25%"
+   },
+   "r": {
+    "fr": "4 à 4,25 %",
+    "en": "4–4.25%",
+    "he": "4%–4.25%"
+   },
+   "a": {
+    "fr": "Comme prévu : la Fed monte son taux d'un petit cran (0,25 point), pour la deuxième fois cette année. Emprunter en dollars coûte un peu plus cher ; le but est de freiner la hausse des prix.",
+    "en": "As expected: the Fed raised its rate by a small step (0.25 point), the second hike this year. Borrowing in dollars costs a bit more; the aim is to slow price rises.",
+    "he": "כצפוי: הפד העלה את הריבית בצעד קטן (0.25 נקודה), העלאה שנייה השנה. הלוואות בדולרים מתייקרות מעט; המטרה היא לרסן את עליית המחירים."
    }
   },
   {
@@ -576,7 +586,12 @@
     "החלטת הפד (ארה״ב)",
     "הבנק המרכזי האמריקאי מודיע על הריבית. זה האירוע החשוב ביותר: הוא משפיע על מניות, אג״ח והדולר."
    ],
-   "k": "fed"
+   "k": "fed",
+   "p": {
+    "fr": "4 à 4,25 %",
+    "en": "4–4.25%",
+    "he": "4%–4.25%"
+   }
   },
   {
    "t": "2027-02-02T10:00:00Z",
