@@ -1,25 +1,25 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "fr": [
   [
-   "La tech baisse encore à Wall Street",
-   "Lundi 7 décembre, le S&P 500 a perdu 1 %, Tesla environ 10 % et Nvidia près de 6 %. Le Nasdaq-100 est environ 15 % sous son record d'octobre.",
-   "Tesla et SpaceX ont arrêté leurs discussions de fusion. Nvidia a retardé un rapport financier et signalé des faiblesses dans ses contrôles comptables."
+   "La tech se reprend un peu à Wall Street",
+   "Mardi 8 décembre, le S&P 500 a gagné 0,5 % et le Nasdaq-100 0,9 %. Microsoft a pris environ 4 %, mais Tesla a encore reculé de près de 1 %.",
+   "Après une forte baisse lundi, des acheteurs sont revenus sur certaines grandes entreprises de la tech, juste avant la décision de la Fed."
   ],
   [
-   "La Fed décide de son taux mercredi",
-   "Son taux est de 3,75-4 %. Les économistes attendent une hausse à 4-4,25 %, alors que le taux à 10 ans américain est déjà autour de 5 %.",
+   "La Fed décide de son taux ce mercredi",
+   "Son taux est de 3,75-4 %. Les économistes attendent une hausse à 4-4,25 %. Le taux à 10 ans américain est autour de 5 %.",
    "Quand les prix montent trop vite, la Fed rend l'emprunt plus cher pour calmer les dépenses."
   ],
   [
-   "Inflation encore haute aux États-Unis",
-   "3,7 % sur un an en septembre (dernier chiffre annuel), et +0,4 % sur le seul mois d'octobre, au-dessus des prévisions.",
+   "Inflation américaine : nouveau chiffre jeudi",
+   "Le dernier chiffre annuel est de 3,7 % (septembre). Pour novembre, les économistes attendent aussi environ 3,7 %.",
    "L'énergie reste chère à cause du conflit avec l'Iran, et le logement et l'alimentation continuent d'augmenter."
   ],
   [
-   "Le Bitcoin remonte un peu après sa chute",
-   "Passé sous 41 000 $ samedi 5 décembre, il est revenu vers 48 000 $ lundi. Début novembre, il valait environ 78 000 $.",
-   "Des alertes sur la sécurité du chiffrement l'avaient fait plonger. Samedi, des chercheurs ont dit que les failles trouvées ne posent pas de danger immédiat."
+   "Le Bitcoin se stabilise après sa chute",
+   "Il vaut environ 47 500 $, après être passé sous 41 000 $ samedi 5 décembre. Début novembre, il valait environ 78 000 $.",
+   "Des alertes sur la sécurité du chiffrement l'avaient fait plonger. Des chercheurs ont ensuite dit que les failles trouvées ne posent pas de danger immédiat."
   ],
   [
    "L'or reste loin de son record",
@@ -27,31 +27,31 @@
    "Avec des taux proches de 5 % et un dollar fort, un actif qui ne verse aucun intérêt attire moins."
   ],
   [
-   "Le pétrole recule malgré les tensions",
-   "Le baril de Brent est passé sous 90 $ lundi, après plusieurs jours de baisse.",
+   "Le pétrole remonte un peu",
+   "Le baril de Brent a fini mardi vers 90,75 $, en hausse d'environ 1 %. Il reste environ 24 % sous son sommet d'octobre.",
    "Des navires ont été attaqués près du détroit d'Ormuz, mais le pétrole continue de sortir du Golfe."
   ]
  ],
  "en": [
   [
-   "Tech falls again on Wall Street",
-   "On Monday, December 7, the S&P 500 lost 1%, Tesla about 10% and Nvidia nearly 6%. The Nasdaq-100 is about 15% below its October record.",
-   "Tesla and SpaceX ended their merger talks. Nvidia delayed a financial report and disclosed weaknesses in its accounting controls."
+   "Tech bounces back a little on Wall Street",
+   "On Tuesday, December 8, the S&P 500 gained 0.5% and the Nasdaq-100 0.9%. Microsoft rose about 4%, but Tesla slipped nearly 1% more.",
+   "After a sharp drop on Monday, buyers came back to some big tech companies, just before the Fed's decision."
   ],
   [
-   "The Fed decides on its rate Wednesday",
-   "Its rate is 3.75–4%. Economists expect a rise to 4–4.25%, while the US 10-year yield is already around 5%.",
+   "The Fed decides on its rate this Wednesday",
+   "Its rate is 3.75–4%. Economists expect a rise to 4–4.25%. The US 10-year yield is around 5%.",
    "When prices rise too fast, the Fed makes borrowing more expensive to cool spending."
   ],
   [
-   "Inflation still high in the US",
-   "3.7% over a year in September (latest annual figure), and +0.4% in October alone, above forecasts.",
+   "US inflation: new figure on Thursday",
+   "The latest annual figure is 3.7% (September). For November, economists also expect about 3.7%.",
    "Energy stays expensive because of the conflict with Iran, and housing and food keep getting pricier."
   ],
   [
-   "Bitcoin recovers a little after its fall",
-   "After dropping below $41,000 on Saturday, December 5, it was back near $48,000 on Monday. In early November it was worth about $78,000.",
-   "Warnings about the security of encryption had sent it plunging. On Saturday, researchers said the flaws they found pose no immediate danger."
+   "Bitcoin steadies after its fall",
+   "It is worth about $47,500, after dropping below $41,000 on Saturday, December 5. In early November it was worth about $78,000.",
+   "Warnings about the security of encryption had sent it plunging. Researchers then said the flaws they found pose no immediate danger."
   ],
   [
    "Gold still far from its record",
@@ -59,31 +59,31 @@
    "With rates close to 5% and a strong dollar, an asset that pays no interest is less attractive."
   ],
   [
-   "Oil slips despite tensions",
-   "Brent crude fell below $90 a barrel on Monday, after several days of declines.",
+   "Oil edges back up",
+   "Brent crude ended Tuesday near $90.75 a barrel, up about 1%. It is still about 24% below its October peak.",
    "Ships were attacked near the Strait of Hormuz, but oil keeps flowing out of the Gulf."
   ]
  ],
  "he": [
   [
-   "הטכנולוגיה שוב יורדת בוול סטריט",
-   "ביום שני, 7 בדצמבר, ה־S&P 500 ירד ב־1%, טסלה בכ־10% ואנבידיה בכמעט 6%. הנאסד״ק 100 נמוך בכ־15% מהשיא של אוקטובר.",
-   "טסלה ו־SpaceX הפסיקו את המגעים למיזוג. אנבידיה עיכבה דוח כספי ודיווחה על חולשות בבקרה החשבונאית שלה."
+   "הטכנולוגיה מתאוששת מעט בוול סטריט",
+   "ביום שלישי, 8 בדצמבר, ה־S&P 500 עלה ב־0.5% והנאסד״ק 100 ב־0.9%. מיקרוסופט עלתה בכ־4%, אבל טסלה ירדה שוב בכמעט 1%.",
+   "אחרי ירידה חדה ביום שני, קונים חזרו לכמה מחברות הטכנולוגיה הגדולות, רגע לפני החלטת הפד."
   ],
   [
-   "הפד מחליט על הריבית ביום רביעי",
-   "הריבית היא 3.75%–4%. הכלכלנים מצפים לעלייה ל־4%–4.25%, כשתשואת אג״ח ארה״ב ל־10 שנים כבר סביב 5%.",
+   "הפד מחליט על הריבית ביום רביעי הזה",
+   "הריבית היא 3.75%–4%. הכלכלנים מצפים לעלייה ל־4%–4.25%. תשואת אג״ח ארה״ב ל־10 שנים היא סביב 5%.",
    "כשהמחירים עולים מהר מדי, הפד מייקר את האשראי כדי לצנן את ההוצאות."
   ],
   [
-   "האינפלציה בארה״ב עדיין גבוהה",
-   "3.7% בשנה בספטמבר (הנתון השנתי האחרון), ו־0.4%+ בחודש אוקטובר לבדו, מעל התחזיות.",
+   "האינפלציה בארה״ב: נתון חדש ביום חמישי",
+   "הנתון השנתי האחרון הוא 3.7% (ספטמבר). לנובמבר הכלכלנים מצפים גם כן לכ־3.7%.",
    "האנרגיה נשארת יקרה בגלל העימות עם איראן, והדיור והמזון ממשיכים להתייקר."
   ],
   [
-   "הביטקוין מתאושש מעט אחרי הנפילה",
-   "אחרי ירידה אל מתחת ל־41,000$ בשבת, 5 בדצמבר, הוא חזר לכ־48,000$ ביום שני. בתחילת נובמבר הוא עמד על כ־78,000$.",
-   "אזהרות על אבטחת ההצפנה הפילו אותו. בשבת נמסר מחוקרים שהחולשות שהתגלו אינן סכנה מיידית."
+   "הביטקוין מתייצב אחרי הנפילה",
+   "הוא שווה כ־47,500$, אחרי ירידה אל מתחת ל־41,000$ בשבת, 5 בדצמבר. בתחילת נובמבר הוא עמד על כ־78,000$.",
+   "אזהרות על אבטחת ההצפנה הפילו אותו. אחר כך נמסר מחוקרים שהחולשות שהתגלו אינן סכנה מיידית."
   ],
   [
    "הזהב עדיין רחוק מהשיא",
@@ -91,136 +91,160 @@
    "כשהריבית קרובה ל־5% והדולר חזק, נכס שלא משלם ריבית פחות אטרקטיבי."
   ],
   [
-   "הנפט יורד למרות המתיחות",
-   "חבית ברנט ירדה ביום שני אל מתחת ל־90$, אחרי כמה ימי ירידות.",
+   "הנפט עולה מעט",
+   "חבית ברנט נסגרה ביום שלישי סביב 90.75$, עלייה של כ־1%. היא עדיין נמוכה בכ־24% מהשיא של אוקטובר.",
    "אוניות הותקפו ליד מצר הורמוז, אבל הנפט ממשיך לצאת מהמפרץ."
   ]
  ],
  "sources": {
   "fr": [
    [
-    "Bourse, pétrole et or le 7 décembre 2026 (Investrade)",
-    "https://investrade.com/market-review-december-07-2026/"
+    "Bourse le 8 décembre 2026 (Motley Fool)",
+    "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-nasdaq-rebounds-as-microsoft-surges-4-and-ai-stocks-find-their-footing/"
+   ],
+   [
+    "Résumé de la séance du 8 décembre (VistaP Global)",
+    "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/"
+   ],
+   [
+    "Pétrole, or et taux le 8 décembre (Eurasia Business News)",
+    "https://eurasiabusinessnews.com/2026/12/08/stock-market-today-december-8-2026-u-s-stocks-edge-higher-before-the-fed-as-teslas-slide-deepens-oil-price-at-82/"
+   ],
+   [
+    "Nasdaq-100 (MarketScreener)",
+    "https://www.marketscreener.com/quote/index/NASDAQ-100-4946/"
+   ],
+   [
+    "Dernière réunion de la Fed en 2026 (Morningstar)",
+    "https://www.morningstar.com/economy/what-expect-feds-last-meeting-2026"
+   ],
+   [
+    "Inflation de novembre : ce qui est attendu (StockTitan)",
+    "https://www.stocktitan.net/articles/november-2026-cpi-preview-shutdown-base"
    ],
    [
     "Tesla, Nvidia et le Nasdaq-100 (Stock Analysis)",
     "https://stockanalysis.com/news/nasdaq-100-falls-tesla-nvidia-ai-doubts/"
    ],
    [
-    "Nasdaq-100 depuis son record (Yahoo Finance)",
-    "https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-bear-market-status-173903686.html"
-   ],
-   [
-    "Décision de la Fed : ce qui est attendu (StockTitan)",
-    "https://www.stocktitan.net/articles/fed-rate-decision-december-2026-preview"
-   ],
-   [
-    "Bitcoin le 7 décembre 2026 (CryptoTicker)",
-    "https://cryptoticker.io/en/crypto-market-december-7-2026/"
-   ],
-   [
-    "Pétrole le 8 décembre 2026 (Wisevoter)",
-    "https://wisevoter.com/world/2026/12/08/brent-crude-falls-toward-89-tanker-attacks"
-   ],
-   [
     "Chute du 3 décembre sur la sécurité du chiffrement (IBTimes)",
     "https://www.ibtimes.co.uk/bitcoin-two-year-low-ai-encryption-fears-sell-off-1836661"
    ],
    [
-    "Inflation d'octobre 2026 (BLS, résumé)",
-    "https://stockanalysis.com/news/us-cpi-rises-october-2026/"
+    "Bitcoin en décembre 2026 (Coin Edition)",
+    "https://cryptonews.net/news/bitcoin/33824900/"
    ],
    [
     "Or : plus bas sur un an (Reuters, via GV Wire)",
     "https://gvwire.com/?p=278180"
    ],
    [
-    "Bitcoin en décembre 2026 (Coin Edition)",
-    "https://cryptonews.net/news/bitcoin/33824900/"
+    "Taux de change de référence (BCE)",
+    "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+   ],
+   [
+    "Taux de change représentatifs (Banque d'Israël)",
+    "https://www.boi.org.il/en/economic-roles/financial-markets/exchange-rates/"
    ]
   ],
   "en": [
    [
-    "Stocks, oil and gold on December 7, 2026 (Investrade)",
-    "https://investrade.com/market-review-december-07-2026/"
+    "Stocks on December 8, 2026 (Motley Fool)",
+    "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-nasdaq-rebounds-as-microsoft-surges-4-and-ai-stocks-find-their-footing/"
+   ],
+   [
+    "Market summary for December 8 (VistaP Global)",
+    "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/"
+   ],
+   [
+    "Oil, gold and yields on December 8 (Eurasia Business News)",
+    "https://eurasiabusinessnews.com/2026/12/08/stock-market-today-december-8-2026-u-s-stocks-edge-higher-before-the-fed-as-teslas-slide-deepens-oil-price-at-82/"
+   ],
+   [
+    "Nasdaq-100 (MarketScreener)",
+    "https://www.marketscreener.com/quote/index/NASDAQ-100-4946/"
+   ],
+   [
+    "The Fed's last meeting of 2026 (Morningstar)",
+    "https://www.morningstar.com/economy/what-expect-feds-last-meeting-2026"
+   ],
+   [
+    "November inflation: what is expected (StockTitan)",
+    "https://www.stocktitan.net/articles/november-2026-cpi-preview-shutdown-base"
    ],
    [
     "Tesla, Nvidia and the Nasdaq-100 (Stock Analysis)",
     "https://stockanalysis.com/news/nasdaq-100-falls-tesla-nvidia-ai-doubts/"
    ],
    [
-    "Nasdaq-100 since its record (Yahoo Finance)",
-    "https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-bear-market-status-173903686.html"
-   ],
-   [
-    "Fed decision: what is expected (StockTitan)",
-    "https://www.stocktitan.net/articles/fed-rate-decision-december-2026-preview"
-   ],
-   [
-    "Bitcoin on December 7, 2026 (CryptoTicker)",
-    "https://cryptoticker.io/en/crypto-market-december-7-2026/"
-   ],
-   [
-    "Oil on December 8, 2026 (Wisevoter)",
-    "https://wisevoter.com/world/2026/12/08/brent-crude-falls-toward-89-tanker-attacks"
-   ],
-   [
     "December 3 drop over encryption security (IBTimes)",
     "https://www.ibtimes.co.uk/bitcoin-two-year-low-ai-encryption-fears-sell-off-1836661"
    ],
    [
-    "October 2026 inflation (BLS, summary)",
-    "https://stockanalysis.com/news/us-cpi-rises-october-2026/"
+    "Bitcoin in December 2026 (Coin Edition)",
+    "https://cryptonews.net/news/bitcoin/33824900/"
    ],
    [
     "Gold: one-year low (Reuters, via GV Wire)",
     "https://gvwire.com/?p=278180"
    ],
    [
-    "Bitcoin in December 2026 (Coin Edition)",
-    "https://cryptonews.net/news/bitcoin/33824900/"
+    "Euro reference exchange rates (ECB)",
+    "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+   ],
+   [
+    "Representative exchange rates (Bank of Israel)",
+    "https://www.boi.org.il/en/economic-roles/financial-markets/exchange-rates/"
    ]
   ],
   "he": [
    [
-    "בורסה, נפט וזהב ב־7 בדצמבר 2026 (Investrade)",
-    "https://investrade.com/market-review-december-07-2026/"
+    "הבורסה ב־8 בדצמבר 2026 (Motley Fool)",
+    "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-nasdaq-rebounds-as-microsoft-surges-4-and-ai-stocks-find-their-footing/"
+   ],
+   [
+    "סיכום יום המסחר ב־8 בדצמבר (VistaP Global)",
+    "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/"
+   ],
+   [
+    "נפט, זהב ותשואות ב־8 בדצמבר (Eurasia Business News)",
+    "https://eurasiabusinessnews.com/2026/12/08/stock-market-today-december-8-2026-u-s-stocks-edge-higher-before-the-fed-as-teslas-slide-deepens-oil-price-at-82/"
+   ],
+   [
+    "נאסד״ק 100 (MarketScreener)",
+    "https://www.marketscreener.com/quote/index/NASDAQ-100-4946/"
+   ],
+   [
+    "הפגישה האחרונה של הפד ב־2026 (Morningstar)",
+    "https://www.morningstar.com/economy/what-expect-feds-last-meeting-2026"
+   ],
+   [
+    "אינפלציה נובמבר: מה צפוי (StockTitan)",
+    "https://www.stocktitan.net/articles/november-2026-cpi-preview-shutdown-base"
    ],
    [
     "טסלה, אנבידיה והנאסד״ק 100 (Stock Analysis)",
     "https://stockanalysis.com/news/nasdaq-100-falls-tesla-nvidia-ai-doubts/"
    ],
    [
-    "הנאסד״ק 100 מאז השיא (Yahoo Finance)",
-    "https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-bear-market-status-173903686.html"
-   ],
-   [
-    "החלטת הפד: מה צפוי (StockTitan)",
-    "https://www.stocktitan.net/articles/fed-rate-decision-december-2026-preview"
-   ],
-   [
-    "ביטקוין ב־7 בדצמבר 2026 (CryptoTicker)",
-    "https://cryptoticker.io/en/crypto-market-december-7-2026/"
-   ],
-   [
-    "נפט ב־8 בדצמבר 2026 (Wisevoter)",
-    "https://wisevoter.com/world/2026/12/08/brent-crude-falls-toward-89-tanker-attacks"
-   ],
-   [
     "הנפילה של 3 בדצמבר בגלל אבטחת ההצפנה (IBTimes)",
     "https://www.ibtimes.co.uk/bitcoin-two-year-low-ai-encryption-fears-sell-off-1836661"
    ],
    [
-    "אינפלציה אוקטובר 2026 (BLS, תקציר)",
-    "https://stockanalysis.com/news/us-cpi-rises-october-2026/"
+    "ביטקוין בדצמבר 2026 (Coin Edition)",
+    "https://cryptonews.net/news/bitcoin/33824900/"
    ],
    [
     "זהב: שפל של שנה (Reuters, דרך GV Wire)",
     "https://gvwire.com/?p=278180"
    ],
    [
-    "ביטקוין בדצמבר 2026 (Coin Edition)",
-    "https://cryptonews.net/news/bitcoin/33824900/"
+    "שערי חליפין יציגים (הבנק המרכזי האירופי)",
+    "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+   ],
+   [
+    "שערים יציגים (בנק ישראל)",
+    "https://www.boi.org.il/en/economic-roles/financial-markets/exchange-rates/"
    ]
   ]
  },
@@ -588,10 +612,10 @@
   }
  ],
  "marche": {
-  "d": "2026-12-07",
-  "spx": 7222.54,
-  "ndx": 26454.18,
-  "eurusd": 1.0872,
-  "usdils": 3.289
+  "d": "2026-12-08",
+  "spx": 7257.08,
+  "ndx": 26691.38,
+  "eurusd": 1.0846,
+  "usdils": 3.269
  }
 }
