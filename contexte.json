@@ -388,6 +388,16 @@
     "fr": "3,7 %",
     "en": "3.7%",
     "he": "3.7%"
+   },
+   "r": {
+    "fr": "3,7 %",
+    "en": "3.7%",
+    "he": "3.7%"
+   },
+   "a": {
+    "fr": "Comme prévu : les prix ont augmenté de 3,7 % en un an aux États-Unis. Ils ont même un peu baissé sur le seul mois de novembre (−0,1 %). L'inflation reste bien au-dessus de l'objectif de la Fed (2 %).",
+    "en": "As expected: prices rose 3.7% over one year in the United States. They even dipped slightly in November alone (−0.1%). Inflation stays well above the Fed's 2% target.",
+    "he": "כצפוי: המחירים בארה״ב עלו ב־3.7% בשנה. בחודש נובמבר לבדו הם אף ירדו מעט (‎−0.1%). האינפלציה עדיין גבוהה בהרבה מהיעד של הפד (2%)."
    }
   },
   {
@@ -540,7 +550,12 @@
     "האינפלציה בארה״ב",
     "נדע אם המחירים ממשיכים לעלות מהר (נתוני דצמבר). ככל שהאינפלציה גבוהה יותר, הריבית עלולה להישאר גבוהה."
    ],
-   "k": "cpi"
+   "k": "cpi",
+   "p": {
+    "fr": "3,7 %",
+    "en": "3.7%",
+    "he": "3.7%"
+   }
   },
   {
    "t": "2027-01-22T03:00:00Z",
