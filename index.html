@@ -4180,7 +4180,7 @@ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator
 const ios=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const safari=()=>/safari/i.test(navigator.userAgent)&&!/crios|fxios|edgios|opios/i.test(navigator.userAgent);
 let B=null;
-function show(){if(standalone()||B||Date.now()<+get('si-inst','0'))return;let rate={};try{rate=JSON.parse(get('si-rate','{}'))}catch(e){}if(!rate.lt&&+get('si-visits','0')<2)return;
+function show(force){if(standalone()||B||Date.now()<+get('si-inst','0'))return;let rate={};try{rate=JSON.parse(get('si-rate','{}'))}catch(e){}if(!force&&!rate.lt&&+get('si-visits','0')<2)return;
  const canIOS=ios()&&!!navigator.share;if(!bip&&!canIOS)return;const l=L();
  const sh='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
  B=document.createElement('div');B.className='insb';B.setAttribute('role','dialog');B.dir=LG()==='he'?'rtl':'ltr';
@@ -4190,6 +4190,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function addHome(){if(bip){bip.prompt();bip.userChoice.finally(()=>{bip=null});return}if(navigator.share)navigator.share({title:'Le Super Investisseur',url:SITE}).catch(()=>{})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-addhome]');if(!b)return;addHome();put('si-inst',String(Date.now()+30*864e5))});
 window.__addHomeBtn=()=>{if(standalone()||!(bip||(ios()&&navigator.share)))return '';const l=L(),sh='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';return '<button type="button" class="btn ghost" data-addhome="1">'+sh+' '+l.add+'</button>'+(bip?'':'<p class="small" style="margin:6px 0 0;flex-basis:100%">'+l.insi+'</p>')};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act=glearn],[data-act=start],[data-act=mine]');if(b&&!b.disabled)setTimeout(()=>show(true),700)});
 const prevRh=window.__rh;window.__rh=function(step,mode,lt){if(prevRh)prevRh(step,mode,lt);if(step==='intro'||step==='learn')setTimeout(show,1200)};
 try{if(!sessionStorage.getItem('si-v')){sessionStorage.setItem('si-v','1');put('si-visits',String(+get('si-visits','0')+1))}}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
