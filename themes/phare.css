@@ -7,8 +7,8 @@
 :root[data-skin=phare][data-theme=dark]:not(#z){color-scheme:dark;--bg:#0f1b3d;--bg2:#1d386c;--ink:#f5f0e6;--mut:#a9b5d3;--line:#2b3c6a;--soft:#18284f;--card:#13234a;--btn:#1a2b55;--acc:#ffe7a3;--on:#13213f;--warn:#ffb36b;--warnbg:#3a2a1c;--ok:#6fd8a5;--c2:#7fa2ff;--c3:#98a8c2;--c5:#a98cff;--c6:#55cc95;
  --sea1:#1e3a73;--sea2:#14295a;--isl:#132350;--tow:#f3eee3;--beam:rgba(255,255,255,.30);--beam2:rgba(255,255,255,.14);--star:1}
 /* Crépuscule (intermédiaire) */
-:root[data-skin=phare][data-theme=mid]:not(#z){color-scheme:light;--bg:#8394b6;--bg2:#7083aa;--ink:#13214a;--mut:#1f2c52;--line:#6b7ca2;--soft:#94a4c3;--card:#a6b4ce;--btn:#94a4c3;--acc:#14224a;--on:#ffe7a3;--warn:#8a3508;--warnbg:#efd8c4;--ok:#0d6a3f;--c1:#d9481f;--c2:#244fa8;--c3:#4f5d74;--c4:#9a7400;--c5:#5b37b5;--c6:#17774f;
- --sea1:#6a82ae;--sea2:#566fa0;--isl:#24355f;--tow:#fbf7ef;--beam:rgba(255,236,170,.55);--beam2:rgba(255,236,170,.28);--star:.4}
+:root[data-skin=phare][data-theme=mid]:not(#z){color-scheme:light;--bg:#aab7cd;--bg2:#8d9fbf;--ink:#13214a;--mut:#34436a;--line:#8e9dba;--soft:#b9c4d8;--card:#c6d0e1;--btn:#b9c4d8;--acc:#14224a;--on:#ffe7a3;--warn:#8a3508;--warnbg:#efd8c4;--ok:#0d6a3f;--c1:#d9481f;--c2:#244fa8;--c3:#4f5d74;--c4:#9a7400;--c5:#5b37b5;--c6:#17774f;
+ --sea1:#7c95bd;--sea2:#6580ad;--isl:#2b3d6b;--tow:#fbf7ef;--beam:rgba(255,236,170,.55);--beam2:rgba(255,236,170,.28);--star:.4}
 @media(prefers-color-scheme:dark){:root[data-skin=phare]:not([data-theme]):not(#z){color-scheme:dark;--bg:#0f1b3d;--bg2:#1d386c;--ink:#f5f0e6;--mut:#a9b5d3;--line:#2b3c6a;--soft:#18284f;--card:#13234a;--btn:#1a2b55;--acc:#ffe7a3;--on:#13213f;--warn:#ffb36b;--warnbg:#3a2a1c;--ok:#6fd8a5;--c2:#7fa2ff;--c3:#98a8c2;--c5:#a98cff;--c6:#55cc95;
  --sea1:#1e3a73;--sea2:#14295a;--isl:#132350;--tow:#f3eee3;--beam:rgba(255,255,255,.30);--beam2:rgba(255,255,255,.14);--star:1}}
 
