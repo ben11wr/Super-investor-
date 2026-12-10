@@ -1,0 +1,16 @@
+{
+  "name": "Le Super Investisseur",
+  "short_name": "Super Investisseur",
+  "description": "Apprends à diversifier un portefeuille, simplement.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14224a",
+  "theme_color": "#14224a",
+  "lang": "fr",
+  "icons": [
+    {"src": "app-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "app-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "app-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
