@@ -81,3 +81,15 @@ html.big[data-skin=phare] .sksc{margin-inline:calc(50% - 50vw/1.15)}
 @media(prefers-color-scheme:dark){:root[data-skin=phare]:not([data-theme]):not(#z){--logo2:#ffc24d}}
 :root[data-skin=phare] .top :is(.home,.lang){border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent)!important;box-shadow:0 1px 3px var(--sh),inset 0 0 0 3px color-mix(in srgb,var(--card) 55%,transparent)}
 @supports not (color:color-mix(in srgb,#fff 9%,#000)){:root[data-skin=phare] .top :is(.home,.lang){border:1.5px solid var(--mut)!important}}
+
+/* Hiérarchie : l'important ressort, le secondaire reste visible sans se battre avec le fond */
+:root[data-skin=phare]:not(#z){--edge:#cbbfa6;--track:#e4dac6}
+:root[data-skin=phare][data-theme=dark]:not(#z){--edge:#3e5592;--track:#28396b}
+:root[data-skin=phare][data-theme=mid]:not(#z){--edge:#8193b6;--track:#a3b3cd}
+@media(prefers-color-scheme:dark){:root[data-skin=phare]:not([data-theme]):not(#z){--edge:#3e5592;--track:#28396b}}
+:root[data-skin=phare] :is(.chip:not(.on),.opt:not(.sel),.btn.ghost){border-color:var(--edge)}
+:root[data-skin=phare] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){border-color:var(--edge)}
+:root[data-skin=phare] .meter{background:var(--track)}
+:root[data-skin=phare] .steps button:disabled{opacity:.8}
+:root[data-skin=phare] .btn:not(.ghost):not(:disabled){box-shadow:0 2px 8px var(--sh)}
+:root[data-skin=phare] .alert{border-inline-start:4px solid var(--warn)}
