@@ -626,7 +626,7 @@ try{const s=JSON.parse(localStorage.getItem('superinv-all')||localStorage.getIte
 /* La case « c'est un jeu » est à recocher à chaque nouvelle visite, pas quand on recharge la page. */
 {let k=0;try{k=sessionStorage.getItem('si-keep')||sessionStorage.getItem('si-on');sessionStorage.removeItem('si-keep');sessionStorage.setItem('si-on','1')}catch(e){}if(!k)S.ok=false}
 const guard=()=>{if(!S.ok&&['amount','cushion','quiz','profile','options','custom','cats','basket','imp'].includes(S.step)){S.hstep=S.step;S.step='intro'}if(!S.ok&&(S.step==='light'||S.step==='ports'&&['hedge','cush'].includes(S.ptab))){S.step='intro';S.ptab='list'}};
-if(!S.seen||S.step==='door')S.step='learn';
+if(!S.seen||S.step==='door')S.step='intro';
 const save=()=>{try{localStorage.setItem('superinv-all',JSON.stringify({...S,lang:document.documentElement.lang}))}catch(e){}};
 const $=s=>document.querySelector(s);
 const I18N={};const tr=s=>I18N[s]??s;
@@ -872,7 +872,11 @@ function vLight(){const L=S.lt=S.lt||[],n=L.length,cap2=n>=3?ltCalc().c:0;
 <div class="card" style="margin-top:14px"><h3>${LT.can}</h3><div class="sub" style="margin-top:10px"><span>${LT.bad.replace('{x}','<b style="text-align:start">'+crName(r.q)+'</b>')}${ib('crise')}</span><b><bdi dir="ltr">≈ ${lossT(r.q.v)}</bdi></b>${recRow(r.q)}<span>${LT.good}</span><b><bdi dir="ltr">≈ +${r.good} %</bdi></b></div><p class="small" style="margin:10px 0 0">${LT.note}</p></div>
 <div class="card soft" style="margin-top:14px"><p class="small" style="margin:0">${LT.lesT}</p><p style="margin:4px 0 0;font-size:18px;font-weight:600">${LT.les}</p></div>
 ${S.nc==='lgo'?`<div class="alert" role="alert" style="margin-top:14px"><p style="margin:0 0 10px">${LT.nc[0].replace('{g}',LT.go)}</p><button class="btn ghost" data-act="home" data-n="1">${LT.nc[1]}</button></div>`:''}<div class="nav"><button class="btn ghost" data-act="lredo">${LT.redo}</button><button class="btn acc" data-act="lgo">${LT.go}</button></div>`}
-function vIntro(){return `<h1>Par quoi veux-tu commencer ?</h1><p class="lead">Découvre les bases, crée ton portefeuille, ou fais analyser celui que tu as déjà.</p>
+const gate=()=>!ltDone()&&!ports().length&&!(S.hstep&&!['intro','learn','ports','agenda','light'].includes(S.hstep));
+function vGate(){return `<h1>Bienvenue</h1><p class="lead">Commence par découvrir les bases. Ensuite, tu pourras aller plus loin : créer ton portefeuille ou analyser celui que tu as déjà.</p>
+<label class="chk"><input type="checkbox" id="ok" data-in="ok" ${S.ok?'checked':''}><span>J'ai compris : c'est un jeu pédagogique et théorique, pas un conseil en investissement.</span></label><p class="small warnmsg" id="okh" style="margin:-8px 0 14px" ${S.ok?'hidden':''}>${S.hstep&&!['intro','learn','ports','agenda','light'].includes(S.hstep)?"Coche cette case, puis touche « Reprendre mon portefeuille en cours ».":"Coche cette case pour continuer."}</p>
+<div class="stack"><div class="card choice"><h3>Découvrir${ib('pdec')}</h3><p class="small">L'essentiel de la diversification en quelques questions.</p><button class="btn acc" data-act="glearn" ${S.ok?'':'disabled'}>Commencer</button></div></div>`}
+function vIntro(){if(gate())return vGate();return `<h1>Par quoi veux-tu commencer ?</h1><p class="lead">Découvre les bases, crée ton portefeuille, ou fais analyser celui que tu as déjà.</p>
 <label class="chk"><input type="checkbox" id="ok" data-in="ok" ${S.ok?'checked':''}><span>J'ai compris : c'est un jeu pédagogique et théorique, pas un conseil en investissement.</span></label><p class="small warnmsg" id="okh" style="margin:-8px 0 14px" ${S.ok?'hidden':''}>${S.hstep&&!['intro','learn','ports','agenda','light'].includes(S.hstep)?"Coche cette case, puis touche « Reprendre mon portefeuille en cours ».":"Coche cette case pour continuer."}</p>
 ${S.hstep&&!['intro','learn','ports','agenda','light'].includes(S.hstep)?`<div style="margin:0 0 14px"><button class="btn" data-act="resume" ${S.ok?'':'disabled'}>Reprendre mon portefeuille en cours</button></div>`:''}${S.nc?`<div class="alert" role="alert" style="margin-bottom:14px">Ton portefeuille en cours n'est pas enregistré. Touche encore pour l'effacer et en commencer un nouveau, ou reprends-le plus haut.</div>`:''}<div class="stack"><div class="card choice"><h3>Découvrir${ib('pdec')}</h3><p class="small">L'essentiel de la diversification en quelques questions.</p>${ltDone()?`<p style="margin:0 0 12px;color:var(--ok);font-weight:600">✓ Terminé</p><div class="row"><button class="btn" data-act="lview" ${S.ok?'':'disabled'}>Aperçu</button><button class="btn ghost" data-act="dlight" ${S.ok?'':'disabled'}>Recommencer</button></div>`:`<button class="btn" data-act="dlight" ${S.ok?'':'disabled'}>Commencer</button>`}</div><div class="card choice"><h3>Créer mon portefeuille${ib('pcre')}</h3><p class="small">Ton profil, puis 3 répartitions adaptées et le choix de tes titres.</p><button class="btn acc" data-act="start" ${S.ok?'':'disabled'}>Commencer</button></div><div class="card choice"><h3>Analyser mon portefeuille${ib('pana')}</h3><p class="small">Indique ce que tu possèdes déjà : tu obtiens une analyse adaptée à ta situation.</p><button class="btn" data-act="mine" ${S.ok?'':'disabled'}>Commencer</button></div></div>
 ${ports().length?`<div class="card choice" style="margin-top:14px"><h3>Mes portefeuilles (${ports().length})</h3><p class="small">Tes portefeuilles enregistrés. Ouvre-en un pour le revoir ou le modifier.</p><button class="btn ghost" data-act="ports">Voir mes portefeuilles</button></div>`:''}<div style="height:14px"></div>
@@ -1486,7 +1490,7 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
    if(on)ids.forEach(id=>delete P[id]);else ids.forEach(id=>{if(!(id in P))P[id]=0});S.ptouch[c.k]=[];split(c.k);break}
   case'resetall':if(S.rc){S=fresh();S.rdone=1;S.seen=1;S.step='intro'}else{S.rc=1;S.rdone=0}break;
   case'lang':{const n=document.documentElement.lang==='he'?'fr':'he';try{localStorage.setItem('si-lang',n)}catch(e){}location.hash=n;location.reload();return}
-  case'home':{const h=S.step==='ports'?S.pback:S.step==='agenda'?S.aback:S.step;if(h&&!['intro','learn','ports','agenda','light'].includes(h))S.hstep=h}S.step=d.n?'intro':'learn';if(!d.n)S.ok=false;S.moved='';break;
+  case'home':{const h=S.step==='ports'?S.pback:S.step==='agenda'?S.aback:S.step;if(h&&!['intro','learn','ports','agenda','light'].includes(h))S.hstep=h}S.step=d.n||gate()?'intro':'learn';if(!d.n)S.ok=false;S.moved='';break;
   case'agenda':if(S.step!=='agenda')S.aback=S.step;S.step='agenda';S.agw=1;loadCtx();break;
   case'hopenp':S.hs='';S.step='ports';S.ptab='hedge';S.hk='';S.hp=d.id;S.hl=1;break;
   case'hopen':S.hs='';S.hl=0;S.pback=S.step;S.step='ports';S.ptab='hedge';S.hk='';{const q=curP();S.hp=q&&pSig(q)===pSig(S)?q.id:'cur'}break;
@@ -1510,9 +1514,9 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'lredo':S.lv=0;if((S.lt||[]).length>=3)S.ltp=S.lt;S.seen=1;S.lt=[];S.step='light';break;
   case'dlight':S.lv=0;S.seen=1;S.lt=[];S.ltp=null;S.step='light';break;
   case'lans':S.lt=(S.lt||[]).concat(+d.i);break;
-  case'learned':S.step='intro';S.seen=1;break;
+  case'glearn':S.seen=1;S.step='learn';break;   case'learned':S.seen=1;if(S.ok&&!ltDone()){S.lv=0;S.lt=[];S.ltp=null;S.step='light'}else S.step='intro';break;
   case'tolearn':S.step='learn';break;
-  case'lgo':case'start':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.mode='guided';S.step='amount';break;
+  case'lgo':S.nc='';S.seen=1;S.step='intro';break;   case'start':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.mode='guided';S.step='amount';break;
   case'resume':S.step=S.hstep||'intro';break;
   case'mine':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.ckey='mine';S.camt={};S.tamt={};S.mode='mine';S.ans={};S.prof='mod';S.tilt=[];S.pick={};S.ptouch={};S.og={};S.outCat=null;S.st='';S.calloc={actions:30,etf:30,oblig:20,or:10,crypto:5,cash:5};S.cbase={...S.calloc};S.ctouch=[];S.cname='Mon portefeuille';S.cst='';S.step='amount';break;
   case'ans':{const q=Q[S.qi],i=+d.i;if(q.m){const v=q.o[i][1],arr=S.ans[q.id]||[];S.ans[q.id]=arr.includes(v)?arr.filter(x=>x!==v):q.o[i][2]?[v]:arr.concat(v)}else{if(S.ans[q.id]!==i)S.qd=1;S.ans[q.id]=i;next()}break}
@@ -1574,7 +1578,7 @@ document.addEventListener('toggle',e=>{const t=e.target;if(t.dataset&&t.dataset.
  if(t.open){S.og[cat]=g;document.querySelectorAll('details.grp[data-key][open]').forEach(d=>{if(d!==t)d.open=false});t.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(S.og[cat]===g)S.og[cat]='';save()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='oth'){e.preventDefault();act('addOther',{})}});
 document.addEventListener('input',e=>{const t=e.target,k=t.dataset.in;if(!k)return;
- if(k==='ok'){S.ok=t.checked;document.querySelectorAll('[data-act=start],[data-act=mine],[data-act=resume],[data-act=dlight],[data-act=lview]').forEach(b=>b.disabled=!S.ok);{const h=document.getElementById('okh');if(h)h.hidden=S.ok}}
+ if(k==='ok'){S.ok=t.checked;document.querySelectorAll('[data-act=glearn],[data-act=start],[data-act=mine],[data-act=resume],[data-act=dlight],[data-act=lview]').forEach(b=>b.disabled=!S.ok);{const h=document.getElementById('okh');if(h)h.hidden=S.ok}}
  else if(k==='pr'){const c=active()[S.ci];if(S.tamt)delete S.tamt[c.k];setVal(S.pick[c.k],t.dataset.id,t.value,ptT(c.k));updSel(t)}
  else if(k==='pinc'){S.pinc=t.checked}
  else if(k==='othq'){suggest(t.value);return}
@@ -1820,7 +1824,7 @@ try{const s=JSON.parse(localStorage.getItem('superinv-all')||localStorage.getIte
 /* La case « c'est un jeu » est à recocher à chaque nouvelle visite, pas quand on recharge la page. */
 {let k=0;try{k=sessionStorage.getItem('si-keep')||sessionStorage.getItem('si-on');sessionStorage.removeItem('si-keep');sessionStorage.setItem('si-on','1')}catch(e){}if(!k)S.ok=false}
 const guard=()=>{if(!S.ok&&['amount','cushion','quiz','profile','options','custom','cats','basket','imp'].includes(S.step)){S.hstep=S.step;S.step='intro'}if(!S.ok&&(S.step==='light'||S.step==='ports'&&['hedge','cush'].includes(S.ptab))){S.step='intro';S.ptab='list'}};
-if(!S.seen||S.step==='door')S.step='learn';
+if(!S.seen||S.step==='door')S.step='intro';
 const save=()=>{try{localStorage.setItem('superinv-all',JSON.stringify({...S,lang:document.documentElement.lang}))}catch(e){}};
 const $=s=>document.querySelector(s);
 const I18N={"Tech": "Tech", "Communication": "Communication", "Consommation": "Consumer", "Conso. de base": "Consumer staples", "Santé": "Health care", "Finance": "Financials", "Industrie": "Industrials", "Énergie": "Energy", "Matériaux": "Materials", "Services publics": "Utilities", "Immobilier": "Real estate", "Diversifié": "Diversified", "Or": "Gold", "Métaux": "Metals", "Matières premières": "Commodities", "Agriculture": "Agriculture", "Autres": "Others"};const tr=s=>I18N[s]??s;
@@ -2066,7 +2070,11 @@ function vLight(){const L=S.lt=S.lt||[],n=L.length,cap2=n>=3?ltCalc().c:0;
 <div class="card" style="margin-top:14px"><h3>${LT.can}</h3><div class="sub" style="margin-top:10px"><span>${LT.bad.replace('{x}','<b style="text-align:start">'+crName(r.q)+'</b>')}${ib('crise')}</span><b><bdi dir="ltr">≈ ${lossT(r.q.v)}</bdi></b>${recRow(r.q)}<span>${LT.good}</span><b><bdi dir="ltr">≈ +${r.good}%</bdi></b></div><p class="small" style="margin:10px 0 0">${LT.note}</p></div>
 <div class="card soft" style="margin-top:14px"><p class="small" style="margin:0">${LT.lesT}</p><p style="margin:4px 0 0;font-size:18px;font-weight:600">${LT.les}</p></div>
 ${S.nc==='lgo'?`<div class="alert" role="alert" style="margin-top:14px"><p style="margin:0 0 10px">${LT.nc[0].replace('{g}',LT.go)}</p><button class="btn ghost" data-act="home" data-n="1">${LT.nc[1]}</button></div>`:''}<div class="nav"><button class="btn ghost" data-act="lredo">${LT.redo}</button><button class="btn acc" data-act="lgo">${LT.go}</button></div>`}
-function vIntro(){return `<h1>Where would you like to start?</h1><p class="lead">Discover the basics, create your portfolio, or get an analysis of the one you already have.</p>
+const gate=()=>!ltDone()&&!ports().length&&!(S.hstep&&!['intro','learn','ports','agenda','light'].includes(S.hstep));
+function vGate(){return `<h1>Welcome</h1><p class="lead">Start by discovering the basics. Then you can go further: create your portfolio or analyze the one you already have.</p>
+<label class="chk"><input type="checkbox" id="ok" data-in="ok" ${S.ok?'checked':''}><span>I understand: this is an educational, theoretical game, not investment advice.</span></label><p class="small warnmsg" id="okh" style="margin:-8px 0 14px" ${S.ok?'hidden':''}>${S.hstep&&!['intro','learn','ports','agenda','light'].includes(S.hstep)?"Tick this box, then tap “Resume my portfolio in progress”.":"Tick this box to continue."}</p>
+<div class="stack"><div class="card choice"><h3>Discover${ib('pdec')}</h3><p class="small">The essentials of diversification in a few questions.</p><button class="btn acc" data-act="glearn" ${S.ok?'':'disabled'}>Start</button></div></div>`}
+function vIntro(){if(gate())return vGate();return `<h1>Where would you like to start?</h1><p class="lead">Discover the basics, create your portfolio, or get an analysis of the one you already have.</p>
 <label class="chk"><input type="checkbox" id="ok" data-in="ok" ${S.ok?'checked':''}><span>I understand: this is an educational, theoretical game, not investment advice.</span></label><p class="small warnmsg" id="okh" style="margin:-8px 0 14px" ${S.ok?'hidden':''}>${S.hstep&&!['intro','learn','ports','agenda','light'].includes(S.hstep)?"Tick this box, then tap “Resume my portfolio in progress”.":"Tick this box to continue."}</p>
 ${S.hstep&&!['intro','learn','ports','agenda','light'].includes(S.hstep)?`<div style="margin:0 0 14px"><button class="btn" data-act="resume" ${S.ok?'':'disabled'}>Resume my portfolio in progress</button></div>`:''}${S.nc?`<div class="alert" role="alert" style="margin-bottom:14px">Your portfolio in progress isn't saved. Tap again to erase it and start a new one, or resume it above.</div>`:''}<div class="stack"><div class="card choice"><h3>Discover${ib('pdec')}</h3><p class="small">The essentials of diversification in a few questions.</p>${ltDone()?`<p style="margin:0 0 12px;color:var(--ok);font-weight:600">✓ Done</p><div class="row"><button class="btn" data-act="lview" ${S.ok?'':'disabled'}>Preview</button><button class="btn ghost" data-act="dlight" ${S.ok?'':'disabled'}>Start over</button></div>`:`<button class="btn" data-act="dlight" ${S.ok?'':'disabled'}>Start</button>`}</div><div class="card choice"><h3>Create my portfolio${ib('pcre')}</h3><p class="small">Your profile, then 3 suitable allocations and the choice of your holdings.</p><button class="btn acc" data-act="start" ${S.ok?'':'disabled'}>Start</button></div><div class="card choice"><h3>Analyze my portfolio${ib('pana')}</h3><p class="small">Enter what you already own and get an analysis suited to your situation.</p><button class="btn" data-act="mine" ${S.ok?'':'disabled'}>Start</button></div></div>
 ${ports().length?`<div class="card choice" style="margin-top:14px"><h3>My portfolios (${ports().length})</h3><p class="small">Your saved portfolios. Open one to review or change it.</p><button class="btn ghost" data-act="ports">See my portfolios</button></div>`:''}<div style="height:14px"></div>
@@ -2680,7 +2688,7 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
    if(on)ids.forEach(id=>delete P[id]);else ids.forEach(id=>{if(!(id in P))P[id]=0});S.ptouch[c.k]=[];split(c.k);break}
   case'resetall':if(S.rc){S=fresh();S.rdone=1;S.seen=1;S.step='intro'}else{S.rc=1;S.rdone=0}break;
   case'lang':{const n=document.documentElement.lang==='he'?'fr':'he';try{localStorage.setItem('si-lang',n)}catch(e){}location.hash=n;location.reload();return}
-  case'home':{const h=S.step==='ports'?S.pback:S.step==='agenda'?S.aback:S.step;if(h&&!['intro','learn','ports','agenda','light'].includes(h))S.hstep=h}S.step=d.n?'intro':'learn';if(!d.n)S.ok=false;S.moved='';break;
+  case'home':{const h=S.step==='ports'?S.pback:S.step==='agenda'?S.aback:S.step;if(h&&!['intro','learn','ports','agenda','light'].includes(h))S.hstep=h}S.step=d.n||gate()?'intro':'learn';if(!d.n)S.ok=false;S.moved='';break;
   case'agenda':if(S.step!=='agenda')S.aback=S.step;S.step='agenda';S.agw=1;loadCtx();break;
   case'hopenp':S.hs='';S.step='ports';S.ptab='hedge';S.hk='';S.hp=d.id;S.hl=1;break;
   case'hopen':S.hs='';S.hl=0;S.pback=S.step;S.step='ports';S.ptab='hedge';S.hk='';{const q=curP();S.hp=q&&pSig(q)===pSig(S)?q.id:'cur'}break;
@@ -2704,9 +2712,9 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'lredo':S.lv=0;if((S.lt||[]).length>=3)S.ltp=S.lt;S.seen=1;S.lt=[];S.step='light';break;
   case'dlight':S.lv=0;S.seen=1;S.lt=[];S.ltp=null;S.step='light';break;
   case'lans':S.lt=(S.lt||[]).concat(+d.i);break;
-  case'learned':S.step='intro';S.seen=1;break;
+  case'glearn':S.seen=1;S.step='learn';break;   case'learned':S.seen=1;if(S.ok&&!ltDone()){S.lv=0;S.lt=[];S.ltp=null;S.step='light'}else S.step='intro';break;
   case'tolearn':S.step='learn';break;
-  case'lgo':case'start':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.mode='guided';S.step='amount';break;
+  case'lgo':S.nc='';S.seen=1;S.step='intro';break;   case'start':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.mode='guided';S.step='amount';break;
   case'resume':S.step=S.hstep||'intro';break;
   case'mine':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.ckey='mine';S.camt={};S.tamt={};S.mode='mine';S.ans={};S.prof='mod';S.tilt=[];S.pick={};S.ptouch={};S.og={};S.outCat=null;S.st='';S.calloc={actions:30,etf:30,oblig:20,or:10,crypto:5,cash:5};S.cbase={...S.calloc};S.ctouch=[];S.cname='My portfolio';S.cst='';S.step='amount';break;
   case'ans':{const q=Q[S.qi],i=+d.i;if(q.m){const v=q.o[i][1],arr=S.ans[q.id]||[];S.ans[q.id]=arr.includes(v)?arr.filter(x=>x!==v):q.o[i][2]?[v]:arr.concat(v)}else{if(S.ans[q.id]!==i)S.qd=1;S.ans[q.id]=i;next()}break}
@@ -2768,7 +2776,7 @@ document.addEventListener('toggle',e=>{const t=e.target;if(t.dataset&&t.dataset.
  if(t.open){S.og[cat]=g;document.querySelectorAll('details.grp[data-key][open]').forEach(d=>{if(d!==t)d.open=false});t.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(S.og[cat]===g)S.og[cat]='';save()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='oth'){e.preventDefault();act('addOther',{})}});
 document.addEventListener('input',e=>{const t=e.target,k=t.dataset.in;if(!k)return;
- if(k==='ok'){S.ok=t.checked;document.querySelectorAll('[data-act=start],[data-act=mine],[data-act=resume],[data-act=dlight],[data-act=lview]').forEach(b=>b.disabled=!S.ok);{const h=document.getElementById('okh');if(h)h.hidden=S.ok}}
+ if(k==='ok'){S.ok=t.checked;document.querySelectorAll('[data-act=glearn],[data-act=start],[data-act=mine],[data-act=resume],[data-act=dlight],[data-act=lview]').forEach(b=>b.disabled=!S.ok);{const h=document.getElementById('okh');if(h)h.hidden=S.ok}}
  else if(k==='pr'){const c=active()[S.ci];if(S.tamt)delete S.tamt[c.k];setVal(S.pick[c.k],t.dataset.id,t.value,ptT(c.k));updSel(t)}
  else if(k==='pinc'){S.pinc=t.checked}
  else if(k==='othq'){suggest(t.value);return}
@@ -3014,7 +3022,7 @@ try{const s=JSON.parse(localStorage.getItem('superinv-all')||localStorage.getIte
 /* La case « c'est un jeu » est à recocher à chaque nouvelle visite, pas quand on recharge la page. */
 {let k=0;try{k=sessionStorage.getItem('si-keep')||sessionStorage.getItem('si-on');sessionStorage.removeItem('si-keep');sessionStorage.setItem('si-on','1')}catch(e){}if(!k)S.ok=false}
 const guard=()=>{if(!S.ok&&['amount','cushion','quiz','profile','options','custom','cats','basket','imp'].includes(S.step)){S.hstep=S.step;S.step='intro'}if(!S.ok&&(S.step==='light'||S.step==='ports'&&['hedge','cush'].includes(S.ptab))){S.step='intro';S.ptab='list'}};
-if(!S.seen||S.step==='door')S.step='learn';
+if(!S.seen||S.step==='door')S.step='intro';
 const save=()=>{try{localStorage.setItem('superinv-all',JSON.stringify({...S,lang:document.documentElement.lang}))}catch(e){}};
 const $=s=>document.querySelector(s);
 const I18N={"Tech": "טכנולוגיה", "Communication": "תקשורת", "Consommation": "צריכה", "Conso. de base": "צריכה בסיסית", "Santé": "בריאות", "Finance": "פיננסים", "Industrie": "תעשייה", "Énergie": "אנרגיה", "Matériaux": "חומרים", "Services publics": "תשתיות", "Immobilier": "נדל״ן", "Diversifié": "מגוון", "Or": "זהב", "Métaux": "מתכות", "Matières premières": "סחורות", "Agriculture": "חקלאות", "Autres": "אחרים"};const tr=s=>I18N[s]??s;
@@ -3260,7 +3268,11 @@ function vLight(){const L=S.lt=S.lt||[],n=L.length,cap2=n>=3?ltCalc().c:0;
 <div class="card" style="margin-top:14px"><h3>${LT.can}</h3><div class="sub" style="margin-top:10px"><span>${LT.bad.replace('{x}','<b style="text-align:start">'+crName(r.q)+'</b>')}${ib('crise')}</span><b><bdi dir="ltr">≈ ${lossT(r.q.v)}</bdi></b>${recRow(r.q)}<span>${LT.good}</span><b><bdi dir="ltr">≈ +${r.good}%</bdi></b></div><p class="small" style="margin:10px 0 0">${LT.note}</p></div>
 <div class="card soft" style="margin-top:14px"><p class="small" style="margin:0">${LT.lesT}</p><p style="margin:4px 0 0;font-size:18px;font-weight:600">${LT.les}</p></div>
 ${S.nc==='lgo'?`<div class="alert" role="alert" style="margin-top:14px"><p style="margin:0 0 10px">${LT.nc[0].replace('{g}',LT.go)}</p><button class="btn ghost" data-act="home" data-n="1">${LT.nc[1]}</button></div>`:''}<div class="nav"><button class="btn ghost" data-act="lredo">${LT.redo}</button><button class="btn acc" data-act="lgo">${LT.go}</button></div>`}
-function vIntro(){return `<h1>במה להתחיל?</h1><p class="lead">אפשר לגלות את הבסיס, ליצור תיק השקעות, או לקבל ניתוח של התיק הקיים.</p>
+const gate=()=>!ltDone()&&!ports().length&&!(S.hstep&&!['intro','learn','ports','agenda','light'].includes(S.hstep));
+function vGate(){return `<h1>ברוכים הבאים</h1><p class="lead">מתחילים בהיכרות עם הבסיס. אחר כך אפשר להמשיך הלאה: ליצור תיק השקעות או לקבל ניתוח של התיק הקיים.</p>
+<label class="chk"><input type="checkbox" id="ok" data-in="ok" ${S.ok?'checked':''}><span>הבנתי: זה משחק לימודי ותיאורטי, לא ייעוץ השקעות.</span></label><p class="small warnmsg" id="okh" style="margin:-8px 0 14px" ${S.ok?'hidden':''}>${S.hstep&&!['intro','learn','ports','agenda','light'].includes(S.hstep)?"יש לסמן את התיבה, ואז ללחוץ על ״להמשיך את התיק שבתהליך״.":"יש לסמן את התיבה כדי להמשיך."}</p>
+<div class="stack"><div class="card choice"><h3>לגלות${ib('pdec')}</h3><p class="small">עיקרי פיזור ההשקעות בכמה שאלות.</p><button class="btn acc" data-act="glearn" ${S.ok?'':'disabled'}>להתחיל</button></div></div>`}
+function vIntro(){if(gate())return vGate();return `<h1>במה להתחיל?</h1><p class="lead">אפשר לגלות את הבסיס, ליצור תיק השקעות, או לקבל ניתוח של התיק הקיים.</p>
 <label class="chk"><input type="checkbox" id="ok" data-in="ok" ${S.ok?'checked':''}><span>הבנתי: זה משחק לימודי ותיאורטי, לא ייעוץ השקעות.</span></label><p class="small warnmsg" id="okh" style="margin:-8px 0 14px" ${S.ok?'hidden':''}>${S.hstep&&!['intro','learn','ports','agenda','light'].includes(S.hstep)?"יש לסמן את התיבה, ואז ללחוץ על ״להמשיך את התיק שבתהליך״.":"יש לסמן את התיבה כדי להמשיך."}</p>
 ${S.hstep&&!['intro','learn','ports','agenda','light'].includes(S.hstep)?`<div style="margin:0 0 14px"><button class="btn" data-act="resume" ${S.ok?'':'disabled'}>להמשיך את התיק שבתהליך</button></div>`:''}${S.nc?`<div class="alert" role="alert" style="margin-bottom:14px">התיק שבתהליך לא נשמר. לחיצה נוספת תמחק אותו ותתחיל תיק חדש, או שאפשר להמשיך אותו למעלה.</div>`:''}<div class="stack"><div class="card choice"><h3>לגלות${ib('pdec')}</h3><p class="small">עיקרי פיזור ההשקעות בכמה שאלות.</p>${ltDone()?`<p style="margin:0 0 12px;color:var(--ok);font-weight:600">✓ הושלם</p><div class="row"><button class="btn" data-act="lview" ${S.ok?'':'disabled'}>תצוגה</button><button class="btn ghost" data-act="dlight" ${S.ok?'':'disabled'}>להתחיל מחדש</button></div>`:`<button class="btn" data-act="dlight" ${S.ok?'':'disabled'}>להתחיל</button>`}</div><div class="card choice"><h3>ליצור את התיק שלי${ib('pcre')}</h3><p class="small">הפרופיל שלך, ואז 3 חלוקות מתאימות ובחירת הניירות.</p><button class="btn acc" data-act="start" ${S.ok?'':'disabled'}>להתחיל</button></div><div class="card choice"><h3>לנתח את התיק שלי${ib('pana')}</h3><p class="small">מזינים את מה שכבר יש, ומקבלים ניתוח שמתאים למצב שלך.</p><button class="btn" data-act="mine" ${S.ok?'':'disabled'}>להתחיל</button></div></div>
 ${ports().length?`<div class="card choice" style="margin-top:14px"><h3>התיקים שלי (${ports().length})</h3><p class="small">התיקים ששמרת. אפשר לפתוח תיק כדי לראות או לשנות אותו.</p><button class="btn ghost" data-act="ports">לתיקים שלי</button></div>`:''}<div style="height:14px"></div>
@@ -3874,7 +3886,7 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
    if(on)ids.forEach(id=>delete P[id]);else ids.forEach(id=>{if(!(id in P))P[id]=0});S.ptouch[c.k]=[];split(c.k);break}
   case'resetall':if(S.rc){S=fresh();S.rdone=1;S.seen=1;S.step='intro'}else{S.rc=1;S.rdone=0}break;
   case'lang':{const n=document.documentElement.lang==='he'?'fr':'he';try{localStorage.setItem('si-lang',n)}catch(e){}location.hash=n;location.reload();return}
-  case'home':{const h=S.step==='ports'?S.pback:S.step==='agenda'?S.aback:S.step;if(h&&!['intro','learn','ports','agenda','light'].includes(h))S.hstep=h}S.step=d.n?'intro':'learn';if(!d.n)S.ok=false;S.moved='';break;
+  case'home':{const h=S.step==='ports'?S.pback:S.step==='agenda'?S.aback:S.step;if(h&&!['intro','learn','ports','agenda','light'].includes(h))S.hstep=h}S.step=d.n||gate()?'intro':'learn';if(!d.n)S.ok=false;S.moved='';break;
   case'agenda':if(S.step!=='agenda')S.aback=S.step;S.step='agenda';S.agw=1;loadCtx();break;
   case'hopenp':S.hs='';S.step='ports';S.ptab='hedge';S.hk='';S.hp=d.id;S.hl=1;break;
   case'hopen':S.hs='';S.hl=0;S.pback=S.step;S.step='ports';S.ptab='hedge';S.hk='';{const q=curP();S.hp=q&&pSig(q)===pSig(S)?q.id:'cur'}break;
@@ -3898,9 +3910,9 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'lredo':S.lv=0;if((S.lt||[]).length>=3)S.ltp=S.lt;S.seen=1;S.lt=[];S.step='light';break;
   case'dlight':S.lv=0;S.seen=1;S.lt=[];S.ltp=null;S.step='light';break;
   case'lans':S.lt=(S.lt||[]).concat(+d.i);break;
-  case'learned':S.step='intro';S.seen=1;break;
+  case'glearn':S.seen=1;S.step='learn';break;   case'learned':S.seen=1;if(S.ok&&!ltDone()){S.lv=0;S.lt=[];S.ltp=null;S.step='light'}else S.step='intro';break;
   case'tolearn':S.step='learn';break;
-  case'lgo':case'start':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.mode='guided';S.step='amount';break;
+  case'lgo':S.nc='';S.seen=1;S.step='intro';break;   case'start':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.mode='guided';S.step='amount';break;
   case'resume':S.step=S.hstep||'intro';break;
   case'mine':if(unsaved()&&S.nc!==a){S.nc=a;break}S.nc='';newP();S.ckey='mine';S.camt={};S.tamt={};S.mode='mine';S.ans={};S.prof='mod';S.tilt=[];S.pick={};S.ptouch={};S.og={};S.outCat=null;S.st='';S.calloc={actions:30,etf:30,oblig:20,or:10,crypto:5,cash:5};S.cbase={...S.calloc};S.ctouch=[];S.cname='התיק שלי';S.cst='';S.step='amount';break;
   case'ans':{const q=Q[S.qi],i=+d.i;if(q.m){const v=q.o[i][1],arr=S.ans[q.id]||[];S.ans[q.id]=arr.includes(v)?arr.filter(x=>x!==v):q.o[i][2]?[v]:arr.concat(v)}else{if(S.ans[q.id]!==i)S.qd=1;S.ans[q.id]=i;next()}break}
@@ -3962,7 +3974,7 @@ document.addEventListener('toggle',e=>{const t=e.target;if(t.dataset&&t.dataset.
  if(t.open){S.og[cat]=g;document.querySelectorAll('details.grp[data-key][open]').forEach(d=>{if(d!==t)d.open=false});t.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(S.og[cat]===g)S.og[cat]='';save()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='oth'){e.preventDefault();act('addOther',{})}});
 document.addEventListener('input',e=>{const t=e.target,k=t.dataset.in;if(!k)return;
- if(k==='ok'){S.ok=t.checked;document.querySelectorAll('[data-act=start],[data-act=mine],[data-act=resume],[data-act=dlight],[data-act=lview]').forEach(b=>b.disabled=!S.ok);{const h=document.getElementById('okh');if(h)h.hidden=S.ok}}
+ if(k==='ok'){S.ok=t.checked;document.querySelectorAll('[data-act=glearn],[data-act=start],[data-act=mine],[data-act=resume],[data-act=dlight],[data-act=lview]').forEach(b=>b.disabled=!S.ok);{const h=document.getElementById('okh');if(h)h.hidden=S.ok}}
  else if(k==='pr'){const c=active()[S.ci];if(S.tamt)delete S.tamt[c.k];setVal(S.pick[c.k],t.dataset.id,t.value,ptT(c.k));updSel(t)}
  else if(k==='pinc'){S.pinc=t.checked}
  else if(k==='othq'){suggest(t.value);return}
