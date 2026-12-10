@@ -1,0 +1,61 @@
+/* Thème « Phare » : option d'apparence. Actif avec ?essai=phare. Sans lui, le site reste exactement comme avant. */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap");
+/* Jour (clair) */
+:root[data-skin=phare]:not(#z){color-scheme:light;--bg:#f5f0e6;--bg2:#ece4d3;--ink:#14224a;--mut:#56617e;--line:#dcd3c1;--soft:#ebe3d3;--card:#fffdf8;--btn:#ece4d3;--acc:#14224a;--on:#ffe7a3;--warn:#b04a12;--warnbg:#fbe6d6;--ok:#16794c;--c1:#e4572e;--c2:#2f5bb8;--c3:#7a889a;--c4:#d9a400;--c5:#6d47c9;--c6:#2a9466;
+ --sea1:#b8cfe2;--sea2:#8fb0cf;--isl:#3d5180;--tow:#fffaf0;--beam:rgba(255,196,80,.30);--beam2:rgba(255,196,80,.15);--star:0}
+/* Nuit (foncé) */
+:root[data-skin=phare][data-theme=dark]:not(#z){color-scheme:dark;--bg:#0f1b3d;--bg2:#1d386c;--ink:#f5f0e6;--mut:#a9b5d3;--line:#2b3c6a;--soft:#18284f;--card:#13234a;--btn:#1a2b55;--acc:#ffe7a3;--on:#13213f;--warn:#ffb36b;--warnbg:#3a2a1c;--ok:#6fd8a5;--c2:#7fa2ff;--c3:#98a8c2;--c5:#a98cff;--c6:#55cc95;
+ --sea1:#1e3a73;--sea2:#14295a;--isl:#132350;--tow:#f3eee3;--beam:rgba(255,255,255,.30);--beam2:rgba(255,255,255,.14);--star:1}
+/* Crépuscule (intermédiaire) */
+:root[data-skin=phare][data-theme=mid]:not(#z){color-scheme:dark;--bg:#27375f;--bg2:#4a4f7c;--ink:#f6f1e8;--mut:#c4cce3;--line:#46598a;--soft:#30436f;--card:#2d3f6b;--btn:#34487a;--acc:#ffe7a3;--on:#1b2747;--warn:#ffbd7d;--warnbg:#4b3a2e;--ok:#7be0b0;--c2:#8fb0ff;--c3:#a6b4cc;--c5:#b39bff;--c6:#62d39f;
+ --sea1:#3a5592;--sea2:#2b4479;--isl:#1d2c55;--tow:#f6f1e8;--beam:rgba(255,231,163,.32);--beam2:rgba(255,231,163,.15);--star:.55}
+@media(prefers-color-scheme:dark){:root[data-skin=phare]:not([data-theme]):not(#z){color-scheme:dark;--bg:#0f1b3d;--bg2:#1d386c;--ink:#f5f0e6;--mut:#a9b5d3;--line:#2b3c6a;--soft:#18284f;--card:#13234a;--btn:#1a2b55;--acc:#ffe7a3;--on:#13213f;--warn:#ffb36b;--warnbg:#3a2a1c;--ok:#6fd8a5;--c2:#7fa2ff;--c3:#98a8c2;--c5:#a98cff;--c6:#55cc95;
+ --sea1:#1e3a73;--sea2:#14295a;--isl:#132350;--tow:#f3eee3;--beam:rgba(255,255,255,.30);--beam2:rgba(255,255,255,.14);--star:1}}
+
+/* Fond : dégradé du ciel et étoiles */
+html[data-skin=phare]{background:var(--bg)}
+html[data-skin=phare] body{background:transparent}
+html[data-skin=phare] body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 35%,var(--bg2) 100%)}
+html[data-skin=phare] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--star);
+ background-image:radial-gradient(1.3px 1.3px at 23px 41px,rgba(255,255,255,.85) 50%,transparent 52%),radial-gradient(1px 1px at 131px 97px,rgba(255,255,255,.6) 50%,transparent 52%),radial-gradient(1.6px 1.6px at 77px 163px,rgba(255,255,255,.7) 50%,transparent 52%),radial-gradient(1px 1px at 201px 23px,rgba(255,255,255,.55) 50%,transparent 52%),radial-gradient(1.2px 1.2px at 263px 141px,rgba(255,255,255,.65) 50%,transparent 52%);
+ background-size:290px 213px,233px 261px,347px 301px,271px 197px,313px 331px}
+
+/* Polices */
+:root[data-skin=phare]:not([lang=he]) :is(body,button,input,select,textarea){font-family:"DM Sans",system-ui,sans-serif}
+:root[data-skin=phare]:not([lang=he]) :is(h1,h2,h3,.logo){font-family:"DM Sans",system-ui,sans-serif}
+:root[data-skin=phare] :is(h1,h2,h3){font-weight:600;letter-spacing:-.025em}
+:root[data-skin=phare] h1{font-weight:500}
+
+/* En-tête */
+:root[data-skin=phare] .top{background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@supports not (color:color-mix(in srgb,#fff 9%,#000)){:root[data-skin=phare] .top{background:var(--bg)}}
+:root[data-skin=phare] .logo{font-weight:600;letter-spacing:-.01em}
+:root[data-skin=phare] .logo b{color:inherit;font-weight:600}
+:root[data-skin=phare] .logo>span::before{content:"";display:inline-block;width:.95em;height:.95em;margin-inline-end:.45em;vertical-align:-.08em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='0' y='11' width='5' height='9' rx='1.5' fill='%23ffe08a'/%3E%3Crect x='7.5' y='6' width='5' height='14' rx='1.5' fill='%23e4572e'/%3E%3Crect x='15' y='0' width='5' height='20' rx='1.5' fill='%23f3eee3'/%3E%3C/svg%3E") center/contain no-repeat}
+:root[data-skin=phare][data-theme=light] .logo>span::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='0' y='11' width='5' height='9' rx='1.5' fill='%23f2b632'/%3E%3Crect x='7.5' y='6' width='5' height='14' rx='1.5' fill='%23e4572e'/%3E%3Crect x='15' y='0' width='5' height='20' rx='1.5' fill='%2314224a'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(prefers-color-scheme:light){:root[data-skin=phare]:not([data-theme]) .logo>span::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='0' y='11' width='5' height='9' rx='1.5' fill='%23f2b632'/%3E%3Crect x='7.5' y='6' width='5' height='14' rx='1.5' fill='%23e4572e'/%3E%3Crect x='15' y='0' width='5' height='20' rx='1.5' fill='%2314224a'/%3E%3C/svg%3E") center/contain no-repeat}}
+
+/* Cartes et boutons, plus arrondis */
+:root[data-skin=phare] .card{border-radius:22px}
+:root[data-skin=phare] .opt{border-radius:16px}
+:root[data-skin=phare] .btn{font-weight:600}
+
+/* Scène du phare sur l'accueil */
+.skh{position:relative}
+.skh.big h1{font-size:clamp(38px,10.6vw,72px);line-height:1.06;margin-top:14px;text-wrap:wrap}
+.skh.big .lead{font-size:18px;margin-bottom:0}
+.skh.big+h1,.skh.big+h1+.lead{display:none}
+.sksc{position:relative;height:330px;margin:4px calc(50% - 50vw) 8px;overflow:hidden;pointer-events:none}
+.skh.mini .sksc{height:150px;margin-top:-8px}
+.skl{position:absolute;right:max(9vw,calc(50vw - 600px));bottom:40px;width:150px;height:290px;overflow:visible}
+.skh.mini .skl{width:68px;height:132px;bottom:30px}
+.sksea{position:absolute;left:0;bottom:0;width:100%;height:74px}
+.skh.mini .sksea{height:48px}
+.skb{position:absolute;left:max(10vw,calc(50vw - 560px));bottom:26px;width:52px;height:52px;animation:skbob 5s ease-in-out infinite}
+.skh.mini .skb{width:34px;height:34px;bottom:16px}
+.skbeam{transform-origin:76px 70px;animation:sksweep 7s ease-in-out infinite}
+@keyframes skbob{50%{transform:translateY(-4px) rotate(-3deg)}}
+@keyframes sksweep{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.skb,.skbeam{animation:none}}
+[lang=he] .skl{right:auto;left:max(9vw,calc(50vw - 600px));transform:scaleX(-1)}
+[lang=he] .skb{left:auto;right:max(10vw,calc(50vw - 560px))}
