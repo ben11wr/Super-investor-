@@ -77,7 +77,7 @@ html.big[data-skin=phare] .sksc{margin-inline:calc(50% - 50vw/1.15)}
 /* Nom en deux couleurs, et boutons ronds de l'en-tête cerclés */
 :root[data-skin=phare]:not(#z){--logo2:#c2421a}
 :root[data-skin=phare][data-theme=dark]:not(#z){--logo2:#ffc24d}
-:root[data-skin=phare][data-theme=mid]:not(#z){--logo2:#9e3210}
+:root[data-skin=phare][data-theme=mid]:not(#z){--logo2:#7c2208}
 @media(prefers-color-scheme:dark){:root[data-skin=phare]:not([data-theme]):not(#z){--logo2:#ffc24d}}
 :root[data-skin=phare] .top :is(.home,.lang){border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent)!important;box-shadow:0 1px 3px var(--sh),inset 0 0 0 3px color-mix(in srgb,var(--card) 55%,transparent)}
 @supports not (color:color-mix(in srgb,#fff 9%,#000)){:root[data-skin=phare] .top :is(.home,.lang){border:1.5px solid var(--mut)!important}}
