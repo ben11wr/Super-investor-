@@ -120,7 +120,7 @@ h3{font-size:22px}
 .stack>*+*{margin-top:14px}
 .bar{display:flex;height:60px;border-radius:12px;overflow:hidden;gap:2px;background:var(--soft)}
 .bar i{display:flex;align-items:center;justify-content:center;font:700 14px/1 "Instrument Sans",sans-serif;font-style:normal;white-space:nowrap;transition:width .35s}
-:is(:root[data-theme=dark],:root[data-theme=mid]) .bar i{color:#120d0b!important}@media(prefers-color-scheme:dark){:root:not([data-theme]) .bar i{color:#120d0b!important}}
+:root[data-theme=dark] .bar i{color:#120d0b!important}@media(prefers-color-scheme:dark){:root:not([data-theme]) .bar i{color:#120d0b!important}}
 .bar.sm{height:30px;border-radius:8px}
 .bar.sm i{font-size:12px}
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px}
