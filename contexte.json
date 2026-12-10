@@ -1,142 +1,134 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "fr": [
   [
-   "La tech se reprend un peu à Wall Street",
-   "Mardi 8 décembre, le S&P 500 a gagné 0,5 % et le Nasdaq-100 0,9 %. Microsoft a pris environ 4 %, mais Tesla a encore reculé de près de 1 %.",
-   "Après une forte baisse lundi, des acheteurs sont revenus sur certaines grandes entreprises de la tech, juste avant la décision de la Fed."
+   "La Fed monte son taux, comme prévu",
+   "Mercredi 9 décembre, la Fed a relevé son taux de 0,25 point, à 4-4,25 %, à l'unanimité. Ses membres prévoient au moins deux hausses de plus en 2027.",
+   "Les prix montent encore trop vite aux États-Unis. Un crédit plus cher aide à calmer les dépenses."
   ],
   [
-   "La Fed décide de son taux ce mercredi",
-   "Son taux est de 3,75-4 %. Les économistes attendent une hausse à 4-4,25 %. Le taux à 10 ans américain est autour de 5 %.",
-   "Quand les prix montent trop vite, la Fed rend l'emprunt plus cher pour calmer les dépenses."
+   "Wall Street finit presque sans changement",
+   "Le S&P 500 a terminé à 7 258 points (+0,01 %) et le Nasdaq Composite a gagné 0,2 %. Le taux à 10 ans américain a reculé, un peu sous 5 %.",
+   "Les actions ont baissé juste après la décision, puis sont remontées en fin de séance."
   ],
   [
-   "Inflation américaine : nouveau chiffre jeudi",
-   "Le dernier chiffre annuel est de 3,7 % (septembre). Pour novembre, les économistes attendent aussi environ 3,7 %.",
-   "L'énergie reste chère à cause du conflit avec l'Iran, et le logement et l'alimentation continuent d'augmenter."
+   "Broadcom vend plus que prévu",
+   "Le géant des puces a vendu pour 35,4 milliards de dollars en trois mois, contre 34,9 attendus. Il prévoit environ 38,7 milliards pour le trimestre suivant.",
+   "Les puces pour l'intelligence artificielle tirent ses ventes. L'action a pris environ 1 % juste après l'annonce."
   ],
   [
-   "Le Bitcoin se stabilise après sa chute",
-   "Il vaut environ 47 500 $, après être passé sous 41 000 $ samedi 5 décembre. Début novembre, il valait environ 78 000 $.",
-   "Des alertes sur la sécurité du chiffrement l'avaient fait plonger. Des chercheurs ont ensuite dit que les failles trouvées ne posent pas de danger immédiat."
+   "Inflation américaine : nouveau chiffre ce jeudi",
+   "Le dernier chiffre annuel est de 3,7 % (septembre). Pour novembre, les économistes attendent aussi 3,7 %.",
+   "Ce chiffre aide la Fed à décider si elle doit encore monter son taux."
   ],
   [
-   "L'or reste loin de son record",
-   "Il vaut environ 3 780 $ l'once, soit environ 30 % sous son record de fin janvier.",
-   "Avec des taux proches de 5 % et un dollar fort, un actif qui ne verse aucun intérêt attire moins."
+   "Le Bitcoin rebondit",
+   "Il a gagné environ 6 % mercredi et vaut à peu près 50 000 $. Samedi 5 décembre, il était passé sous 41 000 $.",
+   "Sa valeur peut changer très vite, dans un sens comme dans l'autre."
   ],
   [
-   "Le pétrole remonte un peu",
-   "Le baril de Brent a fini mardi vers 90,75 $, en hausse d'environ 1 %. Il reste environ 24 % sous son sommet d'octobre.",
-   "Des navires ont été attaqués près du détroit d'Ormuz, mais le pétrole continue de sortir du Golfe."
+   "L'or remonte, le pétrole recule",
+   "L'once d'or a gagné environ 2 %, autour de 3 850 $. Le baril de Brent a fini à 89,70 $, en baisse d'environ 1 %.",
+   "Les stocks de pétrole aux États-Unis ont augmenté plus que prévu, ce qui a pesé sur son prix."
   ]
  ],
  "en": [
   [
-   "Tech bounces back a little on Wall Street",
-   "On Tuesday, December 8, the S&P 500 gained 0.5% and the Nasdaq-100 0.9%. Microsoft rose about 4%, but Tesla slipped nearly 1% more.",
-   "After a sharp drop on Monday, buyers came back to some big tech companies, just before the Fed's decision."
+   "The Fed raises its rate, as expected",
+   "On Wednesday, December 9, the Fed raised its rate by 0.25 point, to 4–4.25%, in a unanimous vote. Its members expect at least two more hikes in 2027.",
+   "Prices are still rising too fast in the US. More expensive credit helps cool spending."
   ],
   [
-   "The Fed decides on its rate this Wednesday",
-   "Its rate is 3.75–4%. Economists expect a rise to 4–4.25%. The US 10-year yield is around 5%.",
-   "When prices rise too fast, the Fed makes borrowing more expensive to cool spending."
+   "Wall Street ends almost unchanged",
+   "The S&P 500 closed at 7,258 points (+0.01%) and the Nasdaq Composite gained 0.2%. The US 10-year yield fell, slightly below 5%.",
+   "Stocks dropped right after the decision, then recovered late in the session."
   ],
   [
-   "US inflation: new figure on Thursday",
-   "The latest annual figure is 3.7% (September). For November, economists also expect about 3.7%.",
-   "Energy stays expensive because of the conflict with Iran, and housing and food keep getting pricier."
+   "Broadcom sells more than expected",
+   "The chip giant sold $35.4 billion in three months, versus $34.9 billion expected. It expects about $38.7 billion for the next quarter.",
+   "Artificial intelligence chips are driving its sales. The stock rose about 1% right after the announcement."
   ],
   [
-   "Bitcoin steadies after its fall",
-   "It is worth about $47,500, after dropping below $41,000 on Saturday, December 5. In early November it was worth about $78,000.",
-   "Warnings about the security of encryption had sent it plunging. Researchers then said the flaws they found pose no immediate danger."
+   "US inflation: new figure this Thursday",
+   "The latest annual figure is 3.7% (September). For November, economists also expect 3.7%.",
+   "This figure helps the Fed decide whether to keep raising its rate."
   ],
   [
-   "Gold still far from its record",
-   "It is worth about $3,780 an ounce, about 30% below its late-January record.",
-   "With rates close to 5% and a strong dollar, an asset that pays no interest is less attractive."
+   "Bitcoin bounces back",
+   "It gained about 6% on Wednesday and is worth roughly $50,000. On Saturday, December 5, it had fallen below $41,000.",
+   "Its value can change very quickly, in either direction."
   ],
   [
-   "Oil edges back up",
-   "Brent crude ended Tuesday near $90.75 a barrel, up about 1%. It is still about 24% below its October peak.",
-   "Ships were attacked near the Strait of Hormuz, but oil keeps flowing out of the Gulf."
+   "Gold rises, oil slips",
+   "An ounce of gold gained about 2%, to around $3,850. Brent crude ended at $89.70 a barrel, down about 1%.",
+   "US oil stocks rose more than expected, which weighed on its price."
   ]
  ],
  "he": [
   [
-   "הטכנולוגיה מתאוששת מעט בוול סטריט",
-   "ביום שלישי, 8 בדצמבר, ה־S&P 500 עלה ב־0.5% והנאסד״ק 100 ב־0.9%. מיקרוסופט עלתה בכ־4%, אבל טסלה ירדה שוב בכמעט 1%.",
-   "אחרי ירידה חדה ביום שני, קונים חזרו לכמה מחברות הטכנולוגיה הגדולות, רגע לפני החלטת הפד."
+   "הפד מעלה את הריבית, כצפוי",
+   "ביום רביעי, 9 בדצמבר, הפד העלה את הריבית ב־0.25 נקודה, ל־4%–4.25%, פה אחד. חברי הוועדה צופים לפחות שתי העלאות נוספות ב־2027.",
+   "המחירים בארה״ב עדיין עולים מהר מדי. אשראי יקר יותר עוזר לצנן את ההוצאות."
   ],
   [
-   "הפד מחליט על הריבית ביום רביעי הזה",
-   "הריבית היא 3.75%–4%. הכלכלנים מצפים לעלייה ל־4%–4.25%. תשואת אג״ח ארה״ב ל־10 שנים היא סביב 5%.",
-   "כשהמחירים עולים מהר מדי, הפד מייקר את האשראי כדי לצנן את ההוצאות."
+   "וול סטריט מסיימת כמעט ללא שינוי",
+   "ה־S&P 500 נסגר ב־7,258 נקודות (‎+0.01%) והנאסד״ק המורכב עלה ב־0.2%. תשואת אג״ח ארה״ב ל־10 שנים ירדה, מעט מתחת ל־5%.",
+   "המניות ירדו מיד אחרי ההחלטה, ואז התאוששו לקראת סוף המסחר."
   ],
   [
-   "האינפלציה בארה״ב: נתון חדש ביום חמישי",
-   "הנתון השנתי האחרון הוא 3.7% (ספטמבר). לנובמבר הכלכלנים מצפים גם כן לכ־3.7%.",
-   "האנרגיה נשארת יקרה בגלל העימות עם איראן, והדיור והמזון ממשיכים להתייקר."
+   "ברודקום מוכרת יותר מהצפוי",
+   "ענקית השבבים מכרה ב־35.4 מיליארד דולר בשלושה חודשים, לעומת צפי של 34.9 מיליארד. היא צופה כ־38.7 מיליארד ברבעון הבא.",
+   "שבבים לבינה מלאכותית מובילים את המכירות. המניה עלתה בכ־1% מיד אחרי הפרסום."
   ],
   [
-   "הביטקוין מתייצב אחרי הנפילה",
-   "הוא שווה כ־47,500$, אחרי ירידה אל מתחת ל־41,000$ בשבת, 5 בדצמבר. בתחילת נובמבר הוא עמד על כ־78,000$.",
-   "אזהרות על אבטחת ההצפנה הפילו אותו. אחר כך נמסר מחוקרים שהחולשות שהתגלו אינן סכנה מיידית."
+   "האינפלציה בארה״ב: נתון חדש ביום חמישי הזה",
+   "הנתון השנתי האחרון הוא 3.7% (ספטמבר). לנובמבר הכלכלנים מצפים גם כן ל־3.7%.",
+   "הנתון עוזר לפד להחליט אם להמשיך להעלות את הריבית."
   ],
   [
-   "הזהב עדיין רחוק מהשיא",
-   "מחירו כ־3,780$ לאונקיה, כ־30% מתחת לשיא של סוף ינואר.",
-   "כשהריבית קרובה ל־5% והדולר חזק, נכס שלא משלם ריבית פחות אטרקטיבי."
+   "הביטקוין מתאושש",
+   "הוא עלה בכ־6% ביום רביעי ושווה בערך 50,000$. בשבת, 5 בדצמבר, הוא ירד אל מתחת ל־41,000$.",
+   "הערך שלו יכול להשתנות מהר מאוד, לכל כיוון."
   ],
   [
-   "הנפט עולה מעט",
-   "חבית ברנט נסגרה ביום שלישי סביב 90.75$, עלייה של כ־1%. היא עדיין נמוכה בכ־24% מהשיא של אוקטובר.",
-   "אוניות הותקפו ליד מצר הורמוז, אבל הנפט ממשיך לצאת מהמפרץ."
+   "הזהב עולה, הנפט יורד",
+   "אונקיית זהב עלתה בכ־2%, לסביבות 3,850$. חבית ברנט נסגרה ב־89.70$, ירידה של כ־1%.",
+   "מלאי הנפט בארה״ב עלה יותר מהצפוי, וזה הכביד על המחיר."
   ]
  ],
  "sources": {
   "fr": [
    [
-    "Bourse le 8 décembre 2026 (Motley Fool)",
-    "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-nasdaq-rebounds-as-microsoft-surges-4-and-ai-stocks-find-their-footing/"
+    "Bourse et Fed le 9 décembre 2026 (VistaP Global)",
+    "https://vistapglobal.com/sp-500-dow-and-nasdaq-close-little-changed-as-the-fed-signals-more-hikes-bitcoin-gold-micron-and-chewy-in-focus-december-9-2026-ant-avgo-chwy-coin-eprx-jpm-modd-mu-nvda-ser-s/"
    ],
    [
-    "Résumé de la séance du 8 décembre (VistaP Global)",
-    "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/"
+    "La Fed monte son taux (StockTitan)",
+    "https://www.stocktitan.net/articles/stock-market-today-live-december-9-2026"
    ],
    [
-    "Pétrole, or et taux le 8 décembre (Eurasia Business News)",
-    "https://eurasiabusinessnews.com/2026/12/08/stock-market-today-december-8-2026-u-s-stocks-edge-higher-before-the-fed-as-teslas-slide-deepens-oil-price-at-82/"
+    "Marchés du 9 décembre : or, Bitcoin, taux (Babypips)",
+    "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-09"
    ],
    [
-    "Nasdaq-100 (MarketScreener)",
-    "https://www.marketscreener.com/quote/index/NASDAQ-100-4946/"
+    "Résultats de Broadcom (Beinsure)",
+    "https://beinsure.com/news/broadcom-stock-rises-as-q4-earnings-beat"
    ],
    [
-    "Dernière réunion de la Fed en 2026 (Morningstar)",
-    "https://www.morningstar.com/economy/what-expect-feds-last-meeting-2026"
+    "Pétrole le 9 décembre (rapport de marché)",
+    "https://thelibraryestate.com/futures-options-market-report-oil-settles-lower-as-u-s-stock-builds-beat-forecasts-on-fed-hike-day-dec-9-2026/"
    ],
    [
-    "Inflation de novembre : ce qui est attendu (StockTitan)",
-    "https://www.stocktitan.net/articles/november-2026-cpi-preview-shutdown-base"
+    "Inflation de novembre : ce qui est attendu (Dow Jones, via Morningstar)",
+    "https://www.morningstar.com/news/dow-jones/202612046105/consumer-price-index-seen-down-01-over-month-data-week-ahead"
    ],
    [
-    "Tesla, Nvidia et le Nasdaq-100 (Stock Analysis)",
-    "https://stockanalysis.com/news/nasdaq-100-falls-tesla-nvidia-ai-doubts/"
+    "BCE : sondage Reuters (FXStreet)",
+    "https://www.fxstreet.com/news/economists-agree-ecb-will-hike-rates-to-275-in-december-reuters-poll-shows-202611121202"
    ],
    [
-    "Chute du 3 décembre sur la sécurité du chiffrement (IBTimes)",
-    "https://www.ibtimes.co.uk/bitcoin-two-year-low-ai-encryption-fears-sell-off-1836661"
-   ],
-   [
-    "Bitcoin en décembre 2026 (Coin Edition)",
-    "https://cryptonews.net/news/bitcoin/33824900/"
-   ],
-   [
-    "Or : plus bas sur un an (Reuters, via GV Wire)",
-    "https://gvwire.com/?p=278180"
+    "Banque du Japon : hausse attendue à 1,5 % (investingLive)",
+    "https://investinglive.com/central-banks/boj-tipped-to-hike-to-1-50-in-december-its-first-three-hike-year-in-37-years/"
    ],
    [
     "Taux de change de référence (BCE)",
@@ -149,44 +141,36 @@
   ],
   "en": [
    [
-    "Stocks on December 8, 2026 (Motley Fool)",
-    "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-nasdaq-rebounds-as-microsoft-surges-4-and-ai-stocks-find-their-footing/"
+    "Stocks and the Fed on December 9, 2026 (VistaP Global)",
+    "https://vistapglobal.com/sp-500-dow-and-nasdaq-close-little-changed-as-the-fed-signals-more-hikes-bitcoin-gold-micron-and-chewy-in-focus-december-9-2026-ant-avgo-chwy-coin-eprx-jpm-modd-mu-nvda-ser-s/"
    ],
    [
-    "Market summary for December 8 (VistaP Global)",
-    "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/"
+    "The Fed raises rates (StockTitan)",
+    "https://www.stocktitan.net/articles/stock-market-today-live-december-9-2026"
    ],
    [
-    "Oil, gold and yields on December 8 (Eurasia Business News)",
-    "https://eurasiabusinessnews.com/2026/12/08/stock-market-today-december-8-2026-u-s-stocks-edge-higher-before-the-fed-as-teslas-slide-deepens-oil-price-at-82/"
+    "Markets on December 9: gold, Bitcoin, yields (Babypips)",
+    "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-09"
    ],
    [
-    "Nasdaq-100 (MarketScreener)",
-    "https://www.marketscreener.com/quote/index/NASDAQ-100-4946/"
+    "Broadcom results (Beinsure)",
+    "https://beinsure.com/news/broadcom-stock-rises-as-q4-earnings-beat"
    ],
    [
-    "The Fed's last meeting of 2026 (Morningstar)",
-    "https://www.morningstar.com/economy/what-expect-feds-last-meeting-2026"
+    "Oil on December 9 (market report)",
+    "https://thelibraryestate.com/futures-options-market-report-oil-settles-lower-as-u-s-stock-builds-beat-forecasts-on-fed-hike-day-dec-9-2026/"
    ],
    [
-    "November inflation: what is expected (StockTitan)",
-    "https://www.stocktitan.net/articles/november-2026-cpi-preview-shutdown-base"
+    "November inflation: what is expected (Dow Jones, via Morningstar)",
+    "https://www.morningstar.com/news/dow-jones/202612046105/consumer-price-index-seen-down-01-over-month-data-week-ahead"
    ],
    [
-    "Tesla, Nvidia and the Nasdaq-100 (Stock Analysis)",
-    "https://stockanalysis.com/news/nasdaq-100-falls-tesla-nvidia-ai-doubts/"
+    "ECB: Reuters poll (FXStreet)",
+    "https://www.fxstreet.com/news/economists-agree-ecb-will-hike-rates-to-275-in-december-reuters-poll-shows-202611121202"
    ],
    [
-    "December 3 drop over encryption security (IBTimes)",
-    "https://www.ibtimes.co.uk/bitcoin-two-year-low-ai-encryption-fears-sell-off-1836661"
-   ],
-   [
-    "Bitcoin in December 2026 (Coin Edition)",
-    "https://cryptonews.net/news/bitcoin/33824900/"
-   ],
-   [
-    "Gold: one-year low (Reuters, via GV Wire)",
-    "https://gvwire.com/?p=278180"
+    "Bank of Japan: hike to 1.5% expected (investingLive)",
+    "https://investinglive.com/central-banks/boj-tipped-to-hike-to-1-50-in-december-its-first-three-hike-year-in-37-years/"
    ],
    [
     "Euro reference exchange rates (ECB)",
@@ -199,44 +183,36 @@
   ],
   "he": [
    [
-    "הבורסה ב־8 בדצמבר 2026 (Motley Fool)",
-    "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-nasdaq-rebounds-as-microsoft-surges-4-and-ai-stocks-find-their-footing/"
+    "הבורסה והפד ב־9 בדצמבר 2026 (VistaP Global)",
+    "https://vistapglobal.com/sp-500-dow-and-nasdaq-close-little-changed-as-the-fed-signals-more-hikes-bitcoin-gold-micron-and-chewy-in-focus-december-9-2026-ant-avgo-chwy-coin-eprx-jpm-modd-mu-nvda-ser-s/"
    ],
    [
-    "סיכום יום המסחר ב־8 בדצמבר (VistaP Global)",
-    "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/"
+    "הפד מעלה את הריבית (StockTitan)",
+    "https://www.stocktitan.net/articles/stock-market-today-live-december-9-2026"
    ],
    [
-    "נפט, זהב ותשואות ב־8 בדצמבר (Eurasia Business News)",
-    "https://eurasiabusinessnews.com/2026/12/08/stock-market-today-december-8-2026-u-s-stocks-edge-higher-before-the-fed-as-teslas-slide-deepens-oil-price-at-82/"
+    "השווקים ב־9 בדצמבר: זהב, ביטקוין, תשואות (Babypips)",
+    "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-09"
    ],
    [
-    "נאסד״ק 100 (MarketScreener)",
-    "https://www.marketscreener.com/quote/index/NASDAQ-100-4946/"
+    "הדוחות של ברודקום (Beinsure)",
+    "https://beinsure.com/news/broadcom-stock-rises-as-q4-earnings-beat"
    ],
    [
-    "הפגישה האחרונה של הפד ב־2026 (Morningstar)",
-    "https://www.morningstar.com/economy/what-expect-feds-last-meeting-2026"
+    "הנפט ב־9 בדצמבר (דוח שוק)",
+    "https://thelibraryestate.com/futures-options-market-report-oil-settles-lower-as-u-s-stock-builds-beat-forecasts-on-fed-hike-day-dec-9-2026/"
    ],
    [
-    "אינפלציה נובמבר: מה צפוי (StockTitan)",
-    "https://www.stocktitan.net/articles/november-2026-cpi-preview-shutdown-base"
+    "אינפלציה נובמבר: מה צפוי (Dow Jones, דרך Morningstar)",
+    "https://www.morningstar.com/news/dow-jones/202612046105/consumer-price-index-seen-down-01-over-month-data-week-ahead"
    ],
    [
-    "טסלה, אנבידיה והנאסד״ק 100 (Stock Analysis)",
-    "https://stockanalysis.com/news/nasdaq-100-falls-tesla-nvidia-ai-doubts/"
+    "הבנק המרכזי האירופי: סקר Reuters (FXStreet)",
+    "https://www.fxstreet.com/news/economists-agree-ecb-will-hike-rates-to-275-in-december-reuters-poll-shows-202611121202"
    ],
    [
-    "הנפילה של 3 בדצמבר בגלל אבטחת ההצפנה (IBTimes)",
-    "https://www.ibtimes.co.uk/bitcoin-two-year-low-ai-encryption-fears-sell-off-1836661"
-   ],
-   [
-    "ביטקוין בדצמבר 2026 (Coin Edition)",
-    "https://cryptonews.net/news/bitcoin/33824900/"
-   ],
-   [
-    "זהב: שפל של שנה (Reuters, דרך GV Wire)",
-    "https://gvwire.com/?p=278180"
+    "הבנק המרכזי של יפן: צפויה העלאה ל־1.5% (investingLive)",
+    "https://investinglive.com/central-banks/boj-tipped-to-hike-to-1-50-in-december-its-first-three-hike-year-in-37-years/"
    ],
    [
     "שערי חליפין יציגים (הבנק המרכזי האירופי)",
@@ -347,9 +323,9 @@
     "he": "4%–4.25%"
    },
    "a": {
-    "fr": "Comme prévu : la Fed monte son taux d'un petit cran (0,25 point), pour la deuxième fois cette année. Emprunter en dollars coûte un peu plus cher ; le but est de freiner la hausse des prix.",
-    "en": "As expected: the Fed raised its rate by a small step (0.25 point), the second hike this year. Borrowing in dollars costs a bit more; the aim is to slow price rises.",
-    "he": "כצפוי: הפד העלה את הריבית בצעד קטן (0.25 נקודה), העלאה שנייה השנה. הלוואות בדולרים מתייקרות מעט; המטרה היא לרסן את עליית המחירים."
+    "fr": "Comme prévu : la Fed monte son taux d'un petit cran (0,25 point), pour la deuxième fois cette année. Emprunter en dollars coûte un peu plus cher ; le but est de freiner la hausse des prix. Ses membres prévoient au moins deux hausses de plus en 2027.",
+    "en": "As expected: the Fed raised its rate by a small step (0.25 point), the second hike this year. Borrowing in dollars costs a bit more; the aim is to slow price rises. Its members expect at least two more hikes in 2027.",
+    "he": "כצפוי: הפד העלה את הריבית בצעד קטן (0.25 נקודה), העלאה שנייה השנה. הלוואות בדולרים מתייקרות מעט; המטרה היא לרסן את עליית המחירים. חברי הוועדה צופים לפחות שתי העלאות נוספות ב־2027."
    }
   },
   {
@@ -383,9 +359,9 @@
     "he": "35.4 מיליארד $"
    },
    "a": {
-    "fr": "Mieux que prévu : Broadcom a vendu pour 35,4 milliards de dollars en trois mois, contre 34,9 attendus, presque deux fois plus qu'il y a un an. Les ventes liées à l'intelligence artificielle atteignent 22,3 milliards.",
-    "en": "Better than expected: Broadcom sold $35.4 billion in three months, versus $34.9 billion expected, almost twice as much as a year ago. Sales tied to artificial intelligence reached $22.3 billion.",
-    "he": "טוב מהצפוי: ברודקום מכרה ב־35.4 מיליארד דולר בשלושה חודשים, לעומת צפי של 34.9 מיליארד, כמעט פי שניים מלפני שנה. המכירות הקשורות לבינה מלאכותית הגיעו ל־22.3 מיליארד דולר."
+    "fr": "Mieux que prévu : Broadcom a vendu pour 35,4 milliards de dollars en trois mois, contre 34,9 attendus, presque deux fois plus qu'il y a un an. Les ventes liées à l'intelligence artificielle atteignent 22,3 milliards. L'action a pris environ 1 % juste après l'annonce.",
+    "en": "Better than expected: Broadcom sold $35.4 billion in three months, versus $34.9 billion expected, almost twice as much as a year ago. Sales tied to artificial intelligence reached $22.3 billion. The stock rose about 1% right after the announcement.",
+    "he": "טוב מהצפוי: ברודקום מכרה ב־35.4 מיליארד דולר בשלושה חודשים, לעומת צפי של 34.9 מיליארד, כמעט פי שניים מלפני שנה. המכירות הקשורות לבינה מלאכותית הגיעו ל־22.3 מיליארד דולר. המניה עלתה בכ־1% מיד אחרי הפרסום."
    }
   },
   {
