@@ -1,6 +1,6 @@
 {
-  "name": "Le Super Investisseur",
-  "short_name": "Super Investisseur",
+  "name": "Super Investor",
+  "short_name": "Super Investor",
   "description": "Apprends à diversifier un portefeuille, simplement.",
   "start_url": "./",
   "scope": "./",
@@ -9,8 +9,21 @@
   "theme_color": "#14224a",
   "lang": "fr",
   "icons": [
-    {"src": "simple-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "simple-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "simple-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "simple-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "simple-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "simple-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
