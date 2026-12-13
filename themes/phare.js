@@ -8,14 +8,12 @@ var L='<svg class="skl" viewBox="0 0 150 290"><defs><linearGradient id="skf" x1=
 '<circle class="skhalo" cx="75" cy="66" r="40" fill="url(#skg)"/>'+
 '<g clip-path="url(#skt)"><rect x="50" y="88" width="50" height="190" fill="var(--tow)"/><rect x="50" y="128" width="50" height="18" fill="#e4572e"/><rect x="50" y="182" width="50" height="18" fill="#e4572e"/><rect x="50" y="236" width="50" height="18" fill="#e4572e"/></g>'+
 '<path d="M61 92 L89 92 L96 268 Q96 274 90 274 L60 274 Q54 274 54 268 Z" fill="none" stroke="var(--towl)" stroke-width="2.2" stroke-linejoin="round"/>'+
-'<rect x="72" y="104" width="6" height="11" rx="3" fill="#14224a" opacity=".85"/><rect x="72" y="158" width="6" height="11" rx="3" fill="#14224a" opacity=".85"/><rect x="72" y="212" width="6" height="11" rx="3" fill="#14224a" opacity=".85"/>'+
-'<path d="M69 274 L69 263 Q69 257 75 257 Q81 257 81 263 L81 274 Z" fill="#14224a"/>'+
 '<path d="M57 77 L93 77 M58 77 L58 84 M66.5 77 L66.5 84 M75 77 L75 84 M83.5 77 L83.5 84 M92 77 L92 84" stroke="var(--rail)" stroke-width="1.6" stroke-linecap="round" fill="none"/>'+
 '<rect x="53" y="84" width="44" height="8" rx="3" fill="var(--tow)" stroke="var(--towl)" stroke-width="2"/>'+
 '<rect x="62" y="50" width="26" height="30" rx="4" fill="#ffe7a3" stroke="var(--towl)" stroke-width="2"/><rect x="66" y="54" width="18" height="22" rx="3" fill="#fff4cf"/><rect x="73.5" y="50" width="3" height="30" fill="#ecb64a"/>'+
-'<path d="M56 52 Q75 22 94 52 Z" fill="#e4572e" stroke="var(--towl)" stroke-width="2" stroke-linejoin="round"/><line x1="75" y1="30" x2="75" y2="20" stroke="#e4572e" stroke-width="2"/><circle cx="75" cy="19" r="3.5" fill="#e4572e"/>'+
+'<path d="M56 52 Q75 22 94 52 Z" fill="#e4572e" stroke="var(--towl)" stroke-width="2" stroke-linejoin="round"/>'+
 '<path d="M-12 284 Q76 258 164 284 L164 292 L-12 292Z" fill="var(--isl)"/></svg>';
-var B='<svg class="skb" viewBox="0 0 60 60"><polygon points="30,6 30,40 48,40" fill="#ffe7a3"/><polygon points="6,43 56,43 49,56 13,56" fill="var(--tow)"/></svg>';
+var B='<svg class="skb" viewBox="0 0 60 60"><rect x="15" y="25" width="20" height="12" rx="3" fill="var(--tow)" stroke="var(--towl)" stroke-width="1.6"/><rect x="18.5" y="28" width="13" height="4.5" rx="1.8" fill="#14224a"/><path d="M3 37 L57 37 Q55 45 49 50 Q47 52 43 52 L12 52 Q8 52 6.5 48 Z" fill="var(--tow)" stroke="var(--towl)" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 42 L55.5 42" stroke="#e4572e" stroke-width="3"/></svg>';
 var S='<svg class="sksea" viewBox="0 0 400 74" preserveAspectRatio="none"><path d="M0 20 Q50 12 100 18 T200 18 T300 16 T400 20 V74 H0Z" fill="var(--sea1)"/><path d="M0 44 Q60 36 120 42 T240 42 T400 40 V74 H0Z" fill="var(--sea2)"/></svg>';
 var SC='<div class="sksc" aria-hidden="true">'+L+S+B+'</div>';
 window.__skinHero=function(k){var t=T[document.documentElement.lang]||T.fr;

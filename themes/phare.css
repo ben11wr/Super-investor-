@@ -53,16 +53,16 @@ html[data-skin=phare] body::after{content:"";position:fixed;inset:0;z-index:-1;p
 .skh.mini .sksea{height:48px}
 .skb{position:absolute;left:max(10vw,calc(50vw - 560px));bottom:26px;width:52px;height:52px;animation:skbob 5s ease-in-out infinite}
 .skh.mini .skb{width:34px;height:34px;bottom:16px}
-.skbeam{transform-origin:75px 66px;animation:sksweep 9s ease-in-out infinite}
+.skbeam{transform-origin:75px 66px;animation:sksweep 8s ease-in-out infinite}
 .skbeam .skcore{animation:skbreath 4.5s ease-in-out infinite}
 .skhalo{transform-origin:75px 66px;animation:skpulse 4.5s ease-in-out infinite}
 @keyframes skbreath{0%,100%{opacity:.85}50%{opacity:1}}
 @keyframes skpulse{0%,100%{opacity:.75;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
 @keyframes skbob{50%{transform:translateY(-4px) rotate(-3deg)}}
-@keyframes sksweep{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(4.5deg)}}
+@keyframes sksweep{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(6deg)}}
 @media(prefers-reduced-motion:reduce){.skb,.skbeam,.skbeam .skcore,.skhalo{animation:none}}
 [lang=he] .skl{right:auto;left:max(9vw,calc(50vw - 600px));transform:scaleX(-1)}
-[lang=he] .skb{left:auto;right:max(10vw,calc(50vw - 560px))}
+[lang=he] .skb{left:auto;right:max(10vw,calc(50vw - 560px));scale:-1 1}
 
 html.big[data-skin=phare] .sksc{margin-inline:calc(50% - 50vw/1.15)}
 
