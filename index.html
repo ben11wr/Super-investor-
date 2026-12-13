@@ -763,14 +763,14 @@ const OPTS={
  off:[
   {n:'Modèle de référence',d:'Inspiré du « 80/20 » des grands gestionnaires : environ 75 % en actions, surtout via des ETF larges, puis obligations, or et un peu de crypto.',a:{etf:55,actions:20,oblig:10,or:9,crypto:6,cash:0},pc:3,z:["puis obligations, or et un peu de crypto", "puis obligations et or"],sink:'etf'},
   {n:'Cœur et satellites',d:'Un cœur en ETF monde, et autour des « satellites » : plus d\'actions de conviction choisies par toi, et un peu moins de crypto puisque le risque est déjà pris là. Les obligations et l\'or restent là pour amortir.',a:{etf:45,actions:30,oblig:12,or:8,crypto:5,cash:0},z:[", et un peu moins de crypto puisque le risque est déjà pris là", ""],sink:'actions'},
-  {n:'Croissance et actifs réels',d:'Un peu moins d\'actions, plus d\'or et de matières premières et un peu de crypto, pour ne pas dépendre que de la bourse.',a:{etf:50,actions:20,oblig:12,or:12,crypto:6,cash:0},pc:3,z:[" et un peu de crypto", ""],sink:'etf'}]};
+  {n:'Croissance et actifs réels',d:'Un peu moins d\'actions, et le plus d\'or, de matières premières et de crypto, pour ne pas dépendre que de la bourse.',a:{etf:50,actions:20,oblig:10,or:12,crypto:8,cash:0},pc:3,zt:3,z:[", de matières premières et de crypto", " et de matières premières"],sink:'etf'}]};
 /* Bornes communes à toutes les options d'un profil : c'est ce qui garde les propositions cohérentes. */
 const BANDS={off70:"Actions 70 % max · obligations 10 à 30 % · or 8 à 12 % · crypto 2 % max",ultra:"Actions 10 % max · placements courts · disponible en quelques jours",def20:"Actions 20 % max · obligations 45 à 55 % · or 5 à 12 % · cash 10 à 25 %",mod40:'Actions 40 % max · obligations 35 à 55 % · or 5 à 12 % · sans crypto',def:'Actions 20 à 30 % · obligations 45 à 55 % · or 5 à 12 % · cash 10 à 20 %',mod:'Actions 45 à 60 % · obligations 30 à 40 % · or 5 à 12 % · crypto 2 % max',off:'Actions 70 à 80 % · obligations 10 à 15 % · or 8 à 12 % · crypto 5 % max'};
 function options(){
  const cry=ans('cry')||'oui';
  return OPTS[S.prof].map((p,i)=>{const o={...p.a};if(cry==='non'){o[p.sink]+=o.crypto;o.crypto=0}else if(cry==='peu'){const pc=p.pc||2;if(o.crypto>pc){o[p.sink]+=o.crypto-pc;o.crypto=pc}}
   const raw=S.prof==='ultra'?o:tilt(o),t=S.prof==='ultra'?o:capAlloc(raw),capped=raw.etf+raw.actions>t.etf+t.actions,diff=CATS.filter(c=>raw[c.k]!==o[c.k]).map(c=>c.n+' '+(raw[c.k]>o[c.k]?'+':'−')+Math.abs(raw[c.k]-o[c.k])).join(' · ');
-  return{k:'ABC'[i],n:p.n,d:t.crypto||!p.z?p.d:p.d.replace(p.z[0],p.z[1]),a:t,st:p.st||'',diff,capped}});
+  return{k:'ABC'[i],n:p.n,d:t.crypto>(p.zt||0)||!p.z?p.d:p.d.replace(p.z[0],p.z[1]),a:t,st:p.st||'',diff,capped}});
 }
 /* Envies de l'utilisateur ("un peu plus de…") : on pousse la catégorie d'un pas, sans dépasser un plafond raisonnable
    pour le profil, en prenant sur les autres catégories sans descendre sous leurs planchers. */
@@ -1965,14 +1965,14 @@ const OPTS={
  off:[
   {n:'Reference model',d:'Inspired by the “80/20” of the big asset managers: about 75% stocks, mostly through broad ETFs, then bonds, gold and a little crypto.',a:{etf:55,actions:20,oblig:10,or:9,crypto:6,cash:0},pc:3,z:["then bonds, gold and a little crypto", "then bonds and gold"],sink:'etf'},
   {n:'Core & satellites',d:'A core of global ETFs, surrounded by “satellites”: more conviction stocks you pick yourself, and a bit less crypto since the risk is already taken there. Bonds and gold stay to cushion.',a:{etf:45,actions:30,oblig:12,or:8,crypto:5,cash:0},z:[", and a bit less crypto since the risk is already taken there", ""],sink:'actions'},
-  {n:'Growth & real assets',d:'A bit fewer stocks, more gold and commodities and a little crypto, so as not to depend only on the stock market.',a:{etf:50,actions:20,oblig:12,or:12,crypto:6,cash:0},pc:3,z:[" and a little crypto", ""],sink:'etf'}]};
+  {n:'Growth & real assets',d:'A bit fewer stocks, and the most gold, commodities and crypto, so as not to depend only on the stock market.',a:{etf:50,actions:20,oblig:10,or:12,crypto:8,cash:0},pc:3,zt:3,z:["gold, commodities and crypto", "gold and commodities"],sink:'etf'}]};
 /* Bornes communes à toutes les options d'un profil : c'est ce qui garde les propositions cohérentes. */
 const BANDS={off70:"Stocks 70% max · bonds 10–30% · gold 8–12% · crypto 2% max",ultra:"Stocks 10% max · short-term investments · available within days",def20:"Stocks 20% max · bonds 45–55% · gold 5–12% · cash 10–25%",mod40:'Stocks 40% max · bonds 35–55% · gold 5–12% · no crypto',def:'Stocks 20–30% · bonds 45–55% · gold 5–12% · cash 10–20%',mod:'Stocks 45–60% · bonds 30–40% · gold 5–12% · crypto 2% max',off:'Stocks 70–80% · bonds 10–15% · gold 8–12% · crypto 5% max'};
 function options(){
  const cry=ans('cry')||'oui';
  return OPTS[S.prof].map((p,i)=>{const o={...p.a};if(cry==='non'){o[p.sink]+=o.crypto;o.crypto=0}else if(cry==='peu'){const pc=p.pc||2;if(o.crypto>pc){o[p.sink]+=o.crypto-pc;o.crypto=pc}}
   const raw=S.prof==='ultra'?o:tilt(o),t=S.prof==='ultra'?o:capAlloc(raw),capped=raw.etf+raw.actions>t.etf+t.actions,diff=CATS.filter(c=>raw[c.k]!==o[c.k]).map(c=>c.n+' '+(raw[c.k]>o[c.k]?'+':'−')+Math.abs(raw[c.k]-o[c.k])).join(' · ');
-  return{k:'ABC'[i],n:p.n,d:t.crypto||!p.z?p.d:p.d.replace(p.z[0],p.z[1]),a:t,st:p.st||'',diff,capped}});
+  return{k:'ABC'[i],n:p.n,d:t.crypto>(p.zt||0)||!p.z?p.d:p.d.replace(p.z[0],p.z[1]),a:t,st:p.st||'',diff,capped}});
 }
 /* Envies de l'utilisateur ("un peu plus de…") : on pousse la catégorie d'un pas, sans dépasser un plafond raisonnable
    pour le profil, en prenant sur les autres catégories sans descendre sous leurs planchers. */
@@ -3167,14 +3167,14 @@ const OPTS={
  off:[
   {n:'מודל הייחוס',d:'בהשראת ה־״80/20״ של מנהלי ההשקעות הגדולים: בערך 75% מניות, בעיקר דרך קרנות סל רחבות, ואחר כך אג״ח, זהב וקצת קריפטו.',a:{etf:55,actions:20,oblig:10,or:9,crypto:6,cash:0},pc:3,z:["אג״ח, זהב וקצת קריפטו", "אג״ח וזהב"],sink:'etf'},
   {n:'ליבה ולוויינים',d:'ליבה של קרן סל עולמית, ומסביבה ״לוויינים״: יותר מניות נבחרות, ומעט פחות קריפטו כי הסיכון כבר נלקח שם. האג״ח והזהב נשארים כדי לרכך.',a:{etf:45,actions:30,oblig:12,or:8,crypto:5,cash:0},z:[", ומעט פחות קריפטו כי הסיכון כבר נלקח שם", ""],sink:'actions'},
-  {n:'צמיחה ונכסים ריאליים',d:'קצת פחות מניות, יותר זהב וסחורות ומעט קריפטו, כדי לא להיות תלוי רק בבורסה.',a:{etf:50,actions:20,oblig:12,or:12,crypto:6,cash:0},pc:3,z:[" ומעט קריפטו", ""],sink:'etf'}]};
+  {n:'צמיחה ונכסים ריאליים',d:'קצת פחות מניות, והכי הרבה זהב, סחורות וקריפטו, כדי לא להיות תלויים רק בבורסה.',a:{etf:50,actions:20,oblig:10,or:12,crypto:8,cash:0},pc:3,zt:3,z:["זהב, סחורות וקריפטו", "זהב וסחורות"],sink:'etf'}]};
 /* Bornes communes à toutes les options d'un profil : c'est ce qui garde les propositions cohérentes. */
 const BANDS={off70:"מניות עד 70% · אג״ח 10%–30% · זהב 8%–12% · קריפטו עד 2%",ultra:"מניות עד 10% · השקעות קצרות · זמין תוך כמה ימים",def20:"מניות עד 20% · אג״ח 45%–55% · זהב 5%–12% · מזומן 10%–25%",mod40:'מניות עד 40% · אג״ח 35%–55% · זהב 5%–12% · בלי קריפטו',def:'מניות 20%–30% · אג״ח 45%–55% · זהב 5%–12% · מזומן 10%–20%',mod:'מניות 45%–60% · אג״ח 30%–40% · זהב 5%–12% · קריפטו עד 2%',off:'מניות 70%–80% · אג״ח 10%–15% · זהב 8%–12% · קריפטו עד 5%'};
 function options(){
  const cry=ans('cry')||'oui';
  return OPTS[S.prof].map((p,i)=>{const o={...p.a};if(cry==='non'){o[p.sink]+=o.crypto;o.crypto=0}else if(cry==='peu'){const pc=p.pc||2;if(o.crypto>pc){o[p.sink]+=o.crypto-pc;o.crypto=pc}}
   const raw=S.prof==='ultra'?o:tilt(o),t=S.prof==='ultra'?o:capAlloc(raw),capped=raw.etf+raw.actions>t.etf+t.actions,diff=CATS.filter(c=>raw[c.k]!==o[c.k]).map(c=>c.n+' '+(raw[c.k]>o[c.k]?'+':'−')+Math.abs(raw[c.k]-o[c.k])).join(' · ');
-  return{k:'ABC'[i],n:p.n,d:t.crypto||!p.z?p.d:p.d.replace(p.z[0],p.z[1]),a:t,st:p.st||'',diff,capped}});
+  return{k:'ABC'[i],n:p.n,d:t.crypto>(p.zt||0)||!p.z?p.d:p.d.replace(p.z[0],p.z[1]),a:t,st:p.st||'',diff,capped}});
 }
 /* Envies de l'utilisateur ("un peu plus de…") : on pousse la catégorie d'un pas, sans dépasser un plafond raisonnable
    pour le profil, en prenant sur les autres catégories sans descendre sous leurs planchers. */
