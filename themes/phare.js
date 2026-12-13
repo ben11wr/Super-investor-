@@ -8,7 +8,7 @@ var L='<svg class="skl" viewBox="0 0 150 290"><defs><linearGradient id="skf" x1=
 '<circle class="skhalo" cx="75" cy="66" r="40" fill="url(#skg)"/>'+
 '<g clip-path="url(#skt)"><rect x="50" y="88" width="50" height="190" fill="var(--tow)"/><rect x="50" y="128" width="50" height="18" fill="#e4572e"/><rect x="50" y="182" width="50" height="18" fill="#e4572e"/><rect x="50" y="236" width="50" height="18" fill="#e4572e"/></g>'+
 '<path d="M61 92 L89 92 L96 268 Q96 274 90 274 L60 274 Q54 274 54 268 Z" fill="none" stroke="var(--towl)" stroke-width="2.2" stroke-linejoin="round"/>'+
-'<rect x="62" y="50" width="26" height="35" rx="3" fill="#ffe7a3" stroke="var(--towl)" stroke-width="2"/><rect x="66" y="54" width="18" height="27" rx="2.5" fill="#fff4cf"/><rect x="73.5" y="50" width="3" height="35" fill="#ecb64a"/>'+
+'<rect x="62" y="50" width="26" height="35" rx="3" fill="var(--lan,#ffe7a3)" stroke="var(--towl)" stroke-width="2"/><rect x="66" y="54" width="18" height="27" rx="2.5" fill="var(--lan2,#fff4cf)"/><rect x="73.5" y="50" width="3" height="35" fill="var(--lan3,#ecb64a)"/>'+
 '<path d="M56 52 Q75 22 94 52 Z" fill="#e4572e" stroke="var(--towl)" stroke-width="2" stroke-linejoin="round"/>'+
 '<rect x="53" y="84" width="44" height="8" rx="3" fill="var(--tow)" stroke="var(--towl)" stroke-width="2"/>'+
 '<path d="M55.5 73.5 L94.5 73.5 M56.5 73.5 L56.5 84 M66 73.5 L66 84 M75 73.5 L75 84 M84 73.5 L84 84 M93.5 73.5 L93.5 84" stroke="var(--rail2)" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M55.5 73.5 L94.5 73.5 M56.5 73.5 L56.5 84 M66 73.5 L66 84 M75 73.5 L75 84 M84 73.5 L84 84 M93.5 73.5 L93.5 84" stroke="var(--rail)" stroke-width="1.6" stroke-linecap="round" fill="none"/>'+
