@@ -83,6 +83,7 @@ p .avg{white-space:normal}.details .cmp,.sec .cmp{font-size:15px}
 <script>
 /* Avis : copie dans le tableau Google du propriétaire. */
 window.__SHEET='https://script.google.com/macros/s/AKfycbzIA3j1yfnmKbRViIhUlcuAuPrxlOIJxF1k-SVrkfjAkptUaIpoNDk8hVpYeqfWTN1mOg/exec';
+window.__PRIX='';
 window.__dev=()=>{const u=navigator.userAgent,ip=/iPhone|iPod/.test(u),ipad=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),an=/Android/.test(u),app=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;return(ip?'iPhone':ipad?'iPad':an?'Android':'Ordinateur')+(app?' (app)':'')};
 window.__toSheet=o=>{if(!window.__SHEET)return Promise.reject();o.appareil=window.__dev();return fetch(window.__SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)})};
 (()=>{const K='si-sheetq',q=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}},set=a=>{try{a.length?localStorage.setItem(K,JSON.stringify(a)):localStorage.removeItem(K)}catch(e){}};
@@ -4236,8 +4237,8 @@ let PX=rd(KP,{p:{},t:0}),pend=false,st='';
 const rate=c=>c==='USD'?1:(PX.p['USD'+c+'=X']||[])[0]||PEG[c]||0;
 const conv=(v,a,b)=>{if(a===b)return v;const ra=rate(a),rb=rate(b);return ra&&rb?v/ra*rb:NaN};
 const need=()=>{const s=new Set(),c=new Set([U()]);for(const L of Object.values(all()))for(const x of L||[])if(x&&x.s){s.add(x.s);c.add(x.c);if(x.pc)c.add(x.pc)}for(const k of c)if(k!=='USD'&&!PEG[k])s.add('USD'+k+'=X');return[...s]};
-function ensure(force){const n=need();if(!n.length||pend||!window.__SHEET)return;const TR=PX.tr||{},now=Date.now(),old=now-(PX.t||0)>12*36e5,miss=n.filter(x=>!PX.p[x]&&!(now-(TR[x]||0)<12*36e5));if(!force&&!old&&!miss.length)return;if(now-(PX.f||0)<10*6e4)return;
- pend=true;st='load';const ask=old?n:miss;fetch(window.__SHEET+'?s='+encodeURIComponent(ask.join(','))).then(r=>r.json()).then(j=>{if(!j||!j.p)throw 0;const tr={...(PX.tr||{})};ask.forEach(x=>{tr[x]=now});PX={p:{...PX.p,...j.p},t:old||!PX.t?now:PX.t,tr,f:0};wr(KP,PX);st=''},()=>{st='ko';PX={...PX,f:now};wr(KP,PX)}).then(()=>{pend=false;window.__rr&&__rr();if(D&&D.open)draw()})}
+function ensure(force){const n=need();if(!n.length||pend||!window.__PRIX)return;const TR=PX.tr||{},now=Date.now(),old=now-(PX.t||0)>12*36e5,miss=n.filter(x=>!PX.p[x]&&!(now-(TR[x]||0)<12*36e5));if(!force&&!old&&!miss.length)return;if(now-(PX.f||0)<10*6e4)return;
+ pend=true;st='load';const ask=old?n:miss;fetch(window.__PRIX+'?s='+encodeURIComponent(ask.join(','))).then(r=>r.json()).then(j=>{if(!j||!j.p)throw 0;const tr={...(PX.tr||{})};ask.forEach(x=>{tr[x]=now});PX={p:{...PX.p,...j.p},t:old||!PX.t?now:PX.t,tr,f:0};wr(KP,PX);st=''},()=>{st='ko';PX={...PX,f:now};wr(KP,PX)}).then(()=>{pend=false;window.__rr&&__rr();if(D&&D.open)draw()})}
 /* Calcul */
 function calc(L){const u=U();let val=0,cost=0,gain=0,pg=0,fxg=0,hasC=false,hasFx=false,miss=[],last=0;
  for(const x of L){const q=num(x.q);if(!q)continue;const p=PX.p[x.s];if(!p){miss.push(x.k);continue}last=Math.max(last,p[2]||0);const v=conv(q*p[0],p[1],u);if(!isFinite(v)){miss.push(x.k);continue}val+=v;
@@ -4249,7 +4250,7 @@ const fm=(v,c)=>{try{return new Intl.NumberFormat(X().loc,{style:'currency',curr
 const sg=v=>(v>0?'+':v<0?'−':'')+fm(Math.abs(v),U()).replace(/[\u200e\u200f]/g,''),pc=v=>(v>0?'+':v<0?'−':'')+(Math.round(Math.abs(v)*1000)/10).toLocaleString(X().loc)+(LG()==='fr'?' %':'%'),col=v=>v>0?'var(--ok)':v<0?'var(--warn)':'inherit';
 const dt=t=>new Date(t).toLocaleDateString(X().loc,{day:'numeric',month:'numeric'});
 window.__holdHTML=id=>{const l=X(),L=lines(id);if(!L.length)return `<div class="hold" style="margin:12px 0 0"><button type="button" class="btn ghost" data-hd="open" data-id="${esc(id)}">${l.track}</button></div>`;
- ensure(false);const r=calc(L),u=U(),b=x=>`<bdi dir="ltr">${x}</bdi>`;
+ if(!window.__PRIX)st='ko';ensure(false);const r=calc(L),u=U(),b=x=>`<bdi dir="ltr">${x}</bdi>`;
  let h=`<div class="hold" style="margin:14px 0 0;padding:12px 14px;border:1.5px solid var(--edge,var(--line));border-radius:12px"><div class="sub" style="margin:0"><span>${l.val}</span><b>${r.val||!st?b(fm(r.val,u)):'…'}</b>`;
  if(r.hasC)h+=`<span>${l.gain}</span><b style="color:${col(r.gain)}">${b(sg(r.gain)+' · '+pc(r.gain/r.cost))}</b>`;
  if(r.hasC&&r.hasFx)h+=`<span class="rec">${l.prod}</span><b style="color:${col(r.pg)}">${b(pc(r.pg/r.cost))}</b><span class="rec">${l.fx}</span><b style="color:${col(r.fxg)}">${b(pc(r.fxg/r.cost))}</b>`;
