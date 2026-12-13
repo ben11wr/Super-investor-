@@ -9,8 +9,8 @@
   "theme_color": "#14224a",
   "lang": "fr",
   "icons": [
-    {"src": "phare-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "phare-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "phare-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "vague-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "vague-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "vague-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
