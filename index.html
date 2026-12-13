@@ -83,7 +83,7 @@ p .avg{white-space:normal}.details .cmp,.sec .cmp{font-size:15px}
 <script>
 /* Avis : copie dans le tableau Google du propriétaire. */
 window.__SHEET='https://script.google.com/macros/s/AKfycbzIA3j1yfnmKbRViIhUlcuAuPrxlOIJxF1k-SVrkfjAkptUaIpoNDk8hVpYeqfWTN1mOg/exec';
-window.__PRIX='';
+window.__PRIX='https://script.google.com/macros/s/AKfycbzBSx2hwLYyYM4fd2dlHpNNQSOmkhTQANWyCiZEFD4YjBW5lujvdYStOol1omSKegyX/exec';
 window.__dev=()=>{const u=navigator.userAgent,ip=/iPhone|iPod/.test(u),ipad=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),an=/Android/.test(u),app=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;return(ip?'iPhone':ipad?'iPad':an?'Android':'Ordinateur')+(app?' (app)':'')};
 window.__toSheet=o=>{if(!window.__SHEET)return Promise.reject();o.appareil=window.__dev();return fetch(window.__SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)})};
 (()=>{const K='si-sheetq',q=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}},set=a=>{try{a.length?localStorage.setItem(K,JSON.stringify(a)):localStorage.removeItem(K)}catch(e){}};
