@@ -1593,14 +1593,14 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'sugg':{const a=SUG[+d.i];if(!a)return;takeSugg(a,c.k);break}
   case'addRaw':{const v=d.v||'';if(!v)return;addCustom({n:v},c.k);S.addmsg='';break}
   case'cprev':if(S.ci>0){S.ci--;S.geoF='all'}else S.step='options';break;
-  case'cnext':S.moved='';if(S.ci<active().length-1){S.ci++;S.geoF='all'}else S.step='basket';break;
+  case'cnext':S.moved='';if(S.ci<active().length-1){S.ci++;S.geoF='all'}else{S.step='basket';window.__pathEnd=1}break;
   case'cmp':S.cmp=d.k;break;
   case'imp':S.ik='';S.im=0;S.step='imp';break;
   case'impk':S.ik=d.k;S.im=0;break;
   case'impm':S.im=+d.i;break;
   case'impok':{const q=impPlans().find(x=>x.k===S.ik);if(!q)break;const p=curP(),o={};for(const k of['alloc','pick','pid','optName','optKey','ckey','prof','st','outCat','camt','tamt','moved','calloc'])o[k]=S[k];S.undo=clone({...o,n:p?p.name:''});Object.assign(S,{alloc:{...q.a},calloc:{...q.a},pick:clone(q.p),pid:null,optName:q.n,optKey:q.prof+q.idx,ckey:q.prof+q.idx,prof:q.prof,st:q.st||'',outCat:null,camt:{},tamt:{},moved:'',ptouch:{},ik:'',step:'basket'});break}
   case'impun':if(S.undo){const{n,...o}=S.undo;Object.assign(S,o);S.undo=null}break;
-  case'example':{let ex=exampleP();if(S.alloc.actions>0&&!Object.keys(S.pick.actions||{}).length&&S.alloc.actions/Object.keys(ex.actions).length>8){S.alloc.etf+=S.alloc.actions;S.alloc.actions=0;ex=exampleP()}for(const x of active())if(!Object.keys(S.pick[x.k]||{}).length)S.pick[x.k]=ex[x.k];S.moved='';const m=active().findIndex(x=>sum(x.k)!==100);if(m<0)S.step='basket';else S.ci=m;break}
+  case'example':{let ex=exampleP();if(S.alloc.actions>0&&!Object.keys(S.pick.actions||{}).length&&S.alloc.actions/Object.keys(ex.actions).length>8){S.alloc.etf+=S.alloc.actions;S.alloc.actions=0;ex=exampleP()}for(const x of active())if(!Object.keys(S.pick[x.k]||{}).length)S.pick[x.k]=ex[x.k];S.moved='';const m=active().findIndex(x=>sum(x.k)!==100);if(m<0){S.step='basket';window.__pathEnd=1}else S.ci=m;break}
   case'edit':{S.step='cats';const m=active().findIndex(x=>sum(x.k)!==100);S.ci=m<0?0:m;break}
   case'reset':if(S.rst){const k=S.ok;S=fresh();S.ok=k;S.step='intro'}else S.rst=1;break;
   case'copy':{const r=analyse();const txt=['Mon portefeuille théorique · Super Investor','Portefeuille '+realClass().n+' · '+optLabel(),'',...active().flatMap(x=>[x.n+' : '+S.alloc[x.k]+' %',...Object.keys(S.pick[x.k]||{}).map(id=>'  - '+byId(id).n+' : '+S.pick[x.k][id]+' % de la catégorie ('+fmt(S.alloc[x.k]*S.pick[x.k][id]/100)+' du portefeuille)')]),'',"Score du portefeuille : "+r.score+'/100',...(cuCalc().filled?['Coussin de sécurité (en dehors du portefeuille) : '+cuCalc().m+' mois de dépenses'+(cuCalc().dep?' ≈ '+money(cuCalc().amount):'')]:[]),'Jeu pédagogique, pas un conseil en investissement.'].join('\n');
@@ -2793,14 +2793,14 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'sugg':{const a=SUG[+d.i];if(!a)return;takeSugg(a,c.k);break}
   case'addRaw':{const v=d.v||'';if(!v)return;addCustom({n:v},c.k);S.addmsg='';break}
   case'cprev':if(S.ci>0){S.ci--;S.geoF='all'}else S.step='options';break;
-  case'cnext':S.moved='';if(S.ci<active().length-1){S.ci++;S.geoF='all'}else S.step='basket';break;
+  case'cnext':S.moved='';if(S.ci<active().length-1){S.ci++;S.geoF='all'}else{S.step='basket';window.__pathEnd=1}break;
   case'cmp':S.cmp=d.k;break;
   case'imp':S.ik='';S.im=0;S.step='imp';break;
   case'impk':S.ik=d.k;S.im=0;break;
   case'impm':S.im=+d.i;break;
   case'impok':{const q=impPlans().find(x=>x.k===S.ik);if(!q)break;const p=curP(),o={};for(const k of['alloc','pick','pid','optName','optKey','ckey','prof','st','outCat','camt','tamt','moved','calloc'])o[k]=S[k];S.undo=clone({...o,n:p?p.name:''});Object.assign(S,{alloc:{...q.a},calloc:{...q.a},pick:clone(q.p),pid:null,optName:q.n,optKey:q.prof+q.idx,ckey:q.prof+q.idx,prof:q.prof,st:q.st||'',outCat:null,camt:{},tamt:{},moved:'',ptouch:{},ik:'',step:'basket'});break}
   case'impun':if(S.undo){const{n,...o}=S.undo;Object.assign(S,o);S.undo=null}break;
-  case'example':{let ex=exampleP();if(S.alloc.actions>0&&!Object.keys(S.pick.actions||{}).length&&S.alloc.actions/Object.keys(ex.actions).length>8){S.alloc.etf+=S.alloc.actions;S.alloc.actions=0;ex=exampleP()}for(const x of active())if(!Object.keys(S.pick[x.k]||{}).length)S.pick[x.k]=ex[x.k];S.moved='';const m=active().findIndex(x=>sum(x.k)!==100);if(m<0)S.step='basket';else S.ci=m;break}
+  case'example':{let ex=exampleP();if(S.alloc.actions>0&&!Object.keys(S.pick.actions||{}).length&&S.alloc.actions/Object.keys(ex.actions).length>8){S.alloc.etf+=S.alloc.actions;S.alloc.actions=0;ex=exampleP()}for(const x of active())if(!Object.keys(S.pick[x.k]||{}).length)S.pick[x.k]=ex[x.k];S.moved='';const m=active().findIndex(x=>sum(x.k)!==100);if(m<0){S.step='basket';window.__pathEnd=1}else S.ci=m;break}
   case'edit':{S.step='cats';const m=active().findIndex(x=>sum(x.k)!==100);S.ci=m<0?0:m;break}
   case'reset':if(S.rst){const k=S.ok;S=fresh();S.ok=k;S.step='intro'}else S.rst=1;break;
   case'copy':{const r=analyse();const txt=['My theoretical portfolio · Super Investor','Portfolio: '+realClass().n+' · '+optLabel(),'',...active().flatMap(x=>[x.n+' : '+S.alloc[x.k]+'%',...Object.keys(S.pick[x.k]||{}).map(id=>'  - '+byId(id).n+' : '+S.pick[x.k][id]+'% of the category ('+fmt(S.alloc[x.k]*S.pick[x.k][id]/100)+' of the portfolio)')]),'',"Portfolio score : "+r.score+'/100',...(cuCalc().filled?['Safety cushion (outside the portfolio): '+cuCalc().m+' months of expenses'+(cuCalc().dep?' ≈ '+money(cuCalc().amount):'')]:[]),'Educational game, not investment advice.'].join('\n');
@@ -3993,14 +3993,14 @@ function act(a,d,pop){if(a!=='resetall'){S.rc=0;S.rdone=0}if(['gocat','cnext','b
   case'sugg':{const a=SUG[+d.i];if(!a)return;takeSugg(a,c.k);break}
   case'addRaw':{const v=d.v||'';if(!v)return;addCustom({n:v},c.k);S.addmsg='';break}
   case'cprev':if(S.ci>0){S.ci--;S.geoF='all'}else S.step='options';break;
-  case'cnext':S.moved='';if(S.ci<active().length-1){S.ci++;S.geoF='all'}else S.step='basket';break;
+  case'cnext':S.moved='';if(S.ci<active().length-1){S.ci++;S.geoF='all'}else{S.step='basket';window.__pathEnd=1}break;
   case'cmp':S.cmp=d.k;break;
   case'imp':S.ik='';S.im=0;S.step='imp';break;
   case'impk':S.ik=d.k;S.im=0;break;
   case'impm':S.im=+d.i;break;
   case'impok':{const q=impPlans().find(x=>x.k===S.ik);if(!q)break;const p=curP(),o={};for(const k of['alloc','pick','pid','optName','optKey','ckey','prof','st','outCat','camt','tamt','moved','calloc'])o[k]=S[k];S.undo=clone({...o,n:p?p.name:''});Object.assign(S,{alloc:{...q.a},calloc:{...q.a},pick:clone(q.p),pid:null,optName:q.n,optKey:q.prof+q.idx,ckey:q.prof+q.idx,prof:q.prof,st:q.st||'',outCat:null,camt:{},tamt:{},moved:'',ptouch:{},ik:'',step:'basket'});break}
   case'impun':if(S.undo){const{n,...o}=S.undo;Object.assign(S,o);S.undo=null}break;
-  case'example':{let ex=exampleP();if(S.alloc.actions>0&&!Object.keys(S.pick.actions||{}).length&&S.alloc.actions/Object.keys(ex.actions).length>8){S.alloc.etf+=S.alloc.actions;S.alloc.actions=0;ex=exampleP()}for(const x of active())if(!Object.keys(S.pick[x.k]||{}).length)S.pick[x.k]=ex[x.k];S.moved='';const m=active().findIndex(x=>sum(x.k)!==100);if(m<0)S.step='basket';else S.ci=m;break}
+  case'example':{let ex=exampleP();if(S.alloc.actions>0&&!Object.keys(S.pick.actions||{}).length&&S.alloc.actions/Object.keys(ex.actions).length>8){S.alloc.etf+=S.alloc.actions;S.alloc.actions=0;ex=exampleP()}for(const x of active())if(!Object.keys(S.pick[x.k]||{}).length)S.pick[x.k]=ex[x.k];S.moved='';const m=active().findIndex(x=>sum(x.k)!==100);if(m<0){S.step='basket';window.__pathEnd=1}else S.ci=m;break}
   case'edit':{S.step='cats';const m=active().findIndex(x=>sum(x.k)!==100);S.ci=m<0?0:m;break}
   case'reset':if(S.rst){const k=S.ok;S=fresh();S.ok=k;S.step='intro'}else S.rst=1;break;
   case'copy':{const r=analyse();const txt=['התיק התיאורטי שלי · Super Investor','תיק '+realClass().n+' · '+optLabel(),'',...active().flatMap(x=>[x.n+' : '+S.alloc[x.k]+'%',...Object.keys(S.pick[x.k]||{}).map(id=>'  - '+byId(id).n+' : '+S.pick[x.k][id]+'% מהקטגוריה ('+fmt(S.alloc[x.k]*S.pick[x.k][id]/100)+' מהתיק)')]),'',"ציון התיק : "+r.score+'/100',...(cuCalc().filled?['כרית ביטחון (מחוץ לתיק): '+cuCalc().m+' חודשי הוצאות'+(cuCalc().dep?' ≈ '+money(cuCalc().amount):'')]:[]),'משחק לימודי, לא ייעוץ השקעות.'].join('\n');
@@ -4104,11 +4104,13 @@ function show(i){if(open)return;open=true;const lg=window.__LANG||'fr',L=T[lg]||
    const body={_subject:'Avis '+NM[i]+' : '+String(sc).replace('.',',')+'/10'+(nm?' ('+nm+')':''),Nom:nm||'(non indiqué)',Étape:NM[i],Note:String(sc).replace('.',',')+'/10',Visuel:v[0]+'/5','Compréhension':v[1]+'/5','Utilité':v[2]+'/5',Message:msg||'(aucun message)',Langue:{fr:'français',en:'anglais',he:'hébreu'}[lg],_template:'table',_captcha:'false'};
    if(window.__sheetQ)window.__sheetQ({type:STG[i],langue:body.Langue,visuel:v[0],comprehension:v[1],utilite:v[2],note:sc,message:(nm?'Nom : '+nm+'\n':'')+msg});mark(STG[i]);setQ(queue().concat([body]));flush();open=false;D.close()}};
  D.showModal()}
-let prev={};
-window.__rh=function(step,mode,lt){const d=get();
+let prev={},pendMine=0;
+/* Les notes ne s'ouvrent qu'à la fin du parcours, jamais en naviguant dans un portefeuille déjà fait. */
+window.__rh=function(step,mode,lt){const d=get(),end=step==='basket'&&window.__pathEnd;if(step==='basket')window.__pathEnd=0;
  if(prev.step==='light'&&step!=='light'&&lt&&!d.lt)show(0);
- else if(step==='basket'&&mode!=='mine'&&!d.build)show(1);
- else if(prev.step==='basket'&&prev.mode==='mine'&&!(step==='basket'&&mode==='mine')&&!d.mine)show(2);
+ else if(end&&mode!=='mine'){if(!d.build)show(1)}
+ else if(end&&mode==='mine')pendMine=1;
+ else if(pendMine&&prev.step==='basket'&&prev.mode==='mine'&&!(step==='basket'&&mode==='mine')){pendMine=0;if(!d.mine)show(2)}
  prev={step,mode}};
 window.addEventListener('online',flush);setTimeout(flush,3000);
 })();
