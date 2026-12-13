@@ -761,14 +761,14 @@ const OPTS={
   {n:'Toutes saisons',d:"Uniquement des ETF larges côté actions, plus d'obligations et d'or et matières premières, pour mieux tenir dans tous les climats économiques.",a:{etf:45,actions:0,oblig:40,or:12,crypto:0,cash:3},sink:'or'},
   {n:'Haltère',d:'La stratégie « barbell » : un côté très sûr (obligations courtes, cash), un côté audacieux (plus d\'actions choisies par toi, un peu de crypto).',a:{etf:15,actions:35,oblig:30,or:8,crypto:2,cash:10},z:[", un peu de crypto", ""],sink:'actions'}],
  off:[
-  {n:'Modèle de référence',d:'Le « 80/20 » des grands gestionnaires : près de 80 % en actions, surtout via des ETF larges, puis obligations, or et 2 % de crypto.',a:{etf:55,actions:23,oblig:11,or:9,crypto:2,cash:0},z:["puis obligations, or et 2 % de crypto", "puis obligations et or"],sink:'etf'},
-  {n:'Cœur et satellites',d:'Un cœur en ETF monde, et autour des « satellites » : plus d\'actions de conviction choisies par toi et un peu plus de crypto. Les obligations et l\'or restent là pour amortir.',a:{etf:45,actions:30,oblig:12,or:8,crypto:5,cash:0},z:[" et un peu plus de crypto", ""],sink:'actions'},
-  {n:'Croissance et actifs réels',d:'Un peu moins d\'actions, plus d\'or et de matières premières et un peu de crypto, pour ne pas dépendre que de la bourse.',a:{etf:50,actions:20,oblig:13,or:12,crypto:5,cash:0},z:[" et un peu de crypto", ""],sink:'etf'}]};
+  {n:'Modèle de référence',d:'Inspiré du « 80/20 » des grands gestionnaires : environ 75 % en actions, surtout via des ETF larges, puis obligations, or et un peu de crypto.',a:{etf:55,actions:20,oblig:10,or:9,crypto:6,cash:0},pc:3,z:["puis obligations, or et un peu de crypto", "puis obligations et or"],sink:'etf'},
+  {n:'Cœur et satellites',d:'Un cœur en ETF monde, et autour des « satellites » : plus d\'actions de conviction choisies par toi, et un peu moins de crypto puisque le risque est déjà pris là. Les obligations et l\'or restent là pour amortir.',a:{etf:45,actions:30,oblig:12,or:8,crypto:5,cash:0},z:[", et un peu moins de crypto puisque le risque est déjà pris là", ""],sink:'actions'},
+  {n:'Croissance et actifs réels',d:'Un peu moins d\'actions, plus d\'or et de matières premières et un peu de crypto, pour ne pas dépendre que de la bourse.',a:{etf:50,actions:20,oblig:12,or:12,crypto:6,cash:0},pc:3,z:[" et un peu de crypto", ""],sink:'etf'}]};
 /* Bornes communes à toutes les options d'un profil : c'est ce qui garde les propositions cohérentes. */
 const BANDS={off70:"Actions 70 % max · obligations 10 à 30 % · or 8 à 12 % · crypto 2 % max",ultra:"Actions 10 % max · placements courts · disponible en quelques jours",def20:"Actions 20 % max · obligations 45 à 55 % · or 5 à 12 % · cash 10 à 25 %",mod40:'Actions 40 % max · obligations 35 à 55 % · or 5 à 12 % · sans crypto',def:'Actions 20 à 30 % · obligations 45 à 55 % · or 5 à 12 % · cash 10 à 20 %',mod:'Actions 45 à 60 % · obligations 30 à 40 % · or 5 à 12 % · crypto 2 % max',off:'Actions 70 à 80 % · obligations 10 à 15 % · or 8 à 12 % · crypto 5 % max'};
 function options(){
  const cry=ans('cry')||'oui';
- return OPTS[S.prof].map((p,i)=>{const o={...p.a};if(cry==='non'){o[p.sink]+=o.crypto;o.crypto=0}else if(cry==='peu'&&o.crypto>2){o[p.sink]+=o.crypto-2;o.crypto=2}
+ return OPTS[S.prof].map((p,i)=>{const o={...p.a};if(cry==='non'){o[p.sink]+=o.crypto;o.crypto=0}else if(cry==='peu'){const pc=p.pc||2;if(o.crypto>pc){o[p.sink]+=o.crypto-pc;o.crypto=pc}}
   const raw=S.prof==='ultra'?o:tilt(o),t=S.prof==='ultra'?o:capAlloc(raw),capped=raw.etf+raw.actions>t.etf+t.actions,diff=CATS.filter(c=>raw[c.k]!==o[c.k]).map(c=>c.n+' '+(raw[c.k]>o[c.k]?'+':'−')+Math.abs(raw[c.k]-o[c.k])).join(' · ');
   return{k:'ABC'[i],n:p.n,d:t.crypto||!p.z?p.d:p.d.replace(p.z[0],p.z[1]),a:t,st:p.st||'',diff,capped}});
 }
@@ -777,13 +777,13 @@ function options(){
 const TILT={ultra:{max:{or:0,crypto:0,oblig:100,cash:100},eqMin:0,obMin:0,step:{}},
  def:{max:{or:12,crypto:0,oblig:55,cash:20},eqMin:20,obMin:45,orMin:5,caMin:10,step:{}},
  mod:{max:{or:12,crypto:2,oblig:40,cash:15},eqMin:45,obMin:30,orMin:5,step:{crypto:2}},
- off:{max:{or:12,crypto:5,oblig:15,cash:10},eqMin:70,obMin:10,orMin:8,step:{crypto:3}}};
+ off:{max:{or:12,crypto:10,oblig:15,cash:10},eqMin:70,obMin:10,orMin:8,step:{crypto:3}}};
 const WANTS=[['crypto','Plus de crypto'],['or','Plus d\'or et matières premières'],['oblig','Plus d\'obligations'],['cash','Plus de cash'],['plusact','Plus d\'actions choisies'],['plusetf','Plus d\'ETF']];
 /* Cohérence entre une répartition et les réponses du questionnaire : on prévient, on n'interdit rien. */
-const LIM={ultra:{eq:[0,10],crypto:0,or:0,cash:100},def:{eq:[20,30],crypto:1,or:15,cash:25},mod:{eq:[45,60],crypto:2,or:15,cash:15},off:{eq:[70,80],crypto:5,or:15,cash:10}};
+const LIM={ultra:{eq:[0,10],crypto:0,or:0,cash:100},def:{eq:[20,30],crypto:1,or:15,cash:25},mod:{eq:[45,60],crypto:2,or:15,cash:15},off:{eq:[70,80],crypto:10,or:15,cash:10}};
 function coherence(a){if(S.mode==='mine'&&S.ans.cry==null)return [];const qp=S.ans&&S.ans.cry!=null?calcProf():S.prof,P=PROF[qp],ce=S.ans&&S.ans.cry!=null?capEq():100,L=ce===70?{...LIM.off,eq:[65,70],crypto:2}:ce===40?{...LIM.mod,eq:[35,40],crypto:2}:ce===20?{...LIM.def,eq:[15,20],cash:30}:LIM[qp],cry=ans('cry'),m=[],eq=a.etf+a.actions;
  if(cry==='non'&&a.crypto>0)m.push(`Tu as répondu « Non merci » à la crypto, mais ta répartition en contient ${a.crypto} %.`);
- else if(cry==='peu'&&a.crypto>2)m.push(`Tu as répondu vouloir « un tout petit peu » de crypto. ${a.crypto} %, c'est plus que ça : les pros parlent plutôt de 1 à 2 %.`);
+ else if(cry==='peu'&&a.crypto>3)m.push(`Tu as répondu vouloir « un tout petit peu » de crypto. ${a.crypto} %, c'est plus que ça : les pros parlent plutôt de 1 à 3 %.`);
  else if(a.crypto>L.crypto)m.push(`${a.crypto} % de crypto, ce n'est pas adapté au profil de tes réponses (${P.n}) : ${L.crypto} % maximum pour ce profil. La crypto peut perdre plus de la moitié de sa valeur en quelques mois.`);
  if(ce<100&&eq>ce)m.push(`${eq} % d'actions : c'est plus que la limite fixée par tes réponses (${ce} % maximum).`);
  else if(eq>L.eq[1]+5||eq<L.eq[0]-5){const near=Object.keys(LIM).map(k=>[k,Math.abs(eq-(LIM[k].eq[0]+LIM[k].eq[1])/2)]).sort((x,y)=>x[1]-y[1])[0][0];
@@ -809,7 +809,7 @@ function tilt(a){const T=TILT[S.prof],sel=S.tilt||[],o={...a};
  for(const c of sel){
   if(c==='plusact'||c==='plusetf'){const f=c==='plusact'?'etf':'actions',to=c==='plusact'?'actions':'etf',m=Math.min(10,o[f]);o[f]-=m;o[to]+=m;continue}
   if(c==='crypto'&&(noCrypto()||capOpt()===70&&o.crypto>=2))continue;
-  const cap=c==='crypto'&&ans('cry')==='peu'?Math.min(2,T.max.crypto):T.max[c];
+  const cap=c==='crypto'&&ans('cry')==='peu'?Math.min(3,T.max.crypto):T.max[c];
   let need=Math.min(o[c]+(T.step[c]||5),cap)-o[c];if(need<=0)continue;
   const room={eq:Math.max(0,o.etf+o.actions-T.eqMin)};
   if(c!=='oblig'&&!sel.includes('oblig'))room.oblig=Math.max(0,o.oblig-T.obMin);
@@ -1963,14 +1963,14 @@ const OPTS={
   {n:'All seasons',d:"Only broad ETFs on the stock side, more bonds, gold and commodities, to hold up in every economic climate.",a:{etf:45,actions:0,oblig:40,or:12,crypto:0,cash:3},sink:'or'},
   {n:'Barbell',d:'The “barbell” strategy: one very safe side (short bonds, cash), one bold side (more stocks you pick yourself, a little crypto).',a:{etf:15,actions:35,oblig:30,or:8,crypto:2,cash:10},z:[", a little crypto", ""],sink:'actions'}],
  off:[
-  {n:'Reference model',d:'The “80/20” of the big asset managers: nearly 80% stocks, mostly through broad ETFs, then bonds, gold and 2% crypto.',a:{etf:55,actions:23,oblig:11,or:9,crypto:2,cash:0},z:["then bonds, gold and 2% crypto", "then bonds and gold"],sink:'etf'},
-  {n:'Core & satellites',d:'A core of global ETFs, surrounded by “satellites”: more conviction stocks you pick yourself and a bit more crypto. Bonds and gold stay to cushion.',a:{etf:45,actions:30,oblig:12,or:8,crypto:5,cash:0},z:[" and a bit more crypto", ""],sink:'actions'},
-  {n:'Growth & real assets',d:'A bit fewer stocks, more gold and commodities and a little crypto, so as not to depend only on the stock market.',a:{etf:50,actions:20,oblig:13,or:12,crypto:5,cash:0},z:[" and a little crypto", ""],sink:'etf'}]};
+  {n:'Reference model',d:'Inspired by the “80/20” of the big asset managers: about 75% stocks, mostly through broad ETFs, then bonds, gold and a little crypto.',a:{etf:55,actions:20,oblig:10,or:9,crypto:6,cash:0},pc:3,z:["then bonds, gold and a little crypto", "then bonds and gold"],sink:'etf'},
+  {n:'Core & satellites',d:'A core of global ETFs, surrounded by “satellites”: more conviction stocks you pick yourself, and a bit less crypto since the risk is already taken there. Bonds and gold stay to cushion.',a:{etf:45,actions:30,oblig:12,or:8,crypto:5,cash:0},z:[", and a bit less crypto since the risk is already taken there", ""],sink:'actions'},
+  {n:'Growth & real assets',d:'A bit fewer stocks, more gold and commodities and a little crypto, so as not to depend only on the stock market.',a:{etf:50,actions:20,oblig:12,or:12,crypto:6,cash:0},pc:3,z:[" and a little crypto", ""],sink:'etf'}]};
 /* Bornes communes à toutes les options d'un profil : c'est ce qui garde les propositions cohérentes. */
 const BANDS={off70:"Stocks 70% max · bonds 10–30% · gold 8–12% · crypto 2% max",ultra:"Stocks 10% max · short-term investments · available within days",def20:"Stocks 20% max · bonds 45–55% · gold 5–12% · cash 10–25%",mod40:'Stocks 40% max · bonds 35–55% · gold 5–12% · no crypto',def:'Stocks 20–30% · bonds 45–55% · gold 5–12% · cash 10–20%',mod:'Stocks 45–60% · bonds 30–40% · gold 5–12% · crypto 2% max',off:'Stocks 70–80% · bonds 10–15% · gold 8–12% · crypto 5% max'};
 function options(){
  const cry=ans('cry')||'oui';
- return OPTS[S.prof].map((p,i)=>{const o={...p.a};if(cry==='non'){o[p.sink]+=o.crypto;o.crypto=0}else if(cry==='peu'&&o.crypto>2){o[p.sink]+=o.crypto-2;o.crypto=2}
+ return OPTS[S.prof].map((p,i)=>{const o={...p.a};if(cry==='non'){o[p.sink]+=o.crypto;o.crypto=0}else if(cry==='peu'){const pc=p.pc||2;if(o.crypto>pc){o[p.sink]+=o.crypto-pc;o.crypto=pc}}
   const raw=S.prof==='ultra'?o:tilt(o),t=S.prof==='ultra'?o:capAlloc(raw),capped=raw.etf+raw.actions>t.etf+t.actions,diff=CATS.filter(c=>raw[c.k]!==o[c.k]).map(c=>c.n+' '+(raw[c.k]>o[c.k]?'+':'−')+Math.abs(raw[c.k]-o[c.k])).join(' · ');
   return{k:'ABC'[i],n:p.n,d:t.crypto||!p.z?p.d:p.d.replace(p.z[0],p.z[1]),a:t,st:p.st||'',diff,capped}});
 }
@@ -1979,13 +1979,13 @@ function options(){
 const TILT={ultra:{max:{or:0,crypto:0,oblig:100,cash:100},eqMin:0,obMin:0,step:{}},
  def:{max:{or:12,crypto:0,oblig:55,cash:20},eqMin:20,obMin:45,orMin:5,caMin:10,step:{}},
  mod:{max:{or:12,crypto:2,oblig:40,cash:15},eqMin:45,obMin:30,orMin:5,step:{crypto:2}},
- off:{max:{or:12,crypto:5,oblig:15,cash:10},eqMin:70,obMin:10,orMin:8,step:{crypto:3}}};
+ off:{max:{or:12,crypto:10,oblig:15,cash:10},eqMin:70,obMin:10,orMin:8,step:{crypto:3}}};
 const WANTS=[['crypto','More crypto'],['or','More gold & commodities'],['oblig','More bonds'],['cash','More cash'],['plusact','More stocks I pick'],['plusetf','More ETFs']];
 /* Cohérence entre une répartition et les réponses du questionnaire : on prévient, on n'interdit rien. */
-const LIM={ultra:{eq:[0,10],crypto:0,or:0,cash:100},def:{eq:[20,30],crypto:1,or:15,cash:25},mod:{eq:[45,60],crypto:2,or:15,cash:15},off:{eq:[70,80],crypto:5,or:15,cash:10}};
+const LIM={ultra:{eq:[0,10],crypto:0,or:0,cash:100},def:{eq:[20,30],crypto:1,or:15,cash:25},mod:{eq:[45,60],crypto:2,or:15,cash:15},off:{eq:[70,80],crypto:10,or:15,cash:10}};
 function coherence(a){if(S.mode==='mine'&&S.ans.cry==null)return [];const qp=S.ans&&S.ans.cry!=null?calcProf():S.prof,P=PROF[qp],ce=S.ans&&S.ans.cry!=null?capEq():100,L=ce===70?{...LIM.off,eq:[65,70],crypto:2}:ce===40?{...LIM.mod,eq:[35,40],crypto:2}:ce===20?{...LIM.def,eq:[15,20],cash:30}:LIM[qp],cry=ans('cry'),m=[],eq=a.etf+a.actions;
  if(cry==='non'&&a.crypto>0)m.push(`You answered “No thanks” to crypto, but your allocation contains ${a.crypto}%.`);
- else if(cry==='peu'&&a.crypto>2)m.push(`You said you want “just a little” crypto. ${a.crypto}%, that’s more than that: professionals usually talk about 1 to 2%.`);
+ else if(cry==='peu'&&a.crypto>3)m.push(`You said you want “just a little” crypto. ${a.crypto}%, that’s more than that: professionals usually talk about 1 to 3%.`);
  else if(a.crypto>L.crypto)m.push(`${a.crypto}% crypto doesn’t fit the profile from your answers (${P.n}) : ${L.crypto}% maximum for this profile. Crypto can lose more than half its value in a few months.`);
  if(ce<100&&eq>ce)m.push(`${eq}% stocks is more than the limit set by your answers (${ce}% maximum).`);
  else if(eq>L.eq[1]+5||eq<L.eq[0]-5){const near=Object.keys(LIM).map(k=>[k,Math.abs(eq-(LIM[k].eq[0]+LIM[k].eq[1])/2)]).sort((x,y)=>x[1]-y[1])[0][0];
@@ -2011,7 +2011,7 @@ function tilt(a){const T=TILT[S.prof],sel=S.tilt||[],o={...a};
  for(const c of sel){
   if(c==='plusact'||c==='plusetf'){const f=c==='plusact'?'etf':'actions',to=c==='plusact'?'actions':'etf',m=Math.min(10,o[f]);o[f]-=m;o[to]+=m;continue}
   if(c==='crypto'&&(noCrypto()||capOpt()===70&&o.crypto>=2))continue;
-  const cap=c==='crypto'&&ans('cry')==='peu'?Math.min(2,T.max.crypto):T.max[c];
+  const cap=c==='crypto'&&ans('cry')==='peu'?Math.min(3,T.max.crypto):T.max[c];
   let need=Math.min(o[c]+(T.step[c]||5),cap)-o[c];if(need<=0)continue;
   const room={eq:Math.max(0,o.etf+o.actions-T.eqMin)};
   if(c!=='oblig'&&!sel.includes('oblig'))room.oblig=Math.max(0,o.oblig-T.obMin);
@@ -3165,14 +3165,14 @@ const OPTS={
   {n:'לכל העונות',d:"רק קרנות סל רחבות בצד המניות, יותר אג״ח, זהב וסחורות, כדי להחזיק מעמד בכל מצב כלכלי.",a:{etf:45,actions:0,oblig:40,or:12,crypto:0,cash:3},sink:'or'},
   {n:'משקולת',d:'אסטרטגיית ״המשקולת״: צד בטוח מאוד (אג״ח קצרות, מזומן) וצד נועז (יותר מניות שבחרת בעצמך, מעט קריפטו).',a:{etf:15,actions:35,oblig:30,or:8,crypto:2,cash:10},z:[", מעט קריפטו", ""],sink:'actions'}],
  off:[
-  {n:'מודל הייחוס',d:'ה־״80/20״ של מנהלי ההשקעות הגדולים: כמעט 80% מניות, בעיקר דרך קרנות סל רחבות, ואחר כך אג״ח, זהב ו־2% קריפטו.',a:{etf:55,actions:23,oblig:11,or:9,crypto:2,cash:0},z:["אג״ח, זהב ו־2% קריפטו", "אג״ח וזהב"],sink:'etf'},
-  {n:'ליבה ולוויינים',d:'ליבה של קרן סל עולמית, ומסביבה ״לוויינים״: יותר מניות נבחרות ומעט יותר קריפטו. האג״ח והזהב נשארים כדי לרכך.',a:{etf:45,actions:30,oblig:12,or:8,crypto:5,cash:0},z:[" ומעט יותר קריפטו", ""],sink:'actions'},
-  {n:'צמיחה ונכסים ריאליים',d:'קצת פחות מניות, יותר זהב וסחורות ומעט קריפטו, כדי לא להיות תלוי רק בבורסה.',a:{etf:50,actions:20,oblig:13,or:12,crypto:5,cash:0},z:[" ומעט קריפטו", ""],sink:'etf'}]};
+  {n:'מודל הייחוס',d:'בהשראת ה־״80/20״ של מנהלי ההשקעות הגדולים: בערך 75% מניות, בעיקר דרך קרנות סל רחבות, ואחר כך אג״ח, זהב וקצת קריפטו.',a:{etf:55,actions:20,oblig:10,or:9,crypto:6,cash:0},pc:3,z:["אג״ח, זהב וקצת קריפטו", "אג״ח וזהב"],sink:'etf'},
+  {n:'ליבה ולוויינים',d:'ליבה של קרן סל עולמית, ומסביבה ״לוויינים״: יותר מניות נבחרות, ומעט פחות קריפטו כי הסיכון כבר נלקח שם. האג״ח והזהב נשארים כדי לרכך.',a:{etf:45,actions:30,oblig:12,or:8,crypto:5,cash:0},z:[", ומעט פחות קריפטו כי הסיכון כבר נלקח שם", ""],sink:'actions'},
+  {n:'צמיחה ונכסים ריאליים',d:'קצת פחות מניות, יותר זהב וסחורות ומעט קריפטו, כדי לא להיות תלוי רק בבורסה.',a:{etf:50,actions:20,oblig:12,or:12,crypto:6,cash:0},pc:3,z:[" ומעט קריפטו", ""],sink:'etf'}]};
 /* Bornes communes à toutes les options d'un profil : c'est ce qui garde les propositions cohérentes. */
 const BANDS={off70:"מניות עד 70% · אג״ח 10%–30% · זהב 8%–12% · קריפטו עד 2%",ultra:"מניות עד 10% · השקעות קצרות · זמין תוך כמה ימים",def20:"מניות עד 20% · אג״ח 45%–55% · זהב 5%–12% · מזומן 10%–25%",mod40:'מניות עד 40% · אג״ח 35%–55% · זהב 5%–12% · בלי קריפטו',def:'מניות 20%–30% · אג״ח 45%–55% · זהב 5%–12% · מזומן 10%–20%',mod:'מניות 45%–60% · אג״ח 30%–40% · זהב 5%–12% · קריפטו עד 2%',off:'מניות 70%–80% · אג״ח 10%–15% · זהב 8%–12% · קריפטו עד 5%'};
 function options(){
  const cry=ans('cry')||'oui';
- return OPTS[S.prof].map((p,i)=>{const o={...p.a};if(cry==='non'){o[p.sink]+=o.crypto;o.crypto=0}else if(cry==='peu'&&o.crypto>2){o[p.sink]+=o.crypto-2;o.crypto=2}
+ return OPTS[S.prof].map((p,i)=>{const o={...p.a};if(cry==='non'){o[p.sink]+=o.crypto;o.crypto=0}else if(cry==='peu'){const pc=p.pc||2;if(o.crypto>pc){o[p.sink]+=o.crypto-pc;o.crypto=pc}}
   const raw=S.prof==='ultra'?o:tilt(o),t=S.prof==='ultra'?o:capAlloc(raw),capped=raw.etf+raw.actions>t.etf+t.actions,diff=CATS.filter(c=>raw[c.k]!==o[c.k]).map(c=>c.n+' '+(raw[c.k]>o[c.k]?'+':'−')+Math.abs(raw[c.k]-o[c.k])).join(' · ');
   return{k:'ABC'[i],n:p.n,d:t.crypto||!p.z?p.d:p.d.replace(p.z[0],p.z[1]),a:t,st:p.st||'',diff,capped}});
 }
@@ -3181,13 +3181,13 @@ function options(){
 const TILT={ultra:{max:{or:0,crypto:0,oblig:100,cash:100},eqMin:0,obMin:0,step:{}},
  def:{max:{or:12,crypto:0,oblig:55,cash:20},eqMin:20,obMin:45,orMin:5,caMin:10,step:{}},
  mod:{max:{or:12,crypto:2,oblig:40,cash:15},eqMin:45,obMin:30,orMin:5,step:{crypto:2}},
- off:{max:{or:12,crypto:5,oblig:15,cash:10},eqMin:70,obMin:10,orMin:8,step:{crypto:3}}};
+ off:{max:{or:12,crypto:10,oblig:15,cash:10},eqMin:70,obMin:10,orMin:8,step:{crypto:3}}};
 const WANTS=[['crypto','יותר קריפטו'],['or','יותר זהב וסחורות'],['oblig','יותר אג״ח'],['cash','יותר מזומן'],['plusact','יותר מניות שבחרתי'],['plusetf','יותר קרנות סל']];
 /* Cohérence entre une répartition et les réponses du questionnaire : on prévient, on n'interdit rien. */
-const LIM={ultra:{eq:[0,10],crypto:0,or:0,cash:100},def:{eq:[20,30],crypto:1,or:15,cash:25},mod:{eq:[45,60],crypto:2,or:15,cash:15},off:{eq:[70,80],crypto:5,or:15,cash:10}};
+const LIM={ultra:{eq:[0,10],crypto:0,or:0,cash:100},def:{eq:[20,30],crypto:1,or:15,cash:25},mod:{eq:[45,60],crypto:2,or:15,cash:15},off:{eq:[70,80],crypto:10,or:15,cash:10}};
 function coherence(a){if(S.mode==='mine'&&S.ans.cry==null)return [];const qp=S.ans&&S.ans.cry!=null?calcProf():S.prof,P=PROF[qp],ce=S.ans&&S.ans.cry!=null?capEq():100,L=ce===70?{...LIM.off,eq:[65,70],crypto:2}:ce===40?{...LIM.mod,eq:[35,40],crypto:2}:ce===20?{...LIM.def,eq:[15,20],cash:30}:LIM[qp],cry=ans('cry'),m=[],eq=a.etf+a.actions;
  if(cry==='non'&&a.crypto>0)m.push(`ענית ״לא תודה״ לקריפטו, אבל בחלוקה שלך יש ${a.crypto}%.`);
- else if(cry==='peu'&&a.crypto>2)m.push(`התשובה שלך הייתה ״רק קצת״ קריפטו. ${a.crypto}%, זה יותר מזה: אנשי המקצוע מדברים בדרך כלל על 1%–2%.`);
+ else if(cry==='peu'&&a.crypto>3)m.push(`התשובה שלך הייתה ״רק קצת״ קריפטו. ${a.crypto}%, זה יותר מזה: אנשי המקצוע מדברים בדרך כלל על 1%–3%.`);
  else if(a.crypto>L.crypto)m.push(`${a.crypto}% קריפטו, זה לא מתאים לפרופיל שעולה מהתשובות שלך (${P.n}) : ${L.crypto}% לכל היותר. קריפטו יכול לאבד יותר ממחצית מערכו בתוך כמה חודשים.`);
  if(ce<100&&eq>ce)m.push(`${eq}% מניות: זה יותר מהגבול שנקבע לפי התשובות שלך (עד ${ce}%).`);
  else if(eq>L.eq[1]+5||eq<L.eq[0]-5){const near=Object.keys(LIM).map(k=>[k,Math.abs(eq-(LIM[k].eq[0]+LIM[k].eq[1])/2)]).sort((x,y)=>x[1]-y[1])[0][0];
@@ -3213,7 +3213,7 @@ function tilt(a){const T=TILT[S.prof],sel=S.tilt||[],o={...a};
  for(const c of sel){
   if(c==='plusact'||c==='plusetf'){const f=c==='plusact'?'etf':'actions',to=c==='plusact'?'actions':'etf',m=Math.min(10,o[f]);o[f]-=m;o[to]+=m;continue}
   if(c==='crypto'&&(noCrypto()||capOpt()===70&&o.crypto>=2))continue;
-  const cap=c==='crypto'&&ans('cry')==='peu'?Math.min(2,T.max.crypto):T.max[c];
+  const cap=c==='crypto'&&ans('cry')==='peu'?Math.min(3,T.max.crypto):T.max[c];
   let need=Math.min(o[c]+(T.step[c]||5),cap)-o[c];if(need<=0)continue;
   const room={eq:Math.max(0,o.etf+o.actions-T.eqMin)};
   if(c!=='oblig'&&!sel.includes('oblig'))room.oblig=Math.max(0,o.oblig-T.obMin);
