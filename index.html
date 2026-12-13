@@ -4153,15 +4153,18 @@ function show(i){if(open)return;open=true;const lg=window.__LANG||'fr',L=T[lg]||
    const body={_subject:'Avis '+NM[i]+' : '+String(sc).replace('.',',')+'/10'+(nm?' ('+nm+')':''),Nom:nm||'(non indiqué)',Étape:NM[i],Note:String(sc).replace('.',',')+'/10',Visuel:v[0]+'/5','Compréhension':v[1]+'/5','Utilité':v[2]+'/5',Message:msg||'(aucun message)',Langue:{fr:'français',en:'anglais',he:'hébreu'}[lg],_template:'table',_captcha:'false'};
    if(window.__sheetQ)window.__sheetQ({type:STG[i],langue:body.Langue,visuel:v[0],comprehension:v[1],utilite:v[2],note:sc,message:(nm?'Nom : '+nm+'\n':'')+msg});mark(STG[i]);setQ(queue().concat([body]));flush();open=false;D.close()}};
  D.showModal()}
-let prev={},pendMine=0;
+let prev={},pendMine=0,pendB=0;
 /* Les notes ne s'ouvrent qu'à la fin du parcours, jamais en naviguant dans un portefeuille déjà fait. */
 let pkey='';
 window.__rh=function(step,mode,lt,key){if(key&&pkey&&key!==pkey)window.scrollTo(0,0);if(key)pkey=key;const d=get(),end=step==='basket'&&window.__pathEnd;if(step==='basket')window.__pathEnd=0;
  if(prev.step==='light'&&step!=='light'&&lt&&!d.lt)show(0);
- else if(end&&mode!=='mine'){if(!d.build)show(1)}
+ else if(end&&mode!=='mine'){if(!d.build)pendB=1}
  else if(end&&mode==='mine')pendMine=1;
  else if(pendMine&&prev.step==='basket'&&prev.mode==='mine'&&!(step==='basket'&&mode==='mine')){pendMine=0;if(!d.mine)show(2)}
+ else if(pendB&&prev.step==='basket'&&step!=='basket'){pendB=0;if(!get().build)show(1)}
  prev={step,mode}};
+/* Enregistrer le portefeuille compte aussi comme « j'ai fini » : la note vient après. */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act=psave]');if(!b||!(pendB||pendMine))return;setTimeout(()=>{const d=get();if(pendB){pendB=0;if(!d.build)show(1)}else if(pendMine){pendMine=0;if(!d.mine)show(2)}},700)});
 window.addEventListener('online',flush);setTimeout(flush,3000);
 })();
 </script>
