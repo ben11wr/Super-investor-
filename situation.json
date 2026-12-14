@@ -1,19 +1,19 @@
 {
- "d": "2026-12-07",
+ "d": "2026-12-14",
  "fr": [
   "Situation actuelle",
-  "Ce n'est pas un krach général, mais une correction : la bourse américaine a perdu jusqu'à 12 % environ depuis son sommet, et la tech plus de 20 %. L'or a perdu un tiers et le Bitcoin environ la moitié depuis janvier.",
-  "En cause : inflation, taux élevés, doutes sur l'IA et tensions au détroit d'Ormuz."
+  "La bourse américaine est environ 10 % sous son sommet d'octobre : c'est à la limite d'une correction, pas un krach. La tech a baissé de plus de 20 %. Depuis janvier, l'or a perdu un tiers et le Bitcoin environ la moitié.",
+  "En cause : inflation, nouvelle hausse des taux aux États-Unis, doutes sur l'IA et tensions au détroit d'Ormuz."
  ],
  "en": [
   "Current situation",
-  "This is not a general crash but a correction: US stocks fell by up to about 12% from their peak, and tech by more than 20%. Gold lost a third and Bitcoin about half since January.",
-  "The causes: inflation, high rates, doubts about AI and tensions in the Strait of Hormuz."
+  "US stocks are about 10% below their October peak: on the edge of a correction, not a crash. Tech has fallen more than 20%. Since January, gold has lost a third and Bitcoin about half.",
+  "The causes: inflation, another US rate hike, doubts about AI and tensions in the Strait of Hormuz."
  ],
  "he": [
   "המצב הנוכחי",
-  "זו לא קריסה כללית אלא תיקון: הבורסה האמריקאית ירדה עד כ־12% מהשיא, והטכנולוגיה ביותר מ־20%. מאז ינואר הזהב איבד שליש והביטקוין בערך חצי.",
-  "הסיבות: אינפלציה, ריבית גבוהה, ספקות לגבי הבינה המלאכותית ומתיחות במצר הורמוז."
+  "הבורסה האמריקאית נמצאת כ־10% מתחת לשיא של אוקטובר: על סף תיקון, לא קריסה. הטכנולוגיה ירדה ביותר מ־20%. מאז ינואר הזהב איבד שליש והביטקוין בערך חצי.",
+  "הסיבות: אינפלציה, העלאת ריבית נוספת בארצות הברית, ספקות לגבי הבינה המלאכותית ומתיחות במצר הורמוז."
  ],
  "sec": {
   "Tech": 22,
@@ -49,7 +49,7 @@
   "BTC": 50,
   "crypto": 60,
   "GLD": 33,
-  "OIL": 20,
+  "OIL": 25,
   "CMD": 5,
   "or": 20
  },
