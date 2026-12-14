@@ -1456,7 +1456,7 @@ const noSel=f=>{const a=document.activeElement;if(a&&a.tagName==='SELECT'){let d
 function reRender(){save();if(document.querySelector('#app [data-act=tocu],main [data-act=tocu]')&&$('#amtcur'))return;setTimeout(()=>noSel(()=>{const hd=document.querySelector('header');if(hd)document.documentElement.style.setProperty('--hdh',(getComputedStyle(hd).position==='static'?0:hd.offsetHeight+(parseFloat(getComputedStyle(hd).top)||0))+'px');const f=document.activeElement&&document.activeElement.id;render();const e=f&&document.getElementById(f);if(e&&e.tagName!=='SELECT')e.focus({preventScroll:true})}),0)}
 function amtChange(t){const k=t.dataset.ch,v=Math.min(1e12,Math.max(0,+t.value||0)),id=t.dataset.id;
  if(k==='amt'){S.amt=S.amt0=v;S.camt={};S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0]}
- else if(k==='amtcur'){S.cu=S.cu||{};S.cu.money=t.value;t.blur()}
+ else if(k==='amtcur'){S.cu=S.cu||{};const o=S.cu.money||CU_MONEY[0],to=t.value;if(o!==to){const f=x=>x>0?Math.round(toC(+x,o,to)):x,g=m=>{if(m)for(const j in m)m[j]=m[j]&&typeof m[j]==='object'?g(m[j]):f(m[j]);return m};S.amt=f(S.amt);S.amt0=f(S.amt0);g(S.camt);g(S.tamt);const cs=Object.values(S.camt||{}).reduce((a,b)=>a+(+b||0),0);if(cs>0)S.amt=cs}if(t.closest('details'))S.mopen=1;S.cu.money=to;t.blur()}
  else if(k==='camt'){S.camt=S.camt||{};S.camt[id]=v;S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0];const o=Object.fromEntries(CATS.map(c=>[c.k,S.camt[c.k]||0])),r=toPct(o);if(r){S.amt=Object.values(o).reduce((x,y)=>x+y,0);S.calloc=r;S.ctouch=[]}else if(S.amt0>0)S.amt=S.amt0}
  else if(k==='tamt'){const c=active()[S.ci];S.tamt=S.tamt||{};const m=S.tamt[c.k]=S.tamt[c.k]||{};m[id]=v;const ids=Object.keys(S.pick[c.k]||{});if(ids.length&&ids.every(i=>m[i]>0)){const r=toPct(Object.fromEntries(ids.map(i=>[i,m[i]])));if(r){S.pick[c.k]=r;S.ptouch[c.k]=[]}}}
  reRender()}
@@ -1855,7 +1855,7 @@ document.addEventListener('input',e=>{const t=e.target,k=t.dataset.in;if(!k)retu
  else if(k==='pr'){const c=active()[S.ci];if(S.tamt)delete S.tamt[c.k];setVal(S.pick[c.k],t.dataset.id,t.value,ptT(c.k));updSel(t)}
  else if(k==='pinc'){S.pinc=t.checked}
  else if(k==='othq'){suggest(t.value);return}
- else if(k==='cudep'||k==='cumoney'){S.cu=S.cu||{money:'€'};if(k==='cudep'){S.cu.deps=S.cu.deps||{};S.cu.deps[t.dataset.k]=t.value}else{S.cu.money=t.value;if(S.cu.mon)S.cu.mon=t.value}const r=$('#cures');if(r)r.innerHTML=cuResult();const tt=$('#cutot');if(tt)tt.innerHTML=`<span>Total par mois</span><span>${money(cuDep())}</span>`}
+ else if(k==='cumoney'&&t.id==='amtcur'){}else if(k==='cudep'||k==='cumoney'){S.cu=S.cu||{money:'€'};if(k==='cudep'){S.cu.deps=S.cu.deps||{};S.cu.deps[t.dataset.k]=t.value}else{S.cu.money=t.value;if(S.cu.mon)S.cu.mon=t.value}const r=$('#cures');if(r)r.innerHTML=cuResult();const tt=$('#cutot');if(tt)tt.innerHTML=`<span>Total par mois</span><span>${money(cuDep())}</span>`}
  else if(k==='cal'){if(amtBad()){S.amt=S.amt0;S.camt={};reRender()}S.camt={};setVal(S.calloc,t.dataset.k,t.value,S.ctouch);const tt=CATS.reduce((s,x)=>s+S.calloc[x.k],0);
   for(const x of CATS){const r=$('#r-'+x.k);if(r&&r!==t)r.value=S.calloc[x.k];$('#cv-'+x.k).innerHTML=S.calloc[x.k]+' %'+mon(S.calloc[x.k])}
   $('#cbar').innerHTML=bar(S.calloc,2);const ct=$('#ctot');ct.className='tot '+(tt===100?'good':'bad');ct.innerHTML=`<span>Total</span><span>${tt} %</span>`;$('#cok').disabled=tt!==100;$('#cwarn').innerHTML=cohHTML(S.calloc);$('#cmove').innerHTML=moveHTML(S.calloc)}
@@ -2744,7 +2744,7 @@ const noSel=f=>{const a=document.activeElement;if(a&&a.tagName==='SELECT'){let d
 function reRender(){save();if(document.querySelector('#app [data-act=tocu],main [data-act=tocu]')&&$('#amtcur'))return;setTimeout(()=>noSel(()=>{const hd=document.querySelector('header');if(hd)document.documentElement.style.setProperty('--hdh',(getComputedStyle(hd).position==='static'?0:hd.offsetHeight+(parseFloat(getComputedStyle(hd).top)||0))+'px');const f=document.activeElement&&document.activeElement.id;render();const e=f&&document.getElementById(f);if(e&&e.tagName!=='SELECT')e.focus({preventScroll:true})}),0)}
 function amtChange(t){const k=t.dataset.ch,v=Math.min(1e12,Math.max(0,+t.value||0)),id=t.dataset.id;
  if(k==='amt'){S.amt=S.amt0=v;S.camt={};S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0]}
- else if(k==='amtcur'){S.cu=S.cu||{};S.cu.money=t.value;t.blur()}
+ else if(k==='amtcur'){S.cu=S.cu||{};const o=S.cu.money||CU_MONEY[0],to=t.value;if(o!==to){const f=x=>x>0?Math.round(toC(+x,o,to)):x,g=m=>{if(m)for(const j in m)m[j]=m[j]&&typeof m[j]==='object'?g(m[j]):f(m[j]);return m};S.amt=f(S.amt);S.amt0=f(S.amt0);g(S.camt);g(S.tamt);const cs=Object.values(S.camt||{}).reduce((a,b)=>a+(+b||0),0);if(cs>0)S.amt=cs}if(t.closest('details'))S.mopen=1;S.cu.money=to;t.blur()}
  else if(k==='camt'){S.camt=S.camt||{};S.camt[id]=v;S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0];const o=Object.fromEntries(CATS.map(c=>[c.k,S.camt[c.k]||0])),r=toPct(o);if(r){S.amt=Object.values(o).reduce((x,y)=>x+y,0);S.calloc=r;S.ctouch=[]}else if(S.amt0>0)S.amt=S.amt0}
  else if(k==='tamt'){const c=active()[S.ci];S.tamt=S.tamt||{};const m=S.tamt[c.k]=S.tamt[c.k]||{};m[id]=v;const ids=Object.keys(S.pick[c.k]||{});if(ids.length&&ids.every(i=>m[i]>0)){const r=toPct(Object.fromEntries(ids.map(i=>[i,m[i]])));if(r){S.pick[c.k]=r;S.ptouch[c.k]=[]}}}
  reRender()}
@@ -3143,7 +3143,7 @@ document.addEventListener('input',e=>{const t=e.target,k=t.dataset.in;if(!k)retu
  else if(k==='pr'){const c=active()[S.ci];if(S.tamt)delete S.tamt[c.k];setVal(S.pick[c.k],t.dataset.id,t.value,ptT(c.k));updSel(t)}
  else if(k==='pinc'){S.pinc=t.checked}
  else if(k==='othq'){suggest(t.value);return}
- else if(k==='cudep'||k==='cumoney'){S.cu=S.cu||{money:'$'};if(k==='cudep'){S.cu.deps=S.cu.deps||{};S.cu.deps[t.dataset.k]=t.value}else{S.cu.money=t.value;if(S.cu.mon)S.cu.mon=t.value}const r=$('#cures');if(r)r.innerHTML=cuResult();const tt=$('#cutot');if(tt)tt.innerHTML=`<span>Total per month</span><span>${money(cuDep())}</span>`}
+ else if(k==='cumoney'&&t.id==='amtcur'){}else if(k==='cudep'||k==='cumoney'){S.cu=S.cu||{money:'$'};if(k==='cudep'){S.cu.deps=S.cu.deps||{};S.cu.deps[t.dataset.k]=t.value}else{S.cu.money=t.value;if(S.cu.mon)S.cu.mon=t.value}const r=$('#cures');if(r)r.innerHTML=cuResult();const tt=$('#cutot');if(tt)tt.innerHTML=`<span>Total per month</span><span>${money(cuDep())}</span>`}
  else if(k==='cal'){if(amtBad()){S.amt=S.amt0;S.camt={};reRender()}S.camt={};setVal(S.calloc,t.dataset.k,t.value,S.ctouch);const tt=CATS.reduce((s,x)=>s+S.calloc[x.k],0);
   for(const x of CATS){const r=$('#r-'+x.k);if(r&&r!==t)r.value=S.calloc[x.k];$('#cv-'+x.k).innerHTML=S.calloc[x.k]+'%'+mon(S.calloc[x.k])}
   $('#cbar').innerHTML=bar(S.calloc,2);const ct=$('#ctot');ct.className='tot '+(tt===100?'good':'bad');ct.innerHTML=`<span>Total</span><span>${tt}%</span>`;$('#cok').disabled=tt!==100;$('#cwarn').innerHTML=cohHTML(S.calloc);$('#cmove').innerHTML=moveHTML(S.calloc)}
@@ -4032,7 +4032,7 @@ const noSel=f=>{const a=document.activeElement;if(a&&a.tagName==='SELECT'){let d
 function reRender(){save();if(document.querySelector('#app [data-act=tocu],main [data-act=tocu]')&&$('#amtcur'))return;setTimeout(()=>noSel(()=>{const hd=document.querySelector('header');if(hd)document.documentElement.style.setProperty('--hdh',(getComputedStyle(hd).position==='static'?0:hd.offsetHeight+(parseFloat(getComputedStyle(hd).top)||0))+'px');const f=document.activeElement&&document.activeElement.id;render();const e=f&&document.getElementById(f);if(e&&e.tagName!=='SELECT')e.focus({preventScroll:true})}),0)}
 function amtChange(t){const k=t.dataset.ch,v=Math.min(1e12,Math.max(0,+t.value||0)),id=t.dataset.id;
  if(k==='amt'){S.amt=S.amt0=v;S.camt={};S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0]}
- else if(k==='amtcur'){S.cu=S.cu||{};S.cu.money=t.value;t.blur()}
+ else if(k==='amtcur'){S.cu=S.cu||{};const o=S.cu.money||CU_MONEY[0],to=t.value;if(o!==to){const f=x=>x>0?Math.round(toC(+x,o,to)):x,g=m=>{if(m)for(const j in m)m[j]=m[j]&&typeof m[j]==='object'?g(m[j]):f(m[j]);return m};S.amt=f(S.amt);S.amt0=f(S.amt0);g(S.camt);g(S.tamt);const cs=Object.values(S.camt||{}).reduce((a,b)=>a+(+b||0),0);if(cs>0)S.amt=cs}if(t.closest('details'))S.mopen=1;S.cu.money=to;t.blur()}
  else if(k==='camt'){S.camt=S.camt||{};S.camt[id]=v;S.cu=S.cu||{};S.cu.money=S.cu.money||CU_MONEY[0];const o=Object.fromEntries(CATS.map(c=>[c.k,S.camt[c.k]||0])),r=toPct(o);if(r){S.amt=Object.values(o).reduce((x,y)=>x+y,0);S.calloc=r;S.ctouch=[]}else if(S.amt0>0)S.amt=S.amt0}
  else if(k==='tamt'){const c=active()[S.ci];S.tamt=S.tamt||{};const m=S.tamt[c.k]=S.tamt[c.k]||{};m[id]=v;const ids=Object.keys(S.pick[c.k]||{});if(ids.length&&ids.every(i=>m[i]>0)){const r=toPct(Object.fromEntries(ids.map(i=>[i,m[i]])));if(r){S.pick[c.k]=r;S.ptouch[c.k]=[]}}}
  reRender()}
@@ -4431,7 +4431,7 @@ document.addEventListener('input',e=>{const t=e.target,k=t.dataset.in;if(!k)retu
  else if(k==='pr'){const c=active()[S.ci];if(S.tamt)delete S.tamt[c.k];setVal(S.pick[c.k],t.dataset.id,t.value,ptT(c.k));updSel(t)}
  else if(k==='pinc'){S.pinc=t.checked}
  else if(k==='othq'){suggest(t.value);return}
- else if(k==='cudep'||k==='cumoney'){S.cu=S.cu||{money:'₪'};if(k==='cudep'){S.cu.deps=S.cu.deps||{};S.cu.deps[t.dataset.k]=t.value}else{S.cu.money=t.value;if(S.cu.mon)S.cu.mon=t.value}const r=$('#cures');if(r)r.innerHTML=cuResult();const tt=$('#cutot');if(tt)tt.innerHTML=`<span>סך הכול בחודש</span><span>${money(cuDep())}</span>`}
+ else if(k==='cumoney'&&t.id==='amtcur'){}else if(k==='cudep'||k==='cumoney'){S.cu=S.cu||{money:'₪'};if(k==='cudep'){S.cu.deps=S.cu.deps||{};S.cu.deps[t.dataset.k]=t.value}else{S.cu.money=t.value;if(S.cu.mon)S.cu.mon=t.value}const r=$('#cures');if(r)r.innerHTML=cuResult();const tt=$('#cutot');if(tt)tt.innerHTML=`<span>סך הכול בחודש</span><span>${money(cuDep())}</span>`}
  else if(k==='cal'){if(amtBad()){S.amt=S.amt0;S.camt={};reRender()}S.camt={};setVal(S.calloc,t.dataset.k,t.value,S.ctouch);const tt=CATS.reduce((s,x)=>s+S.calloc[x.k],0);
   for(const x of CATS){const r=$('#r-'+x.k);if(r&&r!==t)r.value=S.calloc[x.k];$('#cv-'+x.k).innerHTML=S.calloc[x.k]+'%'+mon(S.calloc[x.k])}
   $('#cbar').innerHTML=bar(S.calloc,2);const ct=$('#ctot');ct.className='tot '+(tt===100?'good':'bad');ct.innerHTML=`<span>סך הכול</span><span>${tt}%</span>`;$('#cok').disabled=tt!==100;$('#cwarn').innerHTML=cohHTML(S.calloc);$('#cmove').innerHTML=moveHTML(S.calloc)}
