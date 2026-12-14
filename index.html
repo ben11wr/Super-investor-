@@ -950,7 +950,8 @@ function spread(P,keys,amt,dir){if(amt<=0||!keys.length)return amt;const tot=key
   const ord=keys.map((k,i)=>[k,raw[i]-fl[i]]).sort((a,b)=>b[1]-a[1]);while(r>0){let moved=0;for(const[k]of ord){if(!r)break;if(P[k]>0){P[k]--;r--;moved=1}}if(!moved)break}return r}
  const w=tot?keys.map(k=>P[k]/tot):keys.map(()=>1/keys.length),raw=w.map(x=>x*amt),fl=raw.map(Math.floor);let r=amt-fl.reduce((a,b)=>a+b,0);keys.forEach((k,i)=>P[k]+=fl[i]);
  for(const[k]of keys.map((k,i)=>[k,raw[i]-fl[i]]).sort((a,b)=>b[1]-a[1])){if(!r)break;P[k]++;r--}return 0}
-function fill100(P,fixed,T){const need=100-Object.values(P).reduce((a,b)=>a+b,0),others=Object.keys(P).filter(k=>k!==fixed);
+function fill100(P,fixed,T){{/* Les lignes que tu n'as pas touchées restent égales entre elles. */const free=Object.keys(P).filter(k=>k!==fixed&&!T.includes(k));if(free.length){const kept=Object.keys(P).filter(k=>!free.includes(k)).reduce((s,k)=>s+(+P[k]||0),0),rest=100-kept;if(rest>=0){const b=Math.floor(rest/free.length);free.forEach((k,i)=>P[k]=b+(i<rest-b*free.length?1:0));return}}}
+ const need=100-Object.values(P).reduce((a,b)=>a+b,0),others=Object.keys(P).filter(k=>k!==fixed);
  const tiers=[others.filter(k=>!T.includes(k)),...T.filter(k=>k!==fixed&&others.includes(k)).map(k=>[k])].filter(t=>t.length);
  if(need<0){let amt=-need;for(const t of tiers){amt=spread(P,t,amt,-1);if(!amt)break}}
  else if(need>0){if(tiers.length)spread(P,tiers[0],need,1);else if(fixed!=null&&fixed in P)P[fixed]+=need}}
@@ -958,7 +959,7 @@ function setVal(P,key,v,T){P[key]=Math.max(0,Math.min(100,Math.round(+v||0)));fi
 const ptT=cat=>S.ptouch[cat]=S.ptouch[cat]||[];
 /* Tant que tu n'as modifié aucune ligne à la main, tout est recalculé : parts égales (ou le mode choisi). */
 const rebal=cat=>{const m=(S.wm||{})[cat];if(m&&m!=='eq'&&typeof weigh==='function')weigh(cat,m);else split(cat)};
-function addPick(cat,id){const P=S.pick[cat]=S.pick[cat]||{};P[id]=0;const n=Object.keys(P).length;if(n===1)P[id]=100;else if(!ptT(cat).length)rebal(cat);else{P[id]=Math.round(100/n);fill100(P,id,ptT(cat))}}
+function addPick(cat,id){const P=S.pick[cat]=S.pick[cat]||{};P[id]=0;const n=Object.keys(P).length;if(n===1)P[id]=100;else if(!ptT(cat).length)rebal(cat);else fill100(P,null,ptT(cat))}
 function rmPick(cat,id){const P=S.pick[cat],T=ptT(cat);delete P[id];const i=T.indexOf(id);if(i>=0)T.splice(i,1);if(Object.keys(P).length){if(!T.length)rebal(cat);else fill100(P,null,T)}}
 function stepsBar(){if(['intro','agenda','ports','light','learn'].includes(S.step)){$('#steps').innerHTML='';return}const L=S.mode==='mine'&&S.step!=='intro'?[['Coussin',['amount','cushion']],['Profil',['quiz','profile']],['Répartition',['custom']],['Titres',['cats']],['Analyse',['basket','imp']]]:[['Coussin',['amount','cushion']],['Profil',['quiz','profile']],['Répartition',['options','custom']],['Choix',['cats']],["Analyse",['basket','imp']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<button type="button" data-act="tab" data-i="${i}" ${i===cur?'class="on" aria-current="step"':tabOk(i)?'':'disabled'}>${l[0]}</button>`).join('')}
 /* Onglets du haut : on peut aller à toute étape déjà accessible. */
@@ -2236,7 +2237,8 @@ function spread(P,keys,amt,dir){if(amt<=0||!keys.length)return amt;const tot=key
   const ord=keys.map((k,i)=>[k,raw[i]-fl[i]]).sort((a,b)=>b[1]-a[1]);while(r>0){let moved=0;for(const[k]of ord){if(!r)break;if(P[k]>0){P[k]--;r--;moved=1}}if(!moved)break}return r}
  const w=tot?keys.map(k=>P[k]/tot):keys.map(()=>1/keys.length),raw=w.map(x=>x*amt),fl=raw.map(Math.floor);let r=amt-fl.reduce((a,b)=>a+b,0);keys.forEach((k,i)=>P[k]+=fl[i]);
  for(const[k]of keys.map((k,i)=>[k,raw[i]-fl[i]]).sort((a,b)=>b[1]-a[1])){if(!r)break;P[k]++;r--}return 0}
-function fill100(P,fixed,T){const need=100-Object.values(P).reduce((a,b)=>a+b,0),others=Object.keys(P).filter(k=>k!==fixed);
+function fill100(P,fixed,T){{/* Les lignes que tu n'as pas touchées restent égales entre elles. */const free=Object.keys(P).filter(k=>k!==fixed&&!T.includes(k));if(free.length){const kept=Object.keys(P).filter(k=>!free.includes(k)).reduce((s,k)=>s+(+P[k]||0),0),rest=100-kept;if(rest>=0){const b=Math.floor(rest/free.length);free.forEach((k,i)=>P[k]=b+(i<rest-b*free.length?1:0));return}}}
+ const need=100-Object.values(P).reduce((a,b)=>a+b,0),others=Object.keys(P).filter(k=>k!==fixed);
  const tiers=[others.filter(k=>!T.includes(k)),...T.filter(k=>k!==fixed&&others.includes(k)).map(k=>[k])].filter(t=>t.length);
  if(need<0){let amt=-need;for(const t of tiers){amt=spread(P,t,amt,-1);if(!amt)break}}
  else if(need>0){if(tiers.length)spread(P,tiers[0],need,1);else if(fixed!=null&&fixed in P)P[fixed]+=need}}
@@ -2244,7 +2246,7 @@ function setVal(P,key,v,T){P[key]=Math.max(0,Math.min(100,Math.round(+v||0)));fi
 const ptT=cat=>S.ptouch[cat]=S.ptouch[cat]||[];
 /* Tant que tu n'as modifié aucune ligne à la main, tout est recalculé : parts égales (ou le mode choisi). */
 const rebal=cat=>{const m=(S.wm||{})[cat];if(m&&m!=='eq'&&typeof weigh==='function')weigh(cat,m);else split(cat)};
-function addPick(cat,id){const P=S.pick[cat]=S.pick[cat]||{};P[id]=0;const n=Object.keys(P).length;if(n===1)P[id]=100;else if(!ptT(cat).length)rebal(cat);else{P[id]=Math.round(100/n);fill100(P,id,ptT(cat))}}
+function addPick(cat,id){const P=S.pick[cat]=S.pick[cat]||{};P[id]=0;const n=Object.keys(P).length;if(n===1)P[id]=100;else if(!ptT(cat).length)rebal(cat);else fill100(P,null,ptT(cat))}
 function rmPick(cat,id){const P=S.pick[cat],T=ptT(cat);delete P[id];const i=T.indexOf(id);if(i>=0)T.splice(i,1);if(Object.keys(P).length){if(!T.length)rebal(cat);else fill100(P,null,T)}}
 function stepsBar(){if(['intro','agenda','ports','light','learn'].includes(S.step)){$('#steps').innerHTML='';return}const L=S.mode==='mine'&&S.step!=='intro'?[['Cushion',['amount','cushion']],['Profile',['quiz','profile']],['Allocation',['custom']],['Holdings',['cats']],['Analysis',['basket','imp']]]:[['Cushion',['amount','cushion']],['Profile',['quiz','profile']],['Allocation',['options','custom']],['Choice',['cats']],["Analysis",['basket','imp']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<button type="button" data-act="tab" data-i="${i}" ${i===cur?'class="on" aria-current="step"':tabOk(i)?'':'disabled'}>${l[0]}</button>`).join('')}
 /* Onglets du haut : on peut aller à toute étape déjà accessible. */
@@ -3522,7 +3524,8 @@ function spread(P,keys,amt,dir){if(amt<=0||!keys.length)return amt;const tot=key
   const ord=keys.map((k,i)=>[k,raw[i]-fl[i]]).sort((a,b)=>b[1]-a[1]);while(r>0){let moved=0;for(const[k]of ord){if(!r)break;if(P[k]>0){P[k]--;r--;moved=1}}if(!moved)break}return r}
  const w=tot?keys.map(k=>P[k]/tot):keys.map(()=>1/keys.length),raw=w.map(x=>x*amt),fl=raw.map(Math.floor);let r=amt-fl.reduce((a,b)=>a+b,0);keys.forEach((k,i)=>P[k]+=fl[i]);
  for(const[k]of keys.map((k,i)=>[k,raw[i]-fl[i]]).sort((a,b)=>b[1]-a[1])){if(!r)break;P[k]++;r--}return 0}
-function fill100(P,fixed,T){const need=100-Object.values(P).reduce((a,b)=>a+b,0),others=Object.keys(P).filter(k=>k!==fixed);
+function fill100(P,fixed,T){{/* Les lignes que tu n'as pas touchées restent égales entre elles. */const free=Object.keys(P).filter(k=>k!==fixed&&!T.includes(k));if(free.length){const kept=Object.keys(P).filter(k=>!free.includes(k)).reduce((s,k)=>s+(+P[k]||0),0),rest=100-kept;if(rest>=0){const b=Math.floor(rest/free.length);free.forEach((k,i)=>P[k]=b+(i<rest-b*free.length?1:0));return}}}
+ const need=100-Object.values(P).reduce((a,b)=>a+b,0),others=Object.keys(P).filter(k=>k!==fixed);
  const tiers=[others.filter(k=>!T.includes(k)),...T.filter(k=>k!==fixed&&others.includes(k)).map(k=>[k])].filter(t=>t.length);
  if(need<0){let amt=-need;for(const t of tiers){amt=spread(P,t,amt,-1);if(!amt)break}}
  else if(need>0){if(tiers.length)spread(P,tiers[0],need,1);else if(fixed!=null&&fixed in P)P[fixed]+=need}}
@@ -3530,7 +3533,7 @@ function setVal(P,key,v,T){P[key]=Math.max(0,Math.min(100,Math.round(+v||0)));fi
 const ptT=cat=>S.ptouch[cat]=S.ptouch[cat]||[];
 /* Tant que tu n'as modifié aucune ligne à la main, tout est recalculé : parts égales (ou le mode choisi). */
 const rebal=cat=>{const m=(S.wm||{})[cat];if(m&&m!=='eq'&&typeof weigh==='function')weigh(cat,m);else split(cat)};
-function addPick(cat,id){const P=S.pick[cat]=S.pick[cat]||{};P[id]=0;const n=Object.keys(P).length;if(n===1)P[id]=100;else if(!ptT(cat).length)rebal(cat);else{P[id]=Math.round(100/n);fill100(P,id,ptT(cat))}}
+function addPick(cat,id){const P=S.pick[cat]=S.pick[cat]||{};P[id]=0;const n=Object.keys(P).length;if(n===1)P[id]=100;else if(!ptT(cat).length)rebal(cat);else fill100(P,null,ptT(cat))}
 function rmPick(cat,id){const P=S.pick[cat],T=ptT(cat);delete P[id];const i=T.indexOf(id);if(i>=0)T.splice(i,1);if(Object.keys(P).length){if(!T.length)rebal(cat);else fill100(P,null,T)}}
 function stepsBar(){if(['intro','agenda','ports','light','learn'].includes(S.step)){$('#steps').innerHTML='';return}const L=S.mode==='mine'&&S.step!=='intro'?[['כרית ביטחון',['amount','cushion']],['פרופיל',['quiz','profile']],['חלוקה',['custom']],['ניירות',['cats']],['ניתוח',['basket','imp']]]:[['כרית ביטחון',['amount','cushion']],['פרופיל',['quiz','profile']],['חלוקה',['options','custom']],['בחירה',['cats']],["ניתוח",['basket','imp']]];const cur=L.findIndex(l=>l[1].includes(S.step));$('#steps').innerHTML=L.map((l,i)=>`<button type="button" data-act="tab" data-i="${i}" ${i===cur?'class="on" aria-current="step"':tabOk(i)?'':'disabled'}>${l[0]}</button>`).join('')}
 /* Onglets du haut : on peut aller à toute étape déjà accessible. */
