@@ -28,6 +28,8 @@ html[data-skin=phare] body::after{content:"";position:fixed;inset:0;z-index:-1;p
 
 /* En-tête */
 :root[data-skin=phare] .top{background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* Téléphones : le flou derrière l'en-tête coûte cher pendant le défilement. Fond plein à la place. */
+@media(hover:none){:root[data-skin=phare] .top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @supports not (color:color-mix(in srgb,#fff 9%,#000)){:root[data-skin=phare] .top{background:var(--bg)}}
 :root[data-skin=phare] .logo{font-weight:600;letter-spacing:-.01em}
 :root[data-skin=phare] :is(.logo b,.nm2){color:var(--logo2);font-weight:600}
