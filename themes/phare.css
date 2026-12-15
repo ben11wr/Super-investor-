@@ -99,3 +99,5 @@ html.big[data-skin=phare] .sksc{margin-inline:calc(50% - 50vw/1.15)}
 :root[data-skin=phare] .steps button:disabled{opacity:.8}
 :root[data-skin=phare] .btn:not(.ghost):not(:disabled){box-shadow:0 2px 8px var(--sh)}
 :root[data-skin=phare] .alert{border-inline-start:4px solid var(--warn)}
+/* Crépuscule plus net : cartes claires sur un ciel bleu plus profond, pour plus de contraste et de nuances. */
+:root[data-skin=phare][data-theme=mid]:not(#z):not(#y){--bg:#9cafd3;--bg2:#6f86b6;--hdr:#8396c1;--ink:#111d45;--mut:#25345a;--line:#a7b6d3;--soft:#d9e1f0;--btn:#d9e1f0;--card:#f1f4fb;--cardb:#b4c2dc;--dlg:#f1f4fb;--dlgtop:#d3ddef;--edge:#6c82b0;--track:#bac7df;--acc:#1b2b5c;--warnbg:#f7e1cf;--sh:rgba(17,29,69,.18)}
