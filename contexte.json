@@ -1,138 +1,146 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "fr": [
   [
-   "Wall Street recule lundi",
-   "Lundi, le S&P 500 a perdu 1,2 %, à 6 985 points, et le Nasdaq-100 1,4 %. Les banques ont beaucoup baissé (JPMorgan −2,9 %) et les actions liées à l'intelligence artificielle ont de nouveau été vendues.",
-   "Les investisseurs craignent que des taux plus hauts ralentissent l'économie. Le matin, la bourse montait pourtant ; elle a fini en baisse."
+   "Wall Street baisse encore mardi",
+   "Mardi, le S&P 500 a perdu 1,3 %, à 6 893 points, son plus bas niveau de clôture depuis avril. Le Nasdaq-100 a reculé de 0,9 %. Nvidia a perdu environ 3,5 %, mais Oracle a gagné près de 10 % après de bons résultats.",
+   "Les investisseurs doutent que l'intelligence artificielle rapporte assez, et craignent que l'inflation et les taux restent hauts."
   ],
   [
-   "L'Asie baisse mardi",
-   "Mardi matin, la bourse de Séoul (Kospi) a chuté de 4,3 %, celle de Taïwan de 2,5 % et celle de Tokyo (Nikkei) de 1,1 %.",
-   "Après la baisse de Wall Street, les investisseurs ont vendu en Asie, surtout les actions de la tech, très présentes à Séoul et Taïwan."
+   "Les prix de gros baissent un peu aux États-Unis",
+   "En novembre, les prix payés par les entreprises ont baissé de 0,1 % sur le mois et augmenté de 5,7 % sur un an. Sans l'alimentation et l'énergie, ils ont monté de 0,4 %, plus que prévu.",
+   "La baisse vient surtout de l'essence (−15,6 %). Ces prix annoncent souvent ceux que paieront les consommateurs."
   ],
   [
-   "Israël change de Premier ministre",
-   "Jeudi 10 décembre, la Knesset a approuvé le gouvernement de Gadi Eisenkot (58 voix pour, 50 contre). Il remplace Benjamin Netanyahu. Lundi, le dollar valait environ 3,32 shekels.",
-   "Un changement de gouvernement peut faire bouger le shekel et la bourse de Tel-Aviv."
+   "L'Asie partagée mercredi",
+   "Mercredi matin, la bourse de Tokyo (Nikkei) a perdu 1,3 % et celle de Hong Kong 0,9 %. Séoul (Kospi) a gagné 0,6 % et Taïwan 1,5 %.",
+   "Après la baisse de Wall Street, les bourses d'Asie ont réagi différemment selon les pays."
   ],
   [
-   "Le pétrole se stabilise",
-   "Mardi matin, le baril de Brent valait environ 84,85 $, presque comme vendredi, après une chute de 6 % ce jour-là.",
-   "Les craintes de manque de pétrole au Moyen-Orient ont baissé. Le prix du pétrole pèse sur l'essence et sur l'inflation."
+   "Le shekel recule",
+   "Mardi, le dollar a pris 1,27 %, à 3,356 shekels (taux officiel de la Banque d'Israël). Le même jour, l'inflation en Israël est sortie à 1,4 % sur un an, comme prévu.",
+   "Quand le shekel baisse, les produits importés et les voyages à l'étranger coûtent plus cher."
   ],
   [
-   "Or, Bitcoin et taux",
-   "Lundi, l'once d'or a perdu environ 1,5 %, vers 3 685 $, et le Bitcoin environ 3 %, vers 46 400 $. Le taux à 10 ans américain a baissé à 4,85 %.",
-   "Quand le dollar monte, l'or baisse souvent. Le Bitcoin peut changer très vite de valeur, dans un sens comme dans l'autre."
+   "Pétrole en baisse, or en hausse",
+   "Mardi, le pétrole a perdu environ 2 %, à son plus bas depuis début août ; le Brent a chuté de 30 % en un peu plus de six semaines. L'or a gagné environ 1 %, vers 3 700 $ l'once. Le Bitcoin est tombé vers 43 700 $ avant de remonter vers 45 800 $.",
+   "Un pétrole moins cher peut freiner l'inflation. Le Bitcoin peut changer très vite de valeur, dans un sens comme dans l'autre."
   ],
   [
-   "Cette semaine : inflation et banques centrales",
-   "Mardi soir, l'inflation en Israël : les économistes attendent 1,3 à 1,4 % sur un an. Jeudi, la BCE : une hausse à 2,75 % est attendue. Vendredi, la Banque du Japon : une hausse à 1,5 % est attendue.",
-   "Ces chiffres et ces décisions changent le prix du crédit et peuvent faire bouger les monnaies et les bourses."
+   "Cette semaine : deux banques centrales",
+   "Jeudi, la BCE : les économistes attendent une hausse de son taux à 2,75 %. Vendredi, la Banque du Japon : les 70 économistes interrogés par Reuters attendent une hausse à 1,5 %.",
+   "Ces décisions changent le prix du crédit et peuvent faire bouger les monnaies et les bourses."
   ]
  ],
  "en": [
   [
-   "Wall Street falls on Monday",
-   "On Monday, the S&P 500 lost 1.2% to 6,985 points, and the Nasdaq-100 fell 1.4%. Banks fell sharply (JPMorgan −2.9%) and stocks tied to artificial intelligence were sold again.",
-   "Investors worry that higher rates will slow the economy. Stocks were up in the morning but ended lower."
+   "Wall Street falls again on Tuesday",
+   "On Tuesday, the S&P 500 lost 1.3% to 6,893 points, its lowest close since April. The Nasdaq-100 fell 0.9%. Nvidia lost about 3.5%, but Oracle gained nearly 10% after strong results.",
+   "Investors doubt that artificial intelligence will earn enough, and worry that inflation and rates will stay high."
   ],
   [
-   "Asia falls on Tuesday",
-   "On Tuesday morning, Seoul's market (Kospi) dropped 4.3%, Taiwan's fell 2.5% and Tokyo's (Nikkei) 1.1%.",
-   "After Wall Street's drop, investors sold in Asia, especially tech stocks, which weigh heavily in Seoul and Taiwan."
+   "US wholesale prices dip",
+   "In November, prices paid by businesses fell 0.1% over the month and rose 5.7% over one year. Excluding food and energy, they rose 0.4%, more than expected.",
+   "The drop came mainly from gasoline (−15.6%). These prices often hint at what consumers will pay later."
   ],
   [
-   "Israel changes prime minister",
-   "On Thursday, December 10, the Knesset approved Gadi Eisenkot's government (58 votes for, 50 against). He replaces Benjamin Netanyahu. On Monday, one dollar was worth about 3.32 shekels.",
-   "A change of government can move the shekel and the Tel Aviv stock market."
+   "Asia mixed on Wednesday",
+   "On Wednesday morning, Tokyo's market (Nikkei) lost 1.3% and Hong Kong's 0.9%. Seoul (Kospi) gained 0.6% and Taiwan 1.5%.",
+   "After Wall Street's drop, Asian markets reacted differently from country to country."
   ],
   [
-   "Oil steadies",
-   "On Tuesday morning, a barrel of Brent was about $84.85, close to Friday's level, after a 6% drop that day.",
-   "Fears of an oil shortage in the Middle East have eased. Oil prices affect gasoline and inflation."
+   "The shekel weakens",
+   "On Tuesday, the dollar rose 1.27% to 3.356 shekels (Bank of Israel official rate). The same day, Israel's inflation came in at 1.4% over one year, as expected.",
+   "When the shekel falls, imported goods and trips abroad cost more."
   ],
   [
-   "Gold, Bitcoin and rates",
-   "On Monday, an ounce of gold lost about 1.5%, to around $3,685, and Bitcoin about 3%, to around $46,400. The US 10-year rate fell to 4.85%.",
-   "When the dollar rises, gold often falls. Bitcoin can change value very fast, in either direction."
+   "Oil down, gold up",
+   "On Tuesday, oil lost about 2%, to its lowest since early August; Brent has dropped 30% in just over six weeks. Gold gained about 1%, to around $3,700 an ounce. Bitcoin fell to about $43,700 before recovering to about $45,800.",
+   "Cheaper oil can slow inflation. Bitcoin can change value very fast, in either direction."
   ],
   [
-   "This week: inflation and central banks",
-   "Tuesday evening, Israel's inflation: economists expect 1.3–1.4% over one year. Thursday, the ECB: a hike to 2.75% is expected. Friday, the Bank of Japan: a hike to 1.5% is expected.",
-   "These figures and decisions change the cost of borrowing and can move currencies and stock markets."
+   "This week: two central banks",
+   "Thursday, the ECB: economists expect a rate hike to 2.75%. Friday, the Bank of Japan: all 70 economists polled by Reuters expect a hike to 1.5%.",
+   "These decisions change the cost of borrowing and can move currencies and stock markets."
   ]
  ],
  "he": [
   [
-   "וול סטריט יורדת ביום שני",
-   "ביום שני ירד מדד S&P 500 ב־1.2% ל־6,985 נקודות, ומדד נאסד״ק 100 ירד ב־1.4%. מניות הבנקים ירדו בחדות (JPMorgan ‏−2.9%), ומניות הקשורות לבינה מלאכותית נמכרו שוב.",
-   "המשקיעים חוששים שריבית גבוהה יותר תאט את הכלכלה. בבוקר המניות עלו, אבל היום הסתיים בירידה."
+   "וול סטריט יורדת שוב ביום שלישי",
+   "ביום שלישי ירד מדד S&P 500 ב־1.3% ל־6,893 נקודות, רמת הסגירה הנמוכה ביותר מאז אפריל. מדד נאסד״ק 100 ירד ב־0.9%. מניית אנבידיה ירדה בכ־3.5%, אבל מניית אורקל עלתה בכמעט 10% אחרי דוחות טובים.",
+   "המשקיעים מטילים ספק בכך שהבינה המלאכותית תרוויח מספיק, וחוששים שהאינפלציה והריבית יישארו גבוהות."
   ],
   [
-   "אסיה יורדת ביום שלישי",
-   "ביום שלישי בבוקר צנחה הבורסה בסיאול (קוספי) ב־4.3%, הבורסה בטייוואן ירדה ב־2.5% והבורסה בטוקיו (ניקיי) ב־1.1%.",
-   "אחרי הירידה בוול סטריט, המשקיעים מכרו באסיה, בעיקר מניות טכנולוגיה, שמשקלן גדול בסיאול ובטייוואן."
+   "מחירי הסיטונאות בארה״ב ירדו מעט",
+   "בנובמבר ירדו המחירים שמשלמות החברות ב־0.1% בחודש, ועלו ב־5.7% בשנה. בלי מזון ואנרגיה הם עלו ב־0.4%, יותר מהצפוי.",
+   "הירידה נבעה בעיקר מהדלק (‎−15.6%). המחירים האלה מרמזים לעיתים קרובות על המחירים שהצרכנים ישלמו בהמשך."
   ],
   [
-   "ישראל מחליפה ראש ממשלה",
-   "ביום חמישי, 10 בדצמבר, הכנסת אישרה את ממשלת גדי איזנקוט (58 בעד, 50 נגד). הוא מחליף את בנימין נתניהו. ביום שני הדולר היה שווה כ־3.32 שקלים.",
-   "החלפת ממשלה יכולה להזיז את השקל ואת הבורסה בתל אביב."
+   "אסיה מעורבת ביום רביעי",
+   "ביום רביעי בבוקר ירדה הבורסה בטוקיו (ניקיי) ב־1.3% והבורסה בהונג קונג ב־0.9%. הבורסה בסיאול (קוספי) עלתה ב־0.6% והבורסה בטייוואן ב־1.5%.",
+   "אחרי הירידה בוול סטריט, הבורסות באסיה הגיבו באופן שונה בכל מדינה."
   ],
   [
-   "הנפט מתייצב",
-   "ביום שלישי בבוקר מחיר חבית ברנט היה כ־84.85 $, קרוב לרמה של יום שישי, אחרי ירידה של 6% באותו יום.",
-   "החשש ממחסור בנפט במזרח התיכון פחת. מחיר הנפט משפיע על הדלק ועל האינפלציה."
+   "השקל נחלש",
+   "ביום שלישי עלה הדולר ב־1.27% ל־3.356 שקלים (השער היציג של בנק ישראל). באותו יום פורסמה האינפלציה בישראל: 1.4% בשנה, כצפוי.",
+   "כשהשקל נחלש, מוצרים מיובאים ונסיעות לחו״ל מתייקרים."
   ],
   [
-   "זהב, ביטקוין וריבית",
-   "ביום שני מחיר אונקיית זהב ירד בכ־1.5%, לכ־3,685 $, והביטקוין ירד בכ־3%, לכ־46,400 $. התשואה על אג״ח ממשלת ארה״ב ל־10 שנים ירדה ל־4.85%.",
-   "כשהדולר מתחזק, הזהב יורד לעיתים קרובות. ערך הביטקוין יכול להשתנות מהר מאוד, לשני הכיוונים."
+   "הנפט יורד, הזהב עולה",
+   "ביום שלישי ירד הנפט בכ־2%, לרמה הנמוכה ביותר מאז תחילת אוגוסט; מחיר הברנט צנח ב־30% בקצת יותר משישה שבועות. הזהב עלה בכ־1%, לכ־3,700 $ לאונקייה. הביטקוין ירד לכ־43,700 $ ואז חזר לכ־45,800 $.",
+   "נפט זול יותר יכול לרסן את האינפלציה. ערך הביטקוין יכול להשתנות מהר מאוד, לשני הכיוונים."
   ],
   [
-   "השבוע: אינפלציה ובנקים מרכזיים",
-   "ביום שלישי בערב, האינפלציה בישראל: הכלכלנים צופים 1.3%–1.4% בשנה. ביום חמישי, הבנק המרכזי האירופי: צפויה העלאה ל־2.75%. ביום שישי, הבנק המרכזי של יפן: צפויה העלאה ל־1.5%.",
-   "הנתונים וההחלטות האלה משנים את עלות האשראי ויכולים להזיז מטבעות ובורסות."
+   "השבוע: שני בנקים מרכזיים",
+   "ביום חמישי, הבנק המרכזי האירופי: הכלכלנים צופים העלאת ריבית ל־2.75%. ביום שישי, הבנק המרכזי של יפן: כל 70 הכלכלנים שנשאלו בסקר של Reuters צופים העלאה ל־1.5%.",
+   "ההחלטות האלה משנות את עלות האשראי ויכולות להזיז מטבעות ובורסות."
   ]
  ],
  "sources": {
   "fr": [
    [
-    "Wall Street le lundi 14 décembre (AP, via Yahoo Finance)",
-    "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212215163.html"
+    "Wall Street le mardi 15 décembre (AP, via Yahoo Finance)",
+    "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-211621873.html"
    ],
    [
-    "Les bourses d'Asie mardi 15 décembre (AP, via WSLS)",
-    "https://www.wsls.com/business/2026/12/15/asian-stocks-drop-after-wall-street-ends-lower-in-a-shaky-day-of-trading/"
+    "Le S&P 500 au plus bas depuis avril (Reuters, via Investing.com)",
+    "https://ca.investing.com/news/economy-news/trading-day-sp-500-posts-lowest-close-since-april-5015207"
    ],
    [
-    "Résumé de la séance du 14 décembre (VistaP Global)",
-    "https://vistapglobal.com/stocks-reverse-hard-as-tech-and-banks-drag-with-oracle-earnings-and-the-fed-rate-path-in-focus-daily-market-summary-for-monday-december-14-2026-amc-ant-eprx-googl-meta-modd-mu-orcl-ser/"
+    "Clôture du Nasdaq-100 le 15 décembre (finanzen.net, en allemand)",
+    "https://www.finanzen.net/nachricht/aktien/nasdaq-100-aktuell-nasdaq-100-schwaechelt-zum-ende-des-dienstagshandels-16119468"
    ],
    [
-    "Nasdaq-100, or et Bitcoin le 14 décembre (Meta Trading Club)",
-    "https://www.metatradingclub.com/close-recap-dec-14-2026-oracle-earnings-stocks-fade/"
+    "Prix à la production de novembre (BLS)",
+    "https://www.bls.gov/news.release/ppi.nr0.htm"
    ],
    [
-    "Gadi Eisenkot devient Premier ministre (Al Jazeera)",
-    "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm"
+    "Les prix de gros en novembre (CNBC)",
+    "https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html"
    ],
    [
-    "Le pétrole chute de 6 % (The Nation)",
-    "https://www.nationthailand.com/news/world/40074539"
+    "Les bourses d'Asie mercredi 16 décembre (AP, via WSB-TV)",
+    "https://www.wsbtv.com/news/business/asian-stocks-are/CBQT7GGTDU35REIKNTOL57EHXM/"
    ],
    [
-    "BCE : sondage Reuters (FXStreet)",
-    "https://www.fxstreet.com/news/economists-agree-ecb-will-hike-rates-to-275-in-december-reuters-poll-shows-202611121202"
+    "Taux officiel du dollar le 15 décembre (Mivzak Live, en hébreu)",
+    "https://www.mivzaklive.co.il/archives/1020683"
    ],
    [
-    "Banque du Japon : hausse attendue à 1,5 % (investingLive)",
-    "https://investinglive.com/central-banks/boj-tipped-to-hike-to-1-50-in-december-its-first-three-hike-year-in-37-years/"
+    "L'or le 15 décembre (Eastern Herald)",
+    "https://easternherald.com/market/gold-price-today-december-15-2026/"
    ],
    [
-    "Inflation en Israël : prévisions (ynet, en hébreu)",
-    "https://www.ynet.co.il/economy/article/h1eay4ng7g"
+    "Le Bitcoin le 15 décembre (FinanceFeeds)",
+    "https://financefeeds.com/bitcoin-price-45800-tuesday-rebounds-from-43655-low-after-ppi-bull-51000-bear-41000/"
+   ],
+   [
+    "BCE : troisième hausse attendue (AFP, via Malay Mail)",
+    "https://www.malaymail.com/news/money/2026/12/14/ecb-set-to-close-tumultuous-year-with-third-rate-hike/247044"
+   ],
+   [
+    "Banque du Japon : 70 économistes attendent une hausse (investingLive)",
+    "https://investinglive.com/central-banks/all-70-economists-expect-a-boj-hike-this-month-but-dovish-board-picks-could-slow-2027/"
    ],
    [
     "Taux de change de référence (BCE)",
@@ -141,40 +149,48 @@
   ],
   "en": [
    [
-    "Wall Street on Monday, December 14 (AP, via Yahoo Finance)",
-    "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212215163.html"
+    "Wall Street on Tuesday, December 15 (AP, via Yahoo Finance)",
+    "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-211621873.html"
    ],
    [
-    "Asian markets on Tuesday, December 15 (AP, via WSLS)",
-    "https://www.wsls.com/business/2026/12/15/asian-stocks-drop-after-wall-street-ends-lower-in-a-shaky-day-of-trading/"
+    "S&P 500 posts lowest close since April (Reuters, via Investing.com)",
+    "https://ca.investing.com/news/economy-news/trading-day-sp-500-posts-lowest-close-since-april-5015207"
    ],
    [
-    "Market summary for December 14 (VistaP Global)",
-    "https://vistapglobal.com/stocks-reverse-hard-as-tech-and-banks-drag-with-oracle-earnings-and-the-fed-rate-path-in-focus-daily-market-summary-for-monday-december-14-2026-amc-ant-eprx-googl-meta-modd-mu-orcl-ser/"
+    "Nasdaq-100 close on December 15 (finanzen.net, in German)",
+    "https://www.finanzen.net/nachricht/aktien/nasdaq-100-aktuell-nasdaq-100-schwaechelt-zum-ende-des-dienstagshandels-16119468"
    ],
    [
-    "Nasdaq-100, gold and Bitcoin on December 14 (Meta Trading Club)",
-    "https://www.metatradingclub.com/close-recap-dec-14-2026-oracle-earnings-stocks-fade/"
+    "November producer prices (BLS)",
+    "https://www.bls.gov/news.release/ppi.nr0.htm"
    ],
    [
-    "Gadi Eisenkot becomes prime minister (Al Jazeera)",
-    "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm"
+    "Wholesale prices in November (CNBC)",
+    "https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html"
    ],
    [
-    "Oil falls 6% (The Nation)",
-    "https://www.nationthailand.com/news/world/40074539"
+    "Asian markets on Wednesday, December 16 (AP, via WSB-TV)",
+    "https://www.wsbtv.com/news/business/asian-stocks-are/CBQT7GGTDU35REIKNTOL57EHXM/"
    ],
    [
-    "ECB: Reuters poll (FXStreet)",
-    "https://www.fxstreet.com/news/economists-agree-ecb-will-hike-rates-to-275-in-december-reuters-poll-shows-202611121202"
+    "Official dollar rate on December 15 (Mivzak Live, in Hebrew)",
+    "https://www.mivzaklive.co.il/archives/1020683"
    ],
    [
-    "Bank of Japan: hike to 1.5% expected (investingLive)",
-    "https://investinglive.com/central-banks/boj-tipped-to-hike-to-1-50-in-december-its-first-three-hike-year-in-37-years/"
+    "Gold on December 15 (Eastern Herald)",
+    "https://easternherald.com/market/gold-price-today-december-15-2026/"
    ],
    [
-    "Israel inflation: forecasts (ynet, in Hebrew)",
-    "https://www.ynet.co.il/economy/article/h1eay4ng7g"
+    "Bitcoin on December 15 (FinanceFeeds)",
+    "https://financefeeds.com/bitcoin-price-45800-tuesday-rebounds-from-43655-low-after-ppi-bull-51000-bear-41000/"
+   ],
+   [
+    "ECB: third hike expected (AFP, via Malay Mail)",
+    "https://www.malaymail.com/news/money/2026/12/14/ecb-set-to-close-tumultuous-year-with-third-rate-hike/247044"
+   ],
+   [
+    "Bank of Japan: 70 economists expect a hike (investingLive)",
+    "https://investinglive.com/central-banks/all-70-economists-expect-a-boj-hike-this-month-but-dovish-board-picks-could-slow-2027/"
    ],
    [
     "Euro reference exchange rates (ECB)",
@@ -183,40 +199,48 @@
   ],
   "he": [
    [
-    "וול סטריט ביום שני, 14 בדצמבר (AP, דרך Yahoo Finance)",
-    "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212215163.html"
+    "וול סטריט ביום שלישי, 15 בדצמבר (AP, דרך Yahoo Finance)",
+    "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-211621873.html"
    ],
    [
-    "הבורסות באסיה ביום שלישי, 15 בדצמבר (AP, דרך WSLS)",
-    "https://www.wsls.com/business/2026/12/15/asian-stocks-drop-after-wall-street-ends-lower-in-a-shaky-day-of-trading/"
+    "S&P 500 ברמת הסגירה הנמוכה מאז אפריל (Reuters, דרך Investing.com)",
+    "https://ca.investing.com/news/economy-news/trading-day-sp-500-posts-lowest-close-since-april-5015207"
    ],
    [
-    "סיכום יום המסחר ב־14 בדצמבר (VistaP Global)",
-    "https://vistapglobal.com/stocks-reverse-hard-as-tech-and-banks-drag-with-oracle-earnings-and-the-fed-rate-path-in-focus-daily-market-summary-for-monday-december-14-2026-amc-ant-eprx-googl-meta-modd-mu-orcl-ser/"
+    "סגירת נאסד״ק 100 ב־15 בדצמבר (finanzen.net, בגרמנית)",
+    "https://www.finanzen.net/nachricht/aktien/nasdaq-100-aktuell-nasdaq-100-schwaechelt-zum-ende-des-dienstagshandels-16119468"
    ],
    [
-    "נאסד״ק 100, זהב וביטקוין ב־14 בדצמבר (Meta Trading Club)",
-    "https://www.metatradingclub.com/close-recap-dec-14-2026-oracle-earnings-stocks-fade/"
+    "מדד המחירים לייצור לנובמבר (BLS)",
+    "https://www.bls.gov/news.release/ppi.nr0.htm"
    ],
    [
-    "גדי איזנקוט הופך לראש הממשלה (Al Jazeera)",
-    "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm"
+    "מחירי הסיטונאות בנובמבר (CNBC)",
+    "https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html"
    ],
    [
-    "הנפט יורד ב־6% (The Nation)",
-    "https://www.nationthailand.com/news/world/40074539"
+    "הבורסות באסיה ביום רביעי, 16 בדצמבר (AP, דרך WSB-TV)",
+    "https://www.wsbtv.com/news/business/asian-stocks-are/CBQT7GGTDU35REIKNTOL57EHXM/"
    ],
    [
-    "הבנק המרכזי האירופי: סקר Reuters (FXStreet)",
-    "https://www.fxstreet.com/news/economists-agree-ecb-will-hike-rates-to-275-in-december-reuters-poll-shows-202611121202"
+    "השערים היציגים ב־15 בדצמבר (מבזק לייב)",
+    "https://www.mivzaklive.co.il/archives/1020683"
    ],
    [
-    "הבנק המרכזי של יפן: צפויה העלאה ל־1.5% (investingLive)",
-    "https://investinglive.com/central-banks/boj-tipped-to-hike-to-1-50-in-december-its-first-three-hike-year-in-37-years/"
+    "הזהב ב־15 בדצמבר (Eastern Herald)",
+    "https://easternherald.com/market/gold-price-today-december-15-2026/"
    ],
    [
-    "האינפלציה בישראל: תחזיות (ynet)",
-    "https://www.ynet.co.il/economy/article/h1eay4ng7g"
+    "הביטקוין ב־15 בדצמבר (FinanceFeeds)",
+    "https://financefeeds.com/bitcoin-price-45800-tuesday-rebounds-from-43655-low-after-ppi-bull-51000-bear-41000/"
+   ],
+   [
+    "הבנק המרכזי האירופי: צפויה העלאה שלישית (AFP, דרך Malay Mail)",
+    "https://www.malaymail.com/news/money/2026/12/14/ecb-set-to-close-tumultuous-year-with-third-rate-hike/247044"
+   ],
+   [
+    "הבנק המרכזי של יפן: 70 כלכלנים צופים העלאה (investingLive)",
+    "https://investinglive.com/central-banks/all-70-economists-expect-a-boj-hike-this-month-but-dovish-board-picks-could-slow-2027/"
    ],
    [
     "שערי חליפין יציגים (הבנק המרכזי האירופי)",
@@ -643,10 +667,10 @@
   }
  ],
  "marche": {
-  "d": "2026-12-14",
-  "spx": 6984.58,
-  "ndx": 25951.63,
-  "eurusd": 1.0754,
-  "usdils": 3.322
+  "d": "2026-12-15",
+  "spx": 6893.46,
+  "ndx": 25728.48,
+  "eurusd": 1.0733,
+  "usdils": 3.356
  }
 }
