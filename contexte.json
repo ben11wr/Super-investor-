@@ -453,6 +453,16 @@
     "fr": "2,75 %",
     "en": "2.75%",
     "he": "2.75%"
+   },
+   "r": {
+    "fr": "2,75 %",
+    "en": "2.75%",
+    "he": "2.75%"
+   },
+   "a": {
+    "fr": "Comme prévu : la BCE a relevé son taux de dépôt de 0,25 point, de 2,5 % à 2,75 %. C'est sa troisième hausse cette année : emprunter en euros coûte un peu plus cher, et l'épargne rapporte un peu plus.",
+    "en": "As expected: the ECB raised its deposit rate by 0.25 point, from 2.5% to 2.75%. It is its third hike this year: borrowing in euros costs a little more, and savings earn a little more.",
+    "he": "כצפוי: הבנק המרכזי האירופי העלה את ריבית הפיקדון ב־0.25 נקודת אחוז, מ־2.5% ל־2.75%. זו העלאה שלישית השנה: הלוואות באירו מתייקרות מעט, והחיסכון מניב מעט יותר."
    }
   },
   {
@@ -632,7 +642,12 @@
     "החלטת הבנק המרכזי האירופי",
     "הבנק המרכזי של אירופה מודיע על הריבית. חשוב להלוואות, לחיסכון ולאג״ח באירו."
    ],
-   "k": "ecb"
+   "k": "ecb",
+   "p": {
+    "fr": "2,75 %",
+    "en": "2.75%",
+    "he": "2.75%"
+   }
   }
  ],
  "marche": {
