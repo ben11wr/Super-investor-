@@ -1,118 +1,114 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "fr": [
   [
-   "Wall Street s'envole jeudi",
-   "Jeudi, le S&P 500 a gagné 3,2 %, à 7 197 points, sa deuxième meilleure journée de l'année. Le Nasdaq-100 a pris 4,4 % et le Dow Jones plus de 1 000 points. Nvidia a bondi de 12 %.",
-   "Les marchés ont été soulagés après l'audition au Sénat du ministre du Commerce sur les puces Nvidia envoyées en Chine : aucune mauvaise surprise n'est sortie."
+   "Troisième jour de hausse à Wall Street",
+   "Vendredi, le S&P 500 a gagné 1,5 %, à 7 301 points, et le Nasdaq-100 1,5 %, à 27 827 points. Sur la semaine, le S&P 500 a pris 3,3 %.",
+   "Après plusieurs jours de baisse en début de mois, les actions des grandes entreprises de technologie ont tiré les indices vers le haut."
   ],
   [
    "Micron : ventes record, action en baisse",
-   "Le fabricant de puces mémoire Micron a vendu pour 63,6 milliards de dollars en trois mois, contre 13,6 milliards un an plus tôt. Pourtant, son action a reculé après la clôture.",
+   "Vendredi, l'action du fabricant de puces mémoire Micron a perdu 6,2 %, alors qu'il a vendu pour 63,6 milliards de dollars en trois mois. Il prévoit 68 milliards pour le trimestre suivant, moins que ce qu'espéraient certains analystes.",
    "Quand une action a déjà beaucoup monté, de très bons chiffres ne suffisent pas toujours : les investisseurs regardent aussi les prévisions."
   ],
   [
-   "Le Japon monte son taux au plus haut depuis 31 ans",
-   "Vendredi, la Banque du Japon a relevé son taux de 1,25 % à 1,5 %, comme prévu. C'est sa troisième hausse de l'année. Le yen a très peu bougé, autour de 161 yens pour un dollar.",
-   "Au Japon, les prix montent plus vite : +2,6 % en un an en novembre (hors produits frais)."
-  ],
-  [
-   "La BCE monte son taux, Londres attend",
-   "Jeudi, la BCE a relevé son taux de dépôt à 2,75 %, comme prévu. La Banque d'Angleterre, elle, a gardé le sien à 4 %, alors qu'une hausse était attendue. L'euro a gagné 0,5 % face au dollar.",
+   "Japon et Europe montent leurs taux",
+   "Vendredi, la Banque du Japon a relevé son taux de 1,25 % à 1,5 %, le plus haut depuis 31 ans. Jeudi, la BCE a monté son taux de dépôt à 2,75 %, et la Banque d'Angleterre a gardé le sien à 4 %.",
    "Les décisions des banques centrales changent le prix du crédit et font bouger les monnaies."
   ],
   [
    "Les taux longs américains près de 5 %",
-   "Vendredi matin, le taux des emprunts d'État américains à 10 ans était proche de 4,98 %, contre 4,90 % mercredi. Les nouvelles inscriptions au chômage sont tombées à 181 000 en une semaine, moins que prévu.",
+   "Vendredi, le taux des emprunts d'État américains à 10 ans était proche de 4,98 %, contre 4,90 % mercredi. Les nouvelles inscriptions au chômage sont tombées à 181 000 en une semaine, moins que prévu.",
    "Peu de licenciements montrent une économie solide, mais cela peut pousser la Fed à garder des taux hauts. Quand ces taux montent, les obligations déjà achetées perdent de la valeur."
   ],
   [
-   "Pétrole et or en hausse, le shekel se reprend",
-   "Le Brent est proche de 90 $, en hausse d'environ 5 % sur la semaine, après de nouvelles attaques contre des pétroliers au Moyen-Orient. Jeudi, l'or a gagné environ 1,5 %. Le dollar a baissé de 0,47 %, à 3,363 shekels (taux officiel).",
-   "Un pétrole plus cher peut pousser l'inflation. Quand le shekel monte, les produits importés coûtent un peu moins cher."
+   "Pétrole en hausse, or en baisse",
+   "Vendredi, le Brent a fini à 90 $, en hausse d'environ 6 % sur la semaine, après de nouvelles attaques contre des pétroliers au Moyen-Orient. L'or, lui, a perdu environ 1,6 % vendredi.",
+   "Un pétrole plus cher peut pousser l'inflation, car le transport et l'énergie coûtent plus cher."
+  ],
+  [
+   "Le Bitcoin recule, le shekel se renforce",
+   "Vendredi, le Bitcoin valait environ 44 500 $, environ 30 % de moins qu'il y a un mois. Le même jour, le dollar a baissé de 1,25 %, à 3,321 shekels (taux officiel).",
+   "Le Bitcoin peut monter ou baisser très fort en peu de temps. Quand le shekel monte, les produits importés coûtent un peu moins cher."
   ]
  ],
  "en": [
   [
-   "Wall Street soars on Thursday",
-   "On Thursday, the S&P 500 gained 3.2% to 7,197 points, its second-best day of the year. The Nasdaq-100 rose 4.4% and the Dow gained more than 1,000 points. Nvidia jumped 12%.",
-   "Markets were relieved after the Commerce Secretary's Senate hearing on Nvidia chips sent to China: no bad surprise came out."
+   "Third day of gains on Wall Street",
+   "On Friday, the S&P 500 gained 1.5% to 7,301 points, and the Nasdaq-100 rose 1.5% to 27,827 points. For the week, the S&P 500 rose 3.3%.",
+   "After several days of losses earlier in the month, shares of big technology companies pulled the indexes higher."
   ],
   [
    "Micron: record sales, stock down",
-   "Memory chipmaker Micron sold $63.6 billion in three months, versus $13.6 billion a year earlier. Even so, its stock fell after the close.",
+   "On Friday, shares of memory chipmaker Micron fell 6.2%, even though it sold $63.6 billion in three months. It expects $68 billion next quarter, less than some analysts hoped.",
    "When a stock has already risen a lot, very good numbers are not always enough: investors also look at forecasts."
   ],
   [
-   "Japan lifts its rate to a 31-year high",
-   "On Friday, the Bank of Japan raised its rate from 1.25% to 1.5%, as expected. It is its third hike of the year. The yen barely moved, at about 161 yen per dollar.",
-   "In Japan, prices are rising faster: up 2.6% over one year in November (excluding fresh food)."
-  ],
-  [
-   "The ECB raises its rate, London holds",
-   "On Thursday, the ECB raised its deposit rate to 2.75%, as expected. The Bank of England kept its rate at 4%, when a hike was expected. The euro gained 0.5% against the dollar.",
+   "Japan and Europe raise their rates",
+   "On Friday, the Bank of Japan raised its rate from 1.25% to 1.5%, the highest in 31 years. On Thursday, the ECB raised its deposit rate to 2.75%, and the Bank of England kept its rate at 4%.",
    "Central bank decisions change the cost of borrowing and move currencies."
   ],
   [
    "US long-term rates near 5%",
-   "On Friday morning, the 10-year US government bond yield was close to 4.98%, up from 4.90% on Wednesday. New unemployment claims fell to 181,000 in one week, fewer than expected.",
+   "On Friday, the 10-year US government bond yield was close to 4.98%, up from 4.90% on Wednesday. New unemployment claims fell to 181,000 in one week, fewer than expected.",
    "Few layoffs show a solid economy, but that can push the Fed to keep rates high. When these rates rise, bonds already bought lose value."
   ],
   [
-   "Oil and gold up, the shekel recovers",
-   "Brent is close to $90, up about 5% for the week, after new attacks on tankers in the Middle East. On Thursday, gold gained about 1.5%. The dollar fell 0.47% to 3.363 shekels (official rate).",
-   "More expensive oil can push up inflation. When the shekel rises, imported goods cost a little less."
+   "Oil up, gold down",
+   "On Friday, Brent ended at $90, up about 6% for the week, after new attacks on tankers in the Middle East. Gold, for its part, lost about 1.6% on Friday.",
+   "More expensive oil can push up inflation, because transport and energy cost more."
+  ],
+  [
+   "Bitcoin falls, the shekel strengthens",
+   "On Friday, Bitcoin was worth about $44,500, roughly 30% less than a month ago. The same day, the dollar fell 1.25% to 3.321 shekels (official rate).",
+   "Bitcoin can rise or fall very sharply in a short time. When the shekel rises, imported goods cost a little less."
   ]
  ],
  "he": [
   [
-   "וול סטריט מזנקת ביום חמישי",
-   "ביום חמישי עלה מדד S&P 500 ב־3.2% ל־7,197 נקודות, היום השני הטוב ביותר שלו השנה. מדד נאסד״ק 100 עלה ב־4.4% והדאו ג׳ונס עלה ביותר מ־1,000 נקודות. אנבידיה זינקה ב־12%.",
-   "השווקים נרגעו אחרי השימוע בסנאט של שר המסחר בנושא שבבי אנבידיה שנשלחו לסין: לא התגלתה הפתעה רעה."
+   "יום שלישי של עליות בוול סטריט",
+   "ביום שישי עלה מדד S&P 500 ב־1.5% ל־7,301 נקודות, ומדד נאסד״ק 100 עלה ב־1.5% ל־27,827 נקודות. בכל השבוע עלה S&P 500 ב־3.3%.",
+   "אחרי כמה ימי ירידות בתחילת החודש, המניות של חברות הטכנולוגיה הגדולות משכו את המדדים למעלה."
   ],
   [
    "מיקרון: מכירות שיא, המניה יורדת",
-   "יצרנית שבבי הזיכרון מיקרון מכרה ב־63.6 מיליארד דולר בשלושה חודשים, לעומת 13.6 מיליארד לפני שנה. למרות זאת, המניה ירדה אחרי סגירת המסחר.",
+   "ביום שישי ירדה המניה של יצרנית שבבי הזיכרון מיקרון ב־6.2%, אף שהיא מכרה ב־63.6 מיליארד דולר בשלושה חודשים. החברה צופה 68 מיליארד ברבעון הבא, פחות ממה שקיוו חלק מהאנליסטים.",
    "כשמניה כבר עלתה הרבה, מספרים טובים מאוד לא תמיד מספיקים: המשקיעים בודקים גם את התחזיות."
   ],
   [
-   "יפן מעלה את הריבית לשיא של 31 שנה",
-   "ביום שישי העלה הבנק המרכזי של יפן את הריבית מ־1.25% ל־1.5%, כצפוי. זו העלאה שלישית השנה. הין כמעט לא זז, ועומד על כ־161 ין לדולר.",
-   "ביפן המחירים עולים מהר יותר: עלייה של 2.6% בשנה בנובמבר (בלי מזון טרי)."
-  ],
-  [
-   "הבנק המרכזי האירופי מעלה ריבית, לונדון ממתינה",
-   "ביום חמישי העלה הבנק המרכזי האירופי את ריבית הפיקדון ל־2.75%, כצפוי. הבנק המרכזי של אנגליה השאיר את הריבית על 4%, אף שהייתה צפויה העלאה. האירו עלה ב־0.5% מול הדולר.",
+   "יפן ואירופה מעלות את הריבית",
+   "ביום שישי העלה הבנק המרכזי של יפן את הריבית מ־1.25% ל־1.5%, הרמה הגבוהה ביותר מזה 31 שנה. ביום חמישי העלה הבנק המרכזי האירופי את ריבית הפיקדון ל־2.75%, והבנק המרכזי של אנגליה השאיר את הריבית על 4%.",
    "ההחלטות של הבנקים המרכזיים משנות את עלות האשראי ומזיזות את המטבעות."
   ],
   [
    "הריבית לטווח ארוך בארה״ב קרובה ל־5%",
-   "ביום שישי בבוקר הייתה התשואה על אג״ח ממשלת ארה״ב ל־10 שנים קרובה ל־4.98%, לעומת 4.90% ביום רביעי. התביעות החדשות לדמי אבטלה ירדו ל־181,000 בשבוע, פחות מהצפוי.",
+   "ביום שישי הייתה התשואה על אג״ח ממשלת ארה״ב ל־10 שנים קרובה ל־4.98%, לעומת 4.90% ביום רביעי. התביעות החדשות לדמי אבטלה ירדו ל־181,000 בשבוע, פחות מהצפוי.",
    "מעט פיטורים מראים כלכלה חזקה, אבל זה יכול לגרום לפד להשאיר את הריבית גבוהה. כשהריבית הזאת עולה, אג״ח שכבר נקנו מאבדות מערכן."
   ],
   [
-   "הנפט והזהב עולים, השקל מתחזק",
-   "הברנט קרוב ל־90 $, עלייה של כ־5% השבוע, אחרי תקיפות נוספות של מכליות במזרח התיכון. ביום חמישי עלה הזהב בכ־1.5%. הדולר ירד ב־0.47% ל־3.363 שקלים (השער היציג).",
-   "נפט יקר יותר יכול להגביר את האינפלציה. כשהשקל מתחזק, מוצרים מיובאים מתייקרים פחות."
+   "הנפט עולה, הזהב יורד",
+   "ביום שישי נסגר הברנט על 90 $, עלייה של כ־6% השבוע, אחרי תקיפות נוספות של מכליות במזרח התיכון. הזהב, לעומת זאת, ירד בכ־1.6% ביום שישי.",
+   "נפט יקר יותר יכול להגביר את האינפלציה, כי התחבורה והאנרגיה מתייקרות."
+  ],
+  [
+   "הביטקוין יורד, השקל מתחזק",
+   "ביום שישי עמד הביטקוין על כ־44,500 $, כ־30% פחות מלפני חודש. באותו יום ירד הדולר ב־1.25% ל־3.321 שקלים (השער היציג).",
+   "הביטקוין יכול לעלות או לרדת חזק מאוד בזמן קצר. כשהשקל מתחזק, מוצרים מיובאים מתייקרים פחות."
   ]
  ],
  "sources": {
   "fr": [
    [
-    "Wall Street le jeudi 17 décembre (AP, via Yahoo Finance)",
-    "https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-214033744.html"
+    "Wall Street, Micron, taux et or le vendredi 18 décembre (Yahoo Finance)",
+    "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
    ],
    [
-    "Clôture du Nasdaq-100 le 17 décembre (finanzen.at, en allemand)",
-    "https://www.finanzen.at/nachrichten/aktien/handel-in-new-york-nasdaq-100-verbucht-schlussendlich-kraftige-zuschlage-1036846405"
+    "Les indices américains le vendredi 18 décembre (AP)",
+    "https://www.wral.com/news/ap/d4b68-how-major-us-stock-indexes-fared-friday-12-18-2026/"
    ],
    [
-    "Nvidia, BCE et Banque d'Angleterre (Reuters, via AOL)",
-    "https://www.aol.com/articles/trading-day-nvidia-supercharges-wall-220137000.html"
-   ],
-   [
-    "Audition au Sénat et inscriptions au chômage (Yahoo Finance)",
-    "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
+    "Clôture du Nasdaq-100 le 18 décembre (finanzen.at, en allemand)",
+    "https://www.finanzen.at/nachrichten/aktien/nasdaq-100-aktuell-nasdaq-100-letztendlich-im-plus-1036848000"
    ],
    [
     "Résultats de Micron (communiqué officiel, SEC)",
@@ -123,16 +119,24 @@
     "https://stockanalysis.com/news/boj-raises-rates-december-2026/"
    ],
    [
-    "Asie, yen, inflation japonaise et pétrole vendredi (investingLive)",
-    "https://investinglive.com/news/investinglive-asia-pacific-market-news-wrap-japan-raises-rates-to-a-31-year-high/"
+    "BCE et Banque d'Angleterre (Reuters, via AOL)",
+    "https://www.aol.com/articles/trading-day-nvidia-supercharges-wall-220137000.html"
    ],
    [
-    "Bourses d'Asie et taux américains vendredi (Reuters)",
-    "https://lufkindailynews.com/news_reuters/business/asian-stocks-gain-after-us-tech-rally-yen-frail-as-boj-hikes/article_adff8876-0d9a-580c-bee9-387d2180eae0.html"
+    "Inscriptions au chômage (Yahoo Finance)",
+    "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
    ],
    [
-    "Taux officiel du dollar le 17 décembre (Mivzak Live, en hébreu)",
-    "https://www.mivzaklive.co.il/archives/1021458"
+    "Prix du pétrole vendredi (EnergyNow)",
+    "https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/"
+   ],
+   [
+    "Prix du Bitcoin le 18 décembre (Fortune)",
+    "https://fortune.com/article/price-of-bitcoin-12-18-2026/"
+   ],
+   [
+    "Taux officiel du dollar le 18 décembre (Mivzak Live, en hébreu)",
+    "https://www.mivzaklive.co.il/archives/1021764"
    ],
    [
     "Taux de référence euro-dollar (BCE)",
@@ -141,20 +145,16 @@
   ],
   "en": [
    [
-    "Wall Street on Thursday, December 17 (AP, via Yahoo Finance)",
-    "https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-214033744.html"
+    "Wall Street, Micron, yields and gold on Friday, December 18 (Yahoo Finance)",
+    "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
    ],
    [
-    "Nasdaq-100 close on December 17 (finanzen.at, in German)",
-    "https://www.finanzen.at/nachrichten/aktien/handel-in-new-york-nasdaq-100-verbucht-schlussendlich-kraftige-zuschlage-1036846405"
+    "How major US stock indexes fared on Friday, December 18 (AP)",
+    "https://www.wral.com/news/ap/d4b68-how-major-us-stock-indexes-fared-friday-12-18-2026/"
    ],
    [
-    "Nvidia, the ECB and the Bank of England (Reuters, via AOL)",
-    "https://www.aol.com/articles/trading-day-nvidia-supercharges-wall-220137000.html"
-   ],
-   [
-    "Senate hearing and jobless claims (Yahoo Finance)",
-    "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
+    "Nasdaq-100 close on December 18 (finanzen.at, in German)",
+    "https://www.finanzen.at/nachrichten/aktien/nasdaq-100-aktuell-nasdaq-100-letztendlich-im-plus-1036848000"
    ],
    [
     "Micron results (official release, SEC)",
@@ -165,16 +165,24 @@
     "https://stockanalysis.com/news/boj-raises-rates-december-2026/"
    ],
    [
-    "Asia, yen, Japanese inflation and oil on Friday (investingLive)",
-    "https://investinglive.com/news/investinglive-asia-pacific-market-news-wrap-japan-raises-rates-to-a-31-year-high/"
+    "The ECB and the Bank of England (Reuters, via AOL)",
+    "https://www.aol.com/articles/trading-day-nvidia-supercharges-wall-220137000.html"
    ],
    [
-    "Asian markets and US yields on Friday (Reuters)",
-    "https://lufkindailynews.com/news_reuters/business/asian-stocks-gain-after-us-tech-rally-yen-frail-as-boj-hikes/article_adff8876-0d9a-580c-bee9-387d2180eae0.html"
+    "Jobless claims (Yahoo Finance)",
+    "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
    ],
    [
-    "Official dollar rate on December 17 (Mivzak Live, in Hebrew)",
-    "https://www.mivzaklive.co.il/archives/1021458"
+    "Oil prices on Friday (EnergyNow)",
+    "https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/"
+   ],
+   [
+    "Bitcoin price on December 18 (Fortune)",
+    "https://fortune.com/article/price-of-bitcoin-12-18-2026/"
+   ],
+   [
+    "Official dollar rate on December 18 (Mivzak Live, in Hebrew)",
+    "https://www.mivzaklive.co.il/archives/1021764"
    ],
    [
     "Euro-dollar reference rate (ECB)",
@@ -183,20 +191,16 @@
   ],
   "he": [
    [
-    "וול סטריט ביום חמישי, 17 בדצמבר (AP, דרך Yahoo Finance)",
-    "https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-214033744.html"
+    "וול סטריט, מיקרון, התשואות והזהב ביום שישי, 18 בדצמבר (Yahoo Finance)",
+    "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
    ],
    [
-    "סגירת נאסד״ק 100 ב־17 בדצמבר (finanzen.at, בגרמנית)",
-    "https://www.finanzen.at/nachrichten/aktien/handel-in-new-york-nasdaq-100-verbucht-schlussendlich-kraftige-zuschlage-1036846405"
+    "מדדי המניות בארה״ב ביום שישי, 18 בדצמבר (AP)",
+    "https://www.wral.com/news/ap/d4b68-how-major-us-stock-indexes-fared-friday-12-18-2026/"
    ],
    [
-    "אנבידיה, הבנק המרכזי האירופי והבנק המרכזי של אנגליה (Reuters, דרך AOL)",
-    "https://www.aol.com/articles/trading-day-nvidia-supercharges-wall-220137000.html"
-   ],
-   [
-    "השימוע בסנאט והתביעות לדמי אבטלה (Yahoo Finance)",
-    "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
+    "סגירת נאסד״ק 100 ב־18 בדצמבר (finanzen.at, בגרמנית)",
+    "https://www.finanzen.at/nachrichten/aktien/nasdaq-100-aktuell-nasdaq-100-letztendlich-im-plus-1036848000"
    ],
    [
     "הדוחות של מיקרון (הודעה רשמית, SEC)",
@@ -207,16 +211,24 @@
     "https://stockanalysis.com/news/boj-raises-rates-december-2026/"
    ],
    [
-    "אסיה, הין, האינפלציה ביפן והנפט ביום שישי (investingLive)",
-    "https://investinglive.com/news/investinglive-asia-pacific-market-news-wrap-japan-raises-rates-to-a-31-year-high/"
+    "הבנק המרכזי האירופי והבנק המרכזי של אנגליה (Reuters, דרך AOL)",
+    "https://www.aol.com/articles/trading-day-nvidia-supercharges-wall-220137000.html"
    ],
    [
-    "הבורסות באסיה והתשואות בארה״ב ביום שישי (Reuters)",
-    "https://lufkindailynews.com/news_reuters/business/asian-stocks-gain-after-us-tech-rally-yen-frail-as-boj-hikes/article_adff8876-0d9a-580c-bee9-387d2180eae0.html"
+    "התביעות לדמי אבטלה (Yahoo Finance)",
+    "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
    ],
    [
-    "השערים היציגים ב־17 בדצמבר (מבזק לייב)",
-    "https://www.mivzaklive.co.il/archives/1021458"
+    "מחירי הנפט ביום שישי (EnergyNow)",
+    "https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/"
+   ],
+   [
+    "מחיר הביטקוין ב־18 בדצמבר (Fortune)",
+    "https://fortune.com/article/price-of-bitcoin-12-18-2026/"
+   ],
+   [
+    "השערים היציגים ב־18 בדצמבר (מבזק לייב)",
+    "https://www.mivzaklive.co.il/archives/1021764"
    ],
    [
     "השער היציג של האירו מול הדולר (הבנק המרכזי האירופי)",
@@ -637,10 +649,10 @@
   }
  ],
  "marche": {
-  "d": "2026-12-17",
-  "spx": 7196.6,
-  "ndx": 27406.29,
-  "eurusd": 1.0711,
-  "usdils": 3.363
+  "d": "2026-12-18",
+  "spx": 7301.33,
+  "ndx": 27826.76,
+  "eurusd": 1.0704,
+  "usdils": 3.321
  }
 }
