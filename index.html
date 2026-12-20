@@ -580,12 +580,12 @@ window.__NA="AVGO 41 .8|ORCL 20 2.0|CRM 13 1.0|ADBE 14 0|AMD 54 0|CSCO 14 1.4|AC
 </script>
 <script>if(window.__LANG!=="he"&&window.__LANG!=="en"){(()=>{
 const CATS=[
- {k:'actions',n:'Actions',c:'var(--c1)',t:'#fff'},
- {k:'etf',n:'ETF',c:'var(--c2)',t:'#fff'},
+ {k:'cash',n:'Cash',c:'var(--c6)',t:'#fff'},
  {k:'oblig',n:'Obligations',c:'var(--c3)',t:'#fff'},
  {k:'or',n:'Or et matières premières',c:'var(--c4)',t:'#111'},
- {k:'crypto',n:'Crypto',c:'var(--c5)',t:'#fff'},
- {k:'cash',n:'Cash',c:'var(--c6)',t:'#fff'}];
+ {k:'etf',n:'ETF',c:'var(--c2)',t:'#fff'},
+ {k:'actions',n:'Actions',c:'var(--c1)',t:'#fff'},
+ {k:'crypto',n:'Crypto',c:'var(--c5)',t:'#fff'}];
 const CN=Object.fromEntries(CATS.map(c=>[c.k,c]));
 const GEO={US:'États-Unis',EU:'Europe',AS:'Chine / Asie',MO:'Moyen-Orient',MONDE:'Monde',Autres:'Autres pays',X:'Sans zone'};
 const RAW=[
@@ -1632,7 +1632,7 @@ function bForm(){const b=S.bd=S.bd||{k:'home',c:bCur()},re=b.k==='home'||b.k==='
 const totM=()=>{try{return JSON.parse(localStorage.getItem('si-tot'))||{}}catch(e){return{}}},inTot=(p,L)=>{const o=totM();if(p.id in o)return!!o[p.id];return !(L||[]).some(q=>q&&q.mode==='mine')||p.mode==='mine'},totL=L=>L.filter(p=>+p.amt>0&&inTot(p,L)),totSel=L=>L.length>1?`<div class="card soft" style="margin:0 0 14px"><p style="margin:0 0 8px"><b>Compter dans le total</b></p><div class="chips">${L.map(p=>`<button class="chip${inTot(p,L)?' on':''}" data-act="ptot" data-id="${esc(p.id)}" aria-pressed="${inTot(p,L)}">${inTot(p,L)?'✓ ':''}${esc(p.name)}</button>`).join('')}</div><p class="small" style="margin:8px 0 0">Coche seulement l'argent que tu as vraiment. Un portefeuille objectif ou une version améliorée ne doit pas compter en double avec ton portefeuille réel.</p></div>`:'';
 function wealth(L){const B=biens();if(!B.length)return'';const u=cuU(),to=bCur(),G={b:0,k:0,c:0,home:0,rent:0,proj:0,oth:0},M=v=>bM(v,to);
  for(const p of L){const v=toC(+p.amt||0,(p.cu||{}).money||LT.cur,to),ca=Math.min(100,Math.max(0,+((p.alloc||{}).cash)||0))/100;G.b+=v*(1-ca);G.k+=v*ca}const cs=u.cur&&u.cur!=='0'?toC(+u.have||0,u.money||LT.cur,to):0;G.c=cs;for(const x of B)G[x.k]+=toC(bNet(x),x.c,to);
- const K=['home','rent','proj','oth','b','k','c'],C={home:'#a0522d',rent:'#e07b39',proj:'#6b7280',oth:'#d64f86',b:'var(--c2)',k:'#e2a91c',c:'var(--c6)'},T=K.reduce((a,k)=>a+G[k],0),pos=K.filter(k=>G[k]>0),P=pos.reduce((a,k)=>a+G[k],0),pc=k=>Math.round(G[k]/P*100),miss=L.some(p=>!(+p.amt>0))||u.cur&&u.cur!=='0'&&!(+u.have>0),neg=B.some(x=>bNet(x)<0);
+ const K=['c','k','b','oth','proj','rent','home'],C={home:'#a0522d',rent:'#e07b39',proj:'#6b7280',oth:'#d64f86',b:'var(--c2)',k:'var(--c6)',c:'#e2a91c'},T=K.reduce((a,k)=>a+G[k],0),pos=K.filter(k=>G[k]>0),P=pos.reduce((a,k)=>a+G[k],0),pc=k=>Math.round(G[k]/P*100),miss=L.some(p=>!(+p.amt>0))||u.cur&&u.cur!=='0'&&!(+u.have>0),neg=B.some(x=>bNet(x)<0);
  const top=pos.slice().sort((a,b)=>G[b]-G[a])[0],k=[];
  if(top&&pos.length>0){const x=pc(top);k.push(x<=50?OW.k1ok:(top==='home'?OW.k1h:top==='b'?OW.k1b:top==='c'?OW.k1c:top==='k'?OW.k1k:OW.k1.replace('{g}',OW.g[top])).replace('{x}',x))}
  const liq=G.b+G.k+G.c+G.proj;if(P>0&&pos.some(z=>!['b','k','c','proj'].includes(z)))k.push(OW.k2.replace('{x}',Math.round(liq/P*100)).replace('{m}',M(liq)));
@@ -1642,7 +1642,7 @@ function wealth(L){const B=biens();if(!B.length)return'';const u=cuU(),to=bCur()
  const rn=B.filter(x=>x.k==='rent'&&x.r>0&&x.m>0),rr=rn.reduce((a,x)=>a+toC(x.r,x.c,to),0),rm=rn.reduce((a,x)=>a+toC(x.m,x.c,to),0);if(rm>0)k.push(OW.k5.replace('{x}',Math.round(rr/rm*100)));
  for(const x of B.filter(x=>x.k==='proj').slice(0,2))k.push(OW.k6.replace('{m}',bM(x.v,x.c)).replace('{y}',x.y?OW.ky.replace('{y}',x.y):''));
  const pct=v=>document.documentElement.lang==='fr'?v+' %':v+'%';
- return `<div class="card" id="wl"><h3>${OW.all}${ib('wealth')}</h3><div class="snum" style="margin:8px 0 12px;font-size:34px">${M(T)}</div>${P>0?`<div class="bar sm">${pos.slice().sort((x,y)=>G[y]-G[x]).map(z=>`<i data-v="${pc(z)}" style="width:${G[z]/P*100}%;background:${C[z]};color:${z==='k'||z==='rent'?'#1d1a12':'#fff'}!important"><b>${pct(pc(z))}</b></i>`).join('')}</div>`:''}<div style="margin-top:10px">${K.filter(z=>G[z]).sort((a,b)=>G[b]-G[a]).map(z=>`<div class="lrow"><em style="background:${C[z]}"></em><div style="justify-content:space-between;gap:10px"><span>${OW.g[z]}</span><span style="text-align:end">${M(G[z])}${G[z]>0?` <small style="color:var(--mut)">${pct(pc(z))}</small>`:''}</span></div></div>`).join('')}</div>${neg?`<p class="small" style="margin:10px 0 0">${OW.neg}</p>`:''}${miss?`<p class="small" style="margin:10px 0 0">${OW.miss}</p>`:''}</div>${k.length?`<div class="card" style="margin-top:14px"><h3>${OW.ks}</h3><ul class="pl" style="margin-top:8px">${k.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${L.length?`<h3 style="margin:28px 0 12px">${OW.mk}</h3>`:''}`}
+ return `<div class="card" id="wl"><h3>${OW.all}${ib('wealth')}</h3><div class="snum" style="margin:8px 0 12px;font-size:34px">${M(T)}</div>${P>0?`<div class="bar sm">${pos.map(z=>`<i data-v="${pc(z)}" style="width:${G[z]/P*100}%;background:${C[z]};color:${z==='c'||z==='rent'?'#1d1a12':'#fff'}!important"><b>${pct(pc(z))}</b></i>`).join('')}</div>`:''}<div style="margin-top:10px">${K.filter(z=>G[z]).map(z=>`<div class="lrow"><em style="background:${C[z]}"></em><div style="justify-content:space-between;gap:10px"><span>${OW.g[z]}</span><span style="text-align:end">${M(G[z])}${G[z]>0?` <small style="color:var(--mut)">${pct(pc(z))}</small>`:''}</span></div></div>`).join('')}</div>${neg?`<p class="small" style="margin:10px 0 0">${OW.neg}</p>`:''}${miss?`<p class="small" style="margin:10px 0 0">${OW.miss}</p>`:''}</div>${k.length?`<div class="card" style="margin-top:14px"><h3>${OW.ks}</h3><ul class="pl" style="margin-top:8px">${k.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${L.length?`<h3 style="margin:28px 0 12px">${OW.mk}</h3>`:''}`}
 
 function vPorts(){const L=ports(),H=hList().length,tab=S.ptab==='all'?'all':S.ptab==='hedge'&&H?'hedge':'list';
  if(S.ptab==='cush')return cushHTML();if(S.ptab==='bien')return bForm();
@@ -1912,12 +1912,12 @@ render();
 })()}</script>
 <script>if(window.__LANG==="en"){document.title="Super Investor";(()=>{
 const CATS=[
- {k:'actions',n:'Stocks',c:'var(--c1)',t:'#fff'},
- {k:'etf',n:'ETF',c:'var(--c2)',t:'#fff'},
+ {k:'cash',n:'Cash',c:'var(--c6)',t:'#fff'},
  {k:'oblig',n:'Bonds',c:'var(--c3)',t:'#fff'},
  {k:'or',n:'Gold & commodities',c:'var(--c4)',t:'#111'},
- {k:'crypto',n:'Crypto',c:'var(--c5)',t:'#fff'},
- {k:'cash',n:'Cash',c:'var(--c6)',t:'#fff'}];
+ {k:'etf',n:'ETF',c:'var(--c2)',t:'#fff'},
+ {k:'actions',n:'Stocks',c:'var(--c1)',t:'#fff'},
+ {k:'crypto',n:'Crypto',c:'var(--c5)',t:'#fff'}];
 const CN=Object.fromEntries(CATS.map(c=>[c.k,c]));
 const GEO={US:'United States',EU:'Europe',AS:'China / Asia',MO:'Middle East',MONDE:'World',Autres:'Other countries',X:'No region'};
 const RAW=[
@@ -2964,7 +2964,7 @@ function bForm(){const b=S.bd=S.bd||{k:'home',c:bCur()},re=b.k==='home'||b.k==='
 const totM=()=>{try{return JSON.parse(localStorage.getItem('si-tot'))||{}}catch(e){return{}}},inTot=(p,L)=>{const o=totM();if(p.id in o)return!!o[p.id];return !(L||[]).some(q=>q&&q.mode==='mine')||p.mode==='mine'},totL=L=>L.filter(p=>+p.amt>0&&inTot(p,L)),totSel=L=>L.length>1?`<div class="card soft" style="margin:0 0 14px"><p style="margin:0 0 8px"><b>Count in the total</b></p><div class="chips">${L.map(p=>`<button class="chip${inTot(p,L)?' on':''}" data-act="ptot" data-id="${esc(p.id)}" aria-pressed="${inTot(p,L)}">${inTot(p,L)?'✓ ':''}${esc(p.name)}</button>`).join('')}</div><p class="small" style="margin:8px 0 0">Tick only the money you really have. A target portfolio or an improved version shouldn't be counted twice alongside your real portfolio.</p></div>`:'';
 function wealth(L){const B=biens();if(!B.length)return'';const u=cuU(),to=bCur(),G={b:0,k:0,c:0,home:0,rent:0,proj:0,oth:0},M=v=>bM(v,to);
  for(const p of L){const v=toC(+p.amt||0,(p.cu||{}).money||LT.cur,to),ca=Math.min(100,Math.max(0,+((p.alloc||{}).cash)||0))/100;G.b+=v*(1-ca);G.k+=v*ca}const cs=u.cur&&u.cur!=='0'?toC(+u.have||0,u.money||LT.cur,to):0;G.c=cs;for(const x of B)G[x.k]+=toC(bNet(x),x.c,to);
- const K=['home','rent','proj','oth','b','k','c'],C={home:'#a0522d',rent:'#e07b39',proj:'#6b7280',oth:'#d64f86',b:'var(--c2)',k:'#e2a91c',c:'var(--c6)'},T=K.reduce((a,k)=>a+G[k],0),pos=K.filter(k=>G[k]>0),P=pos.reduce((a,k)=>a+G[k],0),pc=k=>Math.round(G[k]/P*100),miss=L.some(p=>!(+p.amt>0))||u.cur&&u.cur!=='0'&&!(+u.have>0),neg=B.some(x=>bNet(x)<0);
+ const K=['c','k','b','oth','proj','rent','home'],C={home:'#a0522d',rent:'#e07b39',proj:'#6b7280',oth:'#d64f86',b:'var(--c2)',k:'var(--c6)',c:'#e2a91c'},T=K.reduce((a,k)=>a+G[k],0),pos=K.filter(k=>G[k]>0),P=pos.reduce((a,k)=>a+G[k],0),pc=k=>Math.round(G[k]/P*100),miss=L.some(p=>!(+p.amt>0))||u.cur&&u.cur!=='0'&&!(+u.have>0),neg=B.some(x=>bNet(x)<0);
  const top=pos.slice().sort((a,b)=>G[b]-G[a])[0],k=[];
  if(top&&pos.length>0){const x=pc(top);k.push(x<=50?OW.k1ok:(top==='home'?OW.k1h:top==='b'?OW.k1b:top==='c'?OW.k1c:top==='k'?OW.k1k:OW.k1.replace('{g}',OW.g[top])).replace('{x}',x))}
  const liq=G.b+G.k+G.c+G.proj;if(P>0&&pos.some(z=>!['b','k','c','proj'].includes(z)))k.push(OW.k2.replace('{x}',Math.round(liq/P*100)).replace('{m}',M(liq)));
@@ -2974,7 +2974,7 @@ function wealth(L){const B=biens();if(!B.length)return'';const u=cuU(),to=bCur()
  const rn=B.filter(x=>x.k==='rent'&&x.r>0&&x.m>0),rr=rn.reduce((a,x)=>a+toC(x.r,x.c,to),0),rm=rn.reduce((a,x)=>a+toC(x.m,x.c,to),0);if(rm>0)k.push(OW.k5.replace('{x}',Math.round(rr/rm*100)));
  for(const x of B.filter(x=>x.k==='proj').slice(0,2))k.push(OW.k6.replace('{m}',bM(x.v,x.c)).replace('{y}',x.y?OW.ky.replace('{y}',x.y):''));
  const pct=v=>document.documentElement.lang==='fr'?v+' %':v+'%';
- return `<div class="card" id="wl"><h3>${OW.all}${ib('wealth')}</h3><div class="snum" style="margin:8px 0 12px;font-size:34px">${M(T)}</div>${P>0?`<div class="bar sm">${pos.slice().sort((x,y)=>G[y]-G[x]).map(z=>`<i data-v="${pc(z)}" style="width:${G[z]/P*100}%;background:${C[z]};color:${z==='k'||z==='rent'?'#1d1a12':'#fff'}!important"><b>${pct(pc(z))}</b></i>`).join('')}</div>`:''}<div style="margin-top:10px">${K.filter(z=>G[z]).sort((a,b)=>G[b]-G[a]).map(z=>`<div class="lrow"><em style="background:${C[z]}"></em><div style="justify-content:space-between;gap:10px"><span>${OW.g[z]}</span><span style="text-align:end">${M(G[z])}${G[z]>0?` <small style="color:var(--mut)">${pct(pc(z))}</small>`:''}</span></div></div>`).join('')}</div>${neg?`<p class="small" style="margin:10px 0 0">${OW.neg}</p>`:''}${miss?`<p class="small" style="margin:10px 0 0">${OW.miss}</p>`:''}</div>${k.length?`<div class="card" style="margin-top:14px"><h3>${OW.ks}</h3><ul class="pl" style="margin-top:8px">${k.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${L.length?`<h3 style="margin:28px 0 12px">${OW.mk}</h3>`:''}`}
+ return `<div class="card" id="wl"><h3>${OW.all}${ib('wealth')}</h3><div class="snum" style="margin:8px 0 12px;font-size:34px">${M(T)}</div>${P>0?`<div class="bar sm">${pos.map(z=>`<i data-v="${pc(z)}" style="width:${G[z]/P*100}%;background:${C[z]};color:${z==='c'||z==='rent'?'#1d1a12':'#fff'}!important"><b>${pct(pc(z))}</b></i>`).join('')}</div>`:''}<div style="margin-top:10px">${K.filter(z=>G[z]).map(z=>`<div class="lrow"><em style="background:${C[z]}"></em><div style="justify-content:space-between;gap:10px"><span>${OW.g[z]}</span><span style="text-align:end">${M(G[z])}${G[z]>0?` <small style="color:var(--mut)">${pct(pc(z))}</small>`:''}</span></div></div>`).join('')}</div>${neg?`<p class="small" style="margin:10px 0 0">${OW.neg}</p>`:''}${miss?`<p class="small" style="margin:10px 0 0">${OW.miss}</p>`:''}</div>${k.length?`<div class="card" style="margin-top:14px"><h3>${OW.ks}</h3><ul class="pl" style="margin-top:8px">${k.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${L.length?`<h3 style="margin:28px 0 12px">${OW.mk}</h3>`:''}`}
 
 function vPorts(){const L=ports(),H=hList().length,tab=S.ptab==='all'?'all':S.ptab==='hedge'&&H?'hedge':'list';
  if(S.ptab==='cush')return cushHTML();if(S.ptab==='bien')return bForm();
@@ -3244,12 +3244,12 @@ render();
 })()}</script>
 <script>if(window.__LANG==="he"){document.title="סופר אינווסטור";(()=>{
 const CATS=[
- {k:'actions',n:'מניות',c:'var(--c1)',t:'#fff'},
- {k:'etf',n:'ETF',c:'var(--c2)',t:'#fff'},
+ {k:'cash',n:'מזומן',c:'var(--c6)',t:'#fff'},
  {k:'oblig',n:'אג״ח',c:'var(--c3)',t:'#fff'},
  {k:'or',n:'זהב וסחורות',c:'var(--c4)',t:'#111'},
- {k:'crypto',n:'קריפטו',c:'var(--c5)',t:'#fff'},
- {k:'cash',n:'מזומן',c:'var(--c6)',t:'#fff'}];
+ {k:'etf',n:'ETF',c:'var(--c2)',t:'#fff'},
+ {k:'actions',n:'מניות',c:'var(--c1)',t:'#fff'},
+ {k:'crypto',n:'קריפטו',c:'var(--c5)',t:'#fff'}];
 const CN=Object.fromEntries(CATS.map(c=>[c.k,c]));
 const GEO={US:'ארה״ב',EU:'אירופה',AS:'סין / אסיה',MO:'המזרח התיכון',MONDE:'עולמי',Autres:'מדינות אחרות',X:'ללא אזור'};
 const RAW=[
@@ -4296,7 +4296,7 @@ function bForm(){const b=S.bd=S.bd||{k:'home',c:bCur()},re=b.k==='home'||b.k==='
 const totM=()=>{try{return JSON.parse(localStorage.getItem('si-tot'))||{}}catch(e){return{}}},inTot=(p,L)=>{const o=totM();if(p.id in o)return!!o[p.id];return !(L||[]).some(q=>q&&q.mode==='mine')||p.mode==='mine'},totL=L=>L.filter(p=>+p.amt>0&&inTot(p,L)),totSel=L=>L.length>1?`<div class="card soft" style="margin:0 0 14px"><p style="margin:0 0 8px"><b>לספור בסכום הכולל</b></p><div class="chips">${L.map(p=>`<button class="chip${inTot(p,L)?' on':''}" data-act="ptot" data-id="${esc(p.id)}" aria-pressed="${inTot(p,L)}">${inTot(p,L)?'✓ ':''}${esc(p.name)}</button>`).join('')}</div><p class="small" style="margin:8px 0 0">לסמן רק את הכסף שבאמת קיים. תיק יעד או גרסה משופרת לא צריכים להיספר פעמיים לצד התיק האמיתי.</p></div>`:'';
 function wealth(L){const B=biens();if(!B.length)return'';const u=cuU(),to=bCur(),G={b:0,k:0,c:0,home:0,rent:0,proj:0,oth:0},M=v=>bM(v,to);
  for(const p of L){const v=toC(+p.amt||0,(p.cu||{}).money||LT.cur,to),ca=Math.min(100,Math.max(0,+((p.alloc||{}).cash)||0))/100;G.b+=v*(1-ca);G.k+=v*ca}const cs=u.cur&&u.cur!=='0'?toC(+u.have||0,u.money||LT.cur,to):0;G.c=cs;for(const x of B)G[x.k]+=toC(bNet(x),x.c,to);
- const K=['home','rent','proj','oth','b','k','c'],C={home:'#a0522d',rent:'#e07b39',proj:'#6b7280',oth:'#d64f86',b:'var(--c2)',k:'#e2a91c',c:'var(--c6)'},T=K.reduce((a,k)=>a+G[k],0),pos=K.filter(k=>G[k]>0),P=pos.reduce((a,k)=>a+G[k],0),pc=k=>Math.round(G[k]/P*100),miss=L.some(p=>!(+p.amt>0))||u.cur&&u.cur!=='0'&&!(+u.have>0),neg=B.some(x=>bNet(x)<0);
+ const K=['c','k','b','oth','proj','rent','home'],C={home:'#a0522d',rent:'#e07b39',proj:'#6b7280',oth:'#d64f86',b:'var(--c2)',k:'var(--c6)',c:'#e2a91c'},T=K.reduce((a,k)=>a+G[k],0),pos=K.filter(k=>G[k]>0),P=pos.reduce((a,k)=>a+G[k],0),pc=k=>Math.round(G[k]/P*100),miss=L.some(p=>!(+p.amt>0))||u.cur&&u.cur!=='0'&&!(+u.have>0),neg=B.some(x=>bNet(x)<0);
  const top=pos.slice().sort((a,b)=>G[b]-G[a])[0],k=[];
  if(top&&pos.length>0){const x=pc(top);k.push(x<=50?OW.k1ok:(top==='home'?OW.k1h:top==='b'?OW.k1b:top==='c'?OW.k1c:top==='k'?OW.k1k:OW.k1.replace('{g}',OW.g[top])).replace('{x}',x))}
  const liq=G.b+G.k+G.c+G.proj;if(P>0&&pos.some(z=>!['b','k','c','proj'].includes(z)))k.push(OW.k2.replace('{x}',Math.round(liq/P*100)).replace('{m}',M(liq)));
@@ -4306,7 +4306,7 @@ function wealth(L){const B=biens();if(!B.length)return'';const u=cuU(),to=bCur()
  const rn=B.filter(x=>x.k==='rent'&&x.r>0&&x.m>0),rr=rn.reduce((a,x)=>a+toC(x.r,x.c,to),0),rm=rn.reduce((a,x)=>a+toC(x.m,x.c,to),0);if(rm>0)k.push(OW.k5.replace('{x}',Math.round(rr/rm*100)));
  for(const x of B.filter(x=>x.k==='proj').slice(0,2))k.push(OW.k6.replace('{m}',bM(x.v,x.c)).replace('{y}',x.y?OW.ky.replace('{y}',x.y):''));
  const pct=v=>document.documentElement.lang==='fr'?v+' %':v+'%';
- return `<div class="card" id="wl"><h3>${OW.all}${ib('wealth')}</h3><div class="snum" style="margin:8px 0 12px;font-size:34px">${M(T)}</div>${P>0?`<div class="bar sm">${pos.slice().sort((x,y)=>G[y]-G[x]).map(z=>`<i data-v="${pc(z)}" style="width:${G[z]/P*100}%;background:${C[z]};color:${z==='k'||z==='rent'?'#1d1a12':'#fff'}!important"><b>${pct(pc(z))}</b></i>`).join('')}</div>`:''}<div style="margin-top:10px">${K.filter(z=>G[z]).sort((a,b)=>G[b]-G[a]).map(z=>`<div class="lrow"><em style="background:${C[z]}"></em><div style="justify-content:space-between;gap:10px"><span>${OW.g[z]}</span><span style="text-align:end">${M(G[z])}${G[z]>0?` <small style="color:var(--mut)">${pct(pc(z))}</small>`:''}</span></div></div>`).join('')}</div>${neg?`<p class="small" style="margin:10px 0 0">${OW.neg}</p>`:''}${miss?`<p class="small" style="margin:10px 0 0">${OW.miss}</p>`:''}</div>${k.length?`<div class="card" style="margin-top:14px"><h3>${OW.ks}</h3><ul class="pl" style="margin-top:8px">${k.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${L.length?`<h3 style="margin:28px 0 12px">${OW.mk}</h3>`:''}`}
+ return `<div class="card" id="wl"><h3>${OW.all}${ib('wealth')}</h3><div class="snum" style="margin:8px 0 12px;font-size:34px">${M(T)}</div>${P>0?`<div class="bar sm">${pos.map(z=>`<i data-v="${pc(z)}" style="width:${G[z]/P*100}%;background:${C[z]};color:${z==='c'||z==='rent'?'#1d1a12':'#fff'}!important"><b>${pct(pc(z))}</b></i>`).join('')}</div>`:''}<div style="margin-top:10px">${K.filter(z=>G[z]).map(z=>`<div class="lrow"><em style="background:${C[z]}"></em><div style="justify-content:space-between;gap:10px"><span>${OW.g[z]}</span><span style="text-align:end">${M(G[z])}${G[z]>0?` <small style="color:var(--mut)">${pct(pc(z))}</small>`:''}</span></div></div>`).join('')}</div>${neg?`<p class="small" style="margin:10px 0 0">${OW.neg}</p>`:''}${miss?`<p class="small" style="margin:10px 0 0">${OW.miss}</p>`:''}</div>${k.length?`<div class="card" style="margin-top:14px"><h3>${OW.ks}</h3><ul class="pl" style="margin-top:8px">${k.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${L.length?`<h3 style="margin:28px 0 12px">${OW.mk}</h3>`:''}`}
 
 function vPorts(){const L=ports(),H=hList().length,tab=S.ptab==='all'?'all':S.ptab==='hedge'&&H?'hedge':'list';
  if(S.ptab==='cush')return cushHTML();if(S.ptab==='bien')return bForm();
