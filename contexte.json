@@ -1,9 +1,9 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "fr": [
   [
    "Troisième jour de hausse à Wall Street",
-   "Vendredi, le S&P 500 a gagné 1,5 %, à 7 301 points, et le Nasdaq-100 1,5 %, à 27 827 points. Sur la semaine, le S&P 500 a pris 3,3 %.",
+   "Vendredi, le S&P 500 a gagné 1,5 %, à 7 301 points, et le Nasdaq-100 1,5 %, à 27 827 points. Sur la semaine, le S&P 500 a pris 3,3 %, et 6,7 % depuis janvier.",
    "Après plusieurs jours de baisse en début de mois, les actions des grandes entreprises de technologie ont tiré les indices vers le haut."
   ],
   [
@@ -28,14 +28,14 @@
   ],
   [
    "Le Bitcoin recule, le shekel se renforce",
-   "Vendredi, le Bitcoin valait environ 44 500 $, environ 30 % de moins qu'il y a un mois. Le même jour, le dollar a baissé de 1,25 %, à 3,321 shekels (taux officiel).",
+   "Vendredi, le Bitcoin valait environ 44 500 $, environ 30 % de moins qu'il y a un mois. Depuis janvier, il a perdu près de la moitié de sa valeur. Le même jour, le dollar a baissé de 1,25 %, à 3,321 shekels (taux officiel).",
    "Le Bitcoin peut monter ou baisser très fort en peu de temps. Quand le shekel monte, les produits importés coûtent un peu moins cher."
   ]
  ],
  "en": [
   [
    "Third day of gains on Wall Street",
-   "On Friday, the S&P 500 gained 1.5% to 7,301 points, and the Nasdaq-100 rose 1.5% to 27,827 points. For the week, the S&P 500 rose 3.3%.",
+   "On Friday, the S&P 500 gained 1.5% to 7,301 points, and the Nasdaq-100 rose 1.5% to 27,827 points. For the week, the S&P 500 rose 3.3%, and 6.7% since January.",
    "After several days of losses earlier in the month, shares of big technology companies pulled the indexes higher."
   ],
   [
@@ -60,14 +60,14 @@
   ],
   [
    "Bitcoin falls, the shekel strengthens",
-   "On Friday, Bitcoin was worth about $44,500, roughly 30% less than a month ago. The same day, the dollar fell 1.25% to 3.321 shekels (official rate).",
+   "On Friday, Bitcoin was worth about $44,500, roughly 30% less than a month ago. Since January, it has lost almost half its value. The same day, the dollar fell 1.25% to 3.321 shekels (official rate).",
    "Bitcoin can rise or fall very sharply in a short time. When the shekel rises, imported goods cost a little less."
   ]
  ],
  "he": [
   [
    "יום שלישי של עליות בוול סטריט",
-   "ביום שישי עלה מדד S&P 500 ב־1.5% ל־7,301 נקודות, ומדד נאסד״ק 100 עלה ב־1.5% ל־27,827 נקודות. בכל השבוע עלה S&P 500 ב־3.3%.",
+   "ביום שישי עלה מדד S&P 500 ב־1.5% ל־7,301 נקודות, ומדד נאסד״ק 100 עלה ב־1.5% ל־27,827 נקודות. בכל השבוע עלה S&P 500 ב־3.3%, ומתחילת השנה ב־6.7%.",
    "אחרי כמה ימי ירידות בתחילת החודש, המניות של חברות הטכנולוגיה הגדולות משכו את המדדים למעלה."
   ],
   [
@@ -92,7 +92,7 @@
   ],
   [
    "הביטקוין יורד, השקל מתחזק",
-   "ביום שישי עמד הביטקוין על כ־44,500 $, כ־30% פחות מלפני חודש. באותו יום ירד הדולר ב־1.25% ל־3.321 שקלים (השער היציג).",
+   "ביום שישי עמד הביטקוין על כ־44,500 $, כ־30% פחות מלפני חודש. מתחילת השנה הוא איבד כמעט חצי מערכו. באותו יום ירד הדולר ב־1.25% ל־3.321 שקלים (השער היציג).",
    "הביטקוין יכול לעלות או לרדת חזק מאוד בזמן קצר. כשהשקל מתחזק, מוצרים מיובאים מתייקרים פחות."
   ]
  ],
@@ -133,6 +133,10 @@
    [
     "Prix du Bitcoin le 18 décembre (Fortune)",
     "https://fortune.com/article/price-of-bitcoin-12-18-2026/"
+   ],
+   [
+    "Le Bitcoin en 2026 (Reuters, via Investing.com)",
+    "https://www.investing.com/news/economy-news/bitcoin-likely-to-remain-subdued-next-year-after-a-painful-2026-5094743"
    ],
    [
     "Taux officiel du dollar le 18 décembre (Mivzak Live, en hébreu)",
@@ -181,6 +185,10 @@
     "https://fortune.com/article/price-of-bitcoin-12-18-2026/"
    ],
    [
+    "Bitcoin in 2026 (Reuters, via Investing.com)",
+    "https://www.investing.com/news/economy-news/bitcoin-likely-to-remain-subdued-next-year-after-a-painful-2026-5094743"
+   ],
+   [
     "Official dollar rate on December 18 (Mivzak Live, in Hebrew)",
     "https://www.mivzaklive.co.il/archives/1021764"
    ],
@@ -227,6 +235,10 @@
     "https://fortune.com/article/price-of-bitcoin-12-18-2026/"
    ],
    [
+    "הביטקוין ב־2026 (Reuters, דרך Investing.com)",
+    "https://www.investing.com/news/economy-news/bitcoin-likely-to-remain-subdued-next-year-after-a-painful-2026-5094743"
+   ],
+   [
     "השערים היציגים ב־18 בדצמבר (מבזק לייב)",
     "https://www.mivzaklive.co.il/archives/1021764"
    ],
@@ -237,42 +249,6 @@
   ]
  },
  "agenda": [
-  {
-   "t": "2026-12-04T13:30:00Z",
-   "k": "job",
-   "fr": [
-    "Emploi aux États-Unis",
-    "Combien d'emplois ont été créés en novembre."
-   ],
-   "en": [
-    "US jobs report",
-    "How many jobs were created in November."
-   ],
-   "he": [
-    "נתוני התעסוקה בארה״ב",
-    "כמה משרות נוספו בנובמבר."
-   ],
-   "p": {
-    "fr": "+144 000",
-    "en": "+144,000",
-    "he": "+144,000"
-   },
-   "e": {
-    "fr": "+86 000",
-    "en": "+86,000",
-    "he": "+86,000"
-   },
-   "r": {
-    "fr": "−6 000",
-    "en": "−6,000",
-    "he": "−6,000"
-   },
-   "a": {
-    "fr": "Moins bien que prévu : 6 000 emplois perdus, alors qu'on en attendait 86 000 de plus. Le chômage baisse quand même un peu, de 4,1 % à 4 %.",
-    "en": "Worse than expected: 6,000 jobs lost, when 86,000 more were expected. Unemployment still edged down, from 4.1% to 4%.",
-    "he": "פחות טוב מהצפוי: אבדו 6,000 משרות, בעוד שהצפי היה לתוספת של 86,000. האבטלה בכל זאת ירדה מעט, מ־4.1% ל־4%."
-   }
-  },
   {
    "t": "2026-12-09T19:00:00Z",
    "fr": [
