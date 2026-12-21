@@ -1,38 +1,38 @@
 {
- "d": "2026-12-14",
+ "d": "2026-12-21",
  "fr": [
   "Situation actuelle",
-  "La bourse américaine est environ 10 % sous son sommet d'octobre : c'est à la limite d'une correction, pas un krach. La tech a baissé de plus de 20 %. Depuis janvier, l'or a perdu un tiers et le Bitcoin environ la moitié.",
-  "En cause : inflation, nouvelle hausse des taux aux États-Unis, doutes sur l'IA et tensions au détroit d'Ormuz."
+  "La bourse américaine a rebondi la semaine dernière : elle est environ 7 % sous son sommet d'octobre. C'est une baisse légère, plus une correction. La tech remonte mais reste plus de 10 % sous son sommet. Depuis janvier, l'or a perdu près d'un tiers et le Bitcoin environ la moitié.",
+  "En cause : inflation encore élevée, hausses des taux aux États-Unis et en Europe, doutes sur l'IA et tensions au détroit d'Ormuz."
  ],
  "en": [
   "Current situation",
-  "US stocks are about 10% below their October peak: on the edge of a correction, not a crash. Tech has fallen more than 20%. Since January, gold has lost a third and Bitcoin about half.",
-  "The causes: inflation, another US rate hike, doubts about AI and tensions in the Strait of Hormuz."
+  "US stocks bounced back last week: they are about 7% below their October peak. That is a mild decline, no longer a correction. Tech is recovering but is still more than 10% below its peak. Since January, gold has lost almost a third and Bitcoin about half.",
+  "The causes: still-high inflation, rate hikes in the US and Europe, doubts about AI and tensions in the Strait of Hormuz."
  ],
  "he": [
   "המצב הנוכחי",
-  "הבורסה האמריקאית נמצאת כ־10% מתחת לשיא של אוקטובר: על סף תיקון, לא קריסה. הטכנולוגיה ירדה ביותר מ־20%. מאז ינואר הזהב איבד שליש והביטקוין בערך חצי.",
-  "הסיבות: אינפלציה, העלאת ריבית נוספת בארצות הברית, ספקות לגבי הבינה המלאכותית ומתיחות במצר הורמוז."
+  "הבורסה האמריקאית התאוששה בשבוע שעבר: היא נמצאת כ־7% מתחת לשיא של אוקטובר. זו ירידה קלה, כבר לא תיקון. הטכנולוגיה מתאוששת, אבל עדיין נמצאת יותר מ־10% מתחת לשיא. מאז ינואר הזהב איבד כמעט שליש והביטקוין בערך חצי.",
+  "הסיבות: אינפלציה שעדיין גבוהה, העלאות ריבית בארצות הברית ובאירופה, ספקות לגבי הבינה המלאכותית ומתיחות במצר הורמוז."
  ],
  "sec": {
-  "Tech": 22,
-  "Communication": 12,
-  "Consommation": 10,
+  "Tech": 15,
+  "Communication": 10,
+  "Consommation": 8,
   "Conso. de base": 0,
-  "Santé": 0,
+  "Santé": 1,
   "Finance": 5,
   "Industrie": 8,
-  "Énergie": 12,
-  "Matériaux": 6,
-  "Services publics": 3,
+  "Énergie": 10,
+  "Matériaux": 8,
+  "Services publics": 1,
   "Immobilier": 8,
-  "_": 10
+  "_": 7
  },
  "oblig": {
   "AGG": 4,
-  "UST": 7,
-  "USL": 12,
+  "UST": 8,
+  "USL": 13,
   "IGC": 5,
   "EIG": 4,
   "HY": 3,
@@ -48,21 +48,21 @@
  "autre": {
   "BTC": 50,
   "crypto": 60,
-  "GLD": 33,
-  "OIL": 25,
+  "GLD": 32,
+  "OIL": 23,
   "CMD": 5,
   "or": 20
  },
  "f": {
   "tech": {
-   "fr": "{x} en tech et réseaux sociaux : c'est ce qui a le plus baissé en bourse.",
-   "en": "{x} in tech and social media: what has fallen most in the stock market.",
-   "he": "{x} בטכנולוגיה וברשתות חברתיות: מה שירד הכי הרבה בבורסה."
+   "fr": "{x} en tech et réseaux sociaux : elle remonte, mais reste ce qui a le plus baissé en bourse.",
+   "en": "{x} in tech and social media: recovering, but still what has fallen most in the stock market.",
+   "he": "{x} בטכנולוגיה וברשתות חברתיות: יש התאוששות, אבל זה עדיין מה שירד הכי הרבה בבורסה."
   },
   "or": {
-   "fr": "{x} en or : il a perdu un tiers depuis janvier.",
-   "en": "{x} in gold: it has lost a third since January.",
-   "he": "{x} בזהב: הוא איבד שליש מאז ינואר."
+   "fr": "{x} en or : il a perdu près d'un tiers depuis janvier.",
+   "en": "{x} in gold: it has lost almost a third since January.",
+   "he": "{x} בזהב: הוא איבד כמעט שליש מאז ינואר."
   },
   "crypto": {
    "fr": "{x} en crypto : elle a perdu environ la moitié depuis janvier.",
@@ -70,9 +70,9 @@
    "he": "{x} בקריפטו: הוא איבד בערך חצי מאז ינואר."
   },
   "oblig": {
-   "fr": "{x} en obligations plus longues : leur prix baisse tant que les taux montent.",
-   "en": "{x} in longer bonds: their price falls as long as rates rise.",
-   "he": "{x} באג״ח ארוכות יותר: המחיר שלהן יורד כל עוד הריבית עולה."
+   "fr": "{x} en obligations plus longues : leur prix a encore baissé, car les taux ont monté.",
+   "en": "{x} in longer bonds: their price fell again, because rates went up.",
+   "he": "{x} באג״ח ארוכות יותר: המחיר שלהן ירד שוב, כי הריבית עלתה."
   },
   "court": {
    "fr": "{x} en placements courts : un bon point, ils profitent des taux élevés.",
