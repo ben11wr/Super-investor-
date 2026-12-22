@@ -1,14 +1,14 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "fr": [
   [
-   "Semaine courte à Wall Street",
-   "Vendredi, le S&P 500 a fini à 7 301 points (+1,5 %) et le Nasdaq-100 à 27 827 points (+1,5 %). Cette semaine, la Bourse de New York fermera plus tôt jeudi et restera fermée vendredi pour Noël.",
+   "Quatrième hausse de suite à Wall Street",
+   "Lundi, le S&P 500 a fini à 7 349 points (+0,7 %) et le Nasdaq-100 à 27 898 points (+0,3 %). Cette semaine, la Bourse de New York fermera plus tôt jeudi et restera fermée vendredi pour Noël.",
    "Mercredi, l'indice d'inflation préféré de la Fed (PCE) sera publié. Pendant les fêtes, il y a peu d'échanges, et les prix peuvent bouger plus fort."
   ],
   [
-   "Les États-Unis veulent freiner les puces vers la Chine",
-   "Dimanche, le Sénat américain a voté à l'unanimité un texte qui interdit d'exporter les puces d'intelligence artificielle les plus puissantes vers des pays comme la Chine ou l'Iran. La Chambre des représentants pourrait le voter dès lundi.",
+   "Le Congrès américain vote des limites sur les puces",
+   "Lundi, la Chambre des représentants a voté par 331 voix contre 0 le texte déjà adopté par le Sénat : il limite la vente des puces d'intelligence artificielle les plus puissantes à des pays comme la Chine. Le texte est maintenant sur le bureau du président Trump, qui n'a pas encore dit s'il le signera.",
    "Des entreprises comme Nvidia vendent beaucoup de puces à l'étranger : de nouvelles règles peuvent changer leurs ventes."
   ],
   [
@@ -17,30 +17,30 @@
    "Les décisions des banques centrales changent le prix du crédit et font bouger les monnaies."
   ],
   [
-   "Les taux longs américains près de 5 %",
-   "Vendredi, le taux des emprunts d'État américains à 10 ans était proche de 4,98 %, contre 4,90 % mercredi. Les nouvelles inscriptions au chômage sont tombées à 181 000 en une semaine, moins que prévu.",
-   "Peu de licenciements montrent une économie solide, mais cela peut pousser la Fed à garder des taux hauts. Quand ces taux montent, les obligations déjà achetées perdent de la valeur."
+   "Les taux longs américains au-dessus de 5 %",
+   "Lundi, le taux des emprunts d'État américains à 10 ans est monté à 5,01 %, contre 4,98 % vendredi. Celui à 30 ans a atteint 5,40 %.",
+   "Quand ces taux montent, emprunter coûte plus cher, et les obligations déjà achetées perdent de la valeur."
   ],
   [
-   "Le pétrole continue de monter",
-   "Lundi matin en Asie, le Brent gagnait environ 0,7 %, à près de 90,6 $. La semaine dernière, l'Iran a frappé au moins huit pétroliers au Moyen-Orient, et d'autres navires ont été touchés près du détroit d'Ormuz ce week-end.",
+   "Le pétrole au-dessus de 90 $",
+   "Lundi, le Brent a gagné 0,7 %, à 90,61 $ le baril. Les attaques de l'Iran contre des pétroliers au Moyen-Orient et des frappes sur un port saoudien font craindre des problèmes d'approvisionnement.",
    "Un pétrole plus cher peut pousser l'inflation, car le transport et l'énergie coûtent plus cher."
   ],
   [
-   "Le Bitcoin recule, le shekel se renforce",
-   "Vendredi, le Bitcoin valait environ 44 500 $, environ 30 % de moins qu'il y a un mois. Depuis janvier, il a perdu près de la moitié de sa valeur. Le même jour, le dollar a baissé de 1,25 %, à 3,321 shekels (taux officiel).",
-   "Le Bitcoin peut monter ou baisser très fort en peu de temps. Quand le shekel monte, les produits importés coûtent un peu moins cher."
+   "Le Bitcoin recule encore",
+   "Lundi, le Bitcoin valait environ 45 000 $, en baisse d'environ 2 % sur la journée. Depuis janvier, il a perdu près de la moitié de sa valeur. Le même jour, le dollar valait 3,327 shekels (taux officiel), en hausse de 0,18 %.",
+   "Le Bitcoin peut monter ou baisser très fort en peu de temps. Le prix du dollar en shekels change le coût des produits importés."
   ]
  ],
  "en": [
   [
-   "A short week on Wall Street",
-   "On Friday, the S&P 500 ended at 7,301 points (+1.5%) and the Nasdaq-100 at 27,827 points (+1.5%). This week, the New York Stock Exchange will close early on Thursday and stay closed on Friday for Christmas.",
+   "A fourth straight gain on Wall Street",
+   "On Monday, the S&P 500 ended at 7,349 points (+0.7%) and the Nasdaq-100 at 27,898 points (+0.3%). This week, the New York Stock Exchange will close early on Thursday and stay closed on Friday for Christmas.",
    "On Wednesday, the Fed's favorite inflation gauge (PCE) will be published. During the holidays, trading is thin, and prices can move more sharply."
   ],
   [
-   "The US wants to curb chip sales to China",
-   "On Sunday, the US Senate unanimously passed a bill that bans exporting the most powerful artificial intelligence chips to countries such as China or Iran. The House of Representatives could vote on it as soon as Monday.",
+   "The US Congress passes limits on chips",
+   "On Monday, the House of Representatives voted 331 to 0 for the bill already passed by the Senate: it limits sales of the most powerful artificial intelligence chips to countries such as China. The bill now goes to President Trump, who has not yet said whether he will sign it.",
    "Companies like Nvidia sell many chips abroad: new rules can change their sales."
   ],
   [
@@ -49,30 +49,30 @@
    "Central bank decisions change the cost of borrowing and move currencies."
   ],
   [
-   "US long-term rates near 5%",
-   "On Friday, the 10-year US government bond yield was close to 4.98%, up from 4.90% on Wednesday. New unemployment claims fell to 181,000 in one week, fewer than expected.",
-   "Few layoffs show a solid economy, but that can push the Fed to keep rates high. When these rates rise, bonds already bought lose value."
+   "US long-term rates above 5%",
+   "On Monday, the 10-year US government bond yield rose to 5.01%, up from 4.98% on Friday. The 30-year yield reached 5.40%.",
+   "When these rates rise, borrowing costs more, and bonds already bought lose value."
   ],
   [
-   "Oil keeps rising",
-   "On Monday morning in Asia, Brent was up about 0.7% at nearly $90.6. Last week, Iran struck at least eight oil tankers in the Middle East, and more ships were hit near the Strait of Hormuz over the weekend.",
+   "Oil above $90",
+   "On Monday, Brent rose 0.7% to $90.61 a barrel. Iran's attacks on oil tankers in the Middle East and strikes on a Saudi port raise fears of supply problems.",
    "More expensive oil can push up inflation, because transport and energy cost more."
   ],
   [
-   "Bitcoin falls, the shekel strengthens",
-   "On Friday, Bitcoin was worth about $44,500, roughly 30% less than a month ago. Since January, it has lost almost half its value. The same day, the dollar fell 1.25% to 3.321 shekels (official rate).",
-   "Bitcoin can rise or fall very sharply in a short time. When the shekel rises, imported goods cost a little less."
+   "Bitcoin keeps falling",
+   "On Monday, Bitcoin was worth about $45,000, down about 2% on the day. Since January, it has lost almost half its value. The same day, the dollar was worth 3.327 shekels (official rate), up 0.18%.",
+   "Bitcoin can rise or fall very sharply in a short time. The dollar's price in shekels changes the cost of imported goods."
   ]
  ],
  "he": [
   [
-   "שבוע קצר בוול סטריט",
-   "ביום שישי נסגר מדד S&P 500 על 7,301 נקודות (‎+1.5%) ומדד נאסד״ק 100 על 27,827 נקודות (‎+1.5%). השבוע תיסגר הבורסה של ניו יורק מוקדם ביום חמישי ותהיה סגורה ביום שישי בגלל חג המולד.",
+   "עלייה רביעית ברציפות בוול סטריט",
+   "ביום שני נסגר מדד S&P 500 על 7,349 נקודות (‎+0.7%) ומדד נאסד״ק 100 על 27,898 נקודות (‎+0.3%). השבוע תיסגר הבורסה של ניו יורק מוקדם ביום חמישי ותהיה סגורה ביום שישי בגלל חג המולד.",
    "ביום רביעי יתפרסם מדד האינפלציה שהפד מעדיף (PCE). בתקופת החגים יש מעט מסחר, והמחירים יכולים לזוז חזק יותר."
   ],
   [
-   "ארה״ב רוצה להגביל את מכירת השבבים לסין",
-   "ביום ראשון אישר הסנאט האמריקאי פה אחד חוק שאוסר לייצא את שבבי הבינה המלאכותית החזקים ביותר למדינות כמו סין או איראן. בית הנבחרים עשוי להצביע עליו כבר ביום שני.",
+   "הקונגרס האמריקאי מאשר הגבלות על שבבים",
+   "ביום שני אישר בית הנבחרים ברוב של 331 מול 0 את החוק שהסנאט כבר אישר: הוא מגביל את מכירת שבבי הבינה המלאכותית החזקים ביותר למדינות כמו סין. החוק עובר עכשיו לנשיא טראמפ, שעוד לא אמר אם יחתום עליו.",
    "חברות כמו אנבידיה מוכרות הרבה שבבים בחו״ל: כללים חדשים יכולים לשנות את המכירות שלהן."
   ],
   [
@@ -81,46 +81,42 @@
    "ההחלטות של הבנקים המרכזיים משנות את עלות האשראי ומזיזות את המטבעות."
   ],
   [
-   "הריבית לטווח ארוך בארה״ב קרובה ל־5%",
-   "ביום שישי הייתה התשואה על אג״ח ממשלת ארה״ב ל־10 שנים קרובה ל־4.98%, לעומת 4.90% ביום רביעי. התביעות החדשות לדמי אבטלה ירדו ל־181,000 בשבוע, פחות מהצפוי.",
-   "מעט פיטורים מראים כלכלה חזקה, אבל זה יכול לגרום לפד להשאיר את הריבית גבוהה. כשהריבית הזאת עולה, אג״ח שכבר נקנו מאבדות מערכן."
+   "הריבית לטווח ארוך בארה״ב מעל 5%",
+   "ביום שני עלתה התשואה על אג״ח ממשלת ארה״ב ל־10 שנים ל־5.01%, לעומת 4.98% ביום שישי. התשואה ל־30 שנה הגיעה ל־5.40%.",
+   "כשהריבית הזאת עולה, הלוואות מתייקרות, ואג״ח שכבר נקנו מאבדות מערכן."
   ],
   [
-   "הנפט ממשיך לעלות",
-   "ביום שני בבוקר באסיה עלה הברנט בכ־0.7% לכמעט 90.6 $. בשבוע שעבר תקפה איראן לפחות שמונה מכליות נפט במזרח התיכון, וספינות נוספות נפגעו ליד מצר הורמוז בסוף השבוע.",
+   "הנפט מעל 90 $",
+   "ביום שני עלה הברנט ב־0.7% ל־90.61 $ לחבית. התקיפות של איראן על מכליות נפט במזרח התיכון ותקיפות על נמל בסעודיה מעוררות חשש לבעיות באספקה.",
    "נפט יקר יותר יכול להגביר את האינפלציה, כי התחבורה והאנרגיה מתייקרות."
   ],
   [
-   "הביטקוין יורד, השקל מתחזק",
-   "ביום שישי עמד הביטקוין על כ־44,500 $, כ־30% פחות מלפני חודש. מתחילת השנה הוא איבד כמעט חצי מערכו. באותו יום ירד הדולר ב־1.25% ל־3.321 שקלים (השער היציג).",
-   "הביטקוין יכול לעלות או לרדת חזק מאוד בזמן קצר. כשהשקל מתחזק, מוצרים מיובאים מתייקרים פחות."
+   "הביטקוין ממשיך לרדת",
+   "ביום שני עמד הביטקוין על כ־45,000 $, ירידה של כ־2% ביום אחד. מתחילת השנה הוא איבד כמעט חצי מערכו. באותו יום עמד הדולר על 3.327 שקלים (השער היציג), עלייה של 0.18%.",
+   "הביטקוין יכול לעלות או לרדת חזק מאוד בזמן קצר. מחיר הדולר בשקלים משנה את העלות של מוצרים מיובאים."
   ]
  ],
  "sources": {
   "fr": [
    [
+    "Wall Street, taux et pétrole le lundi 21 décembre (AP, via CP24)",
+    "https://www.cp24.com/news/money/2026/12/21/us-stocks-roll-to-another-gain-and-wall-streets-longest-winning-streak-since-october/"
+   ],
+   [
+    "La Bourse, le Bitcoin et le pétrole le 21 décembre (Yahoo Finance)",
+    "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-edge-higher-in-kick-off-to-shortened-christmas-trading-week-174326565.html"
+   ],
+   [
+    "Clôture du Nasdaq-100 le 21 décembre (finanzen.at, en allemand)",
+    "https://www.finanzen.at/nachrichten/aktien/zuversicht-in-new-york-nasdaq-100-zum-handelsende-im-plus-1036849738"
+   ],
+   [
+    "La Chambre vote les limites sur les puces (The Next Web)",
+    "https://thenextweb.com/news/house-passes-ai-chip-export-controls-331-0-trump"
+   ],
+   [
     "La semaine à Wall Street : inflation et jours fériés (Reuters, via Business Recorder)",
     "https://www.brecorder.com/news/40454550/wall-street-week-ahead-inflation-data-headlines-holiday-shortened-week-as-investors-hope-for-santa-rally"
-   ],
-   [
-    "Le Sénat vote des limites sur les puces (TechCrunch, via Yahoo)",
-    "https://www.yahoo.com/news/politics/articles/us-senate-passes-chip-export-210506958.html"
-   ],
-   [
-    "Le pétrole lundi matin (Reuters, via Investing.com)",
-    "https://investing.com/news/commodities-news/oil-rises-as-iran-tanker-attacks-fuel-supply-disruption-concerns-5097436"
-   ],
-   [
-    "Wall Street, Micron, taux et or le vendredi 18 décembre (Yahoo Finance)",
-    "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
-   ],
-   [
-    "Les indices américains le vendredi 18 décembre (AP)",
-    "https://www.wral.com/news/ap/d4b68-how-major-us-stock-indexes-fared-friday-12-18-2026/"
-   ],
-   [
-    "Clôture du Nasdaq-100 le 18 décembre (finanzen.at, en allemand)",
-    "https://www.finanzen.at/nachrichten/aktien/nasdaq-100-aktuell-nasdaq-100-letztendlich-im-plus-1036848000"
    ],
    [
     "Décision de la Banque du Japon (StockAnalysis)",
@@ -131,54 +127,34 @@
     "https://www.aol.com/articles/trading-day-nvidia-supercharges-wall-220137000.html"
    ],
    [
-    "Inscriptions au chômage (Yahoo Finance)",
-    "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
-   ],
-   [
-    "Prix du pétrole vendredi (EnergyNow)",
-    "https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/"
-   ],
-   [
-    "Prix du Bitcoin le 18 décembre (Fortune)",
-    "https://fortune.com/article/price-of-bitcoin-12-18-2026/"
-   ],
-   [
     "Le Bitcoin en 2026 (Reuters, via Investing.com)",
     "https://www.investing.com/news/economy-news/bitcoin-likely-to-remain-subdued-next-year-after-a-painful-2026-5094743"
    ],
    [
-    "Taux officiel du dollar le 18 décembre (Mivzak Live, en hébreu)",
-    "https://www.mivzaklive.co.il/archives/1021764"
-   ],
-   [
-    "Taux de référence euro-dollar (BCE)",
-    "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    "Taux officiels du dollar et de l'euro le 21 décembre (Mivzak Live, en hébreu)",
+    "https://www.mivzaklive.co.il/archives/1022696"
    ]
   ],
   "en": [
    [
+    "Wall Street, yields and oil on Monday, December 21 (AP, via CP24)",
+    "https://www.cp24.com/news/money/2026/12/21/us-stocks-roll-to-another-gain-and-wall-streets-longest-winning-streak-since-october/"
+   ],
+   [
+    "Stocks, Bitcoin and oil on December 21 (Yahoo Finance)",
+    "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-edge-higher-in-kick-off-to-shortened-christmas-trading-week-174326565.html"
+   ],
+   [
+    "Nasdaq-100 close on December 21 (finanzen.at, in German)",
+    "https://www.finanzen.at/nachrichten/aktien/zuversicht-in-new-york-nasdaq-100-zum-handelsende-im-plus-1036849738"
+   ],
+   [
+    "The House passes chip export limits (The Next Web)",
+    "https://thenextweb.com/news/house-passes-ai-chip-export-controls-331-0-trump"
+   ],
+   [
     "Wall Street week ahead: inflation and holidays (Reuters, via Business Recorder)",
     "https://www.brecorder.com/news/40454550/wall-street-week-ahead-inflation-data-headlines-holiday-shortened-week-as-investors-hope-for-santa-rally"
-   ],
-   [
-    "The Senate passes chip export limits (TechCrunch, via Yahoo)",
-    "https://www.yahoo.com/news/politics/articles/us-senate-passes-chip-export-210506958.html"
-   ],
-   [
-    "Oil on Monday morning (Reuters, via Investing.com)",
-    "https://investing.com/news/commodities-news/oil-rises-as-iran-tanker-attacks-fuel-supply-disruption-concerns-5097436"
-   ],
-   [
-    "Wall Street, Micron, yields and gold on Friday, December 18 (Yahoo Finance)",
-    "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
-   ],
-   [
-    "How major US stock indexes fared on Friday, December 18 (AP)",
-    "https://www.wral.com/news/ap/d4b68-how-major-us-stock-indexes-fared-friday-12-18-2026/"
-   ],
-   [
-    "Nasdaq-100 close on December 18 (finanzen.at, in German)",
-    "https://www.finanzen.at/nachrichten/aktien/nasdaq-100-aktuell-nasdaq-100-letztendlich-im-plus-1036848000"
    ],
    [
     "Bank of Japan decision (StockAnalysis)",
@@ -189,54 +165,34 @@
     "https://www.aol.com/articles/trading-day-nvidia-supercharges-wall-220137000.html"
    ],
    [
-    "Jobless claims (Yahoo Finance)",
-    "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
-   ],
-   [
-    "Oil prices on Friday (EnergyNow)",
-    "https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/"
-   ],
-   [
-    "Bitcoin price on December 18 (Fortune)",
-    "https://fortune.com/article/price-of-bitcoin-12-18-2026/"
-   ],
-   [
     "Bitcoin in 2026 (Reuters, via Investing.com)",
     "https://www.investing.com/news/economy-news/bitcoin-likely-to-remain-subdued-next-year-after-a-painful-2026-5094743"
    ],
    [
-    "Official dollar rate on December 18 (Mivzak Live, in Hebrew)",
-    "https://www.mivzaklive.co.il/archives/1021764"
-   ],
-   [
-    "Euro-dollar reference rate (ECB)",
-    "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    "Official dollar and euro rates on December 21 (Mivzak Live, in Hebrew)",
+    "https://www.mivzaklive.co.il/archives/1022696"
    ]
   ],
   "he": [
    [
+    "וול סטריט, התשואות והנפט ביום שני, 21 בדצמבר (AP, דרך CP24)",
+    "https://www.cp24.com/news/money/2026/12/21/us-stocks-roll-to-another-gain-and-wall-streets-longest-winning-streak-since-october/"
+   ],
+   [
+    "המניות, הביטקוין והנפט ב־21 בדצמבר (Yahoo Finance)",
+    "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-edge-higher-in-kick-off-to-shortened-christmas-trading-week-174326565.html"
+   ],
+   [
+    "סגירת נאסד״ק 100 ב־21 בדצמבר (finanzen.at, בגרמנית)",
+    "https://www.finanzen.at/nachrichten/aktien/zuversicht-in-new-york-nasdaq-100-zum-handelsende-im-plus-1036849738"
+   ],
+   [
+    "בית הנבחרים מאשר הגבלות על שבבים (The Next Web)",
+    "https://thenextweb.com/news/house-passes-ai-chip-export-controls-331-0-trump"
+   ],
+   [
     "השבוע בוול סטריט: אינפלציה וחגים (Reuters, דרך Business Recorder)",
     "https://www.brecorder.com/news/40454550/wall-street-week-ahead-inflation-data-headlines-holiday-shortened-week-as-investors-hope-for-santa-rally"
-   ],
-   [
-    "הסנאט מאשר הגבלות על שבבים (TechCrunch, דרך Yahoo)",
-    "https://www.yahoo.com/news/politics/articles/us-senate-passes-chip-export-210506958.html"
-   ],
-   [
-    "הנפט ביום שני בבוקר (Reuters, דרך Investing.com)",
-    "https://investing.com/news/commodities-news/oil-rises-as-iran-tanker-attacks-fuel-supply-disruption-concerns-5097436"
-   ],
-   [
-    "וול סטריט, מיקרון, התשואות והזהב ביום שישי, 18 בדצמבר (Yahoo Finance)",
-    "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
-   ],
-   [
-    "מדדי המניות בארה״ב ביום שישי, 18 בדצמבר (AP)",
-    "https://www.wral.com/news/ap/d4b68-how-major-us-stock-indexes-fared-friday-12-18-2026/"
-   ],
-   [
-    "סגירת נאסד״ק 100 ב־18 בדצמבר (finanzen.at, בגרמנית)",
-    "https://www.finanzen.at/nachrichten/aktien/nasdaq-100-aktuell-nasdaq-100-letztendlich-im-plus-1036848000"
    ],
    [
     "החלטת הבנק המרכזי של יפן (StockAnalysis)",
@@ -247,28 +203,12 @@
     "https://www.aol.com/articles/trading-day-nvidia-supercharges-wall-220137000.html"
    ],
    [
-    "התביעות לדמי אבטלה (Yahoo Finance)",
-    "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
-   ],
-   [
-    "מחירי הנפט ביום שישי (EnergyNow)",
-    "https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/"
-   ],
-   [
-    "מחיר הביטקוין ב־18 בדצמבר (Fortune)",
-    "https://fortune.com/article/price-of-bitcoin-12-18-2026/"
-   ],
-   [
     "הביטקוין ב־2026 (Reuters, דרך Investing.com)",
     "https://www.investing.com/news/economy-news/bitcoin-likely-to-remain-subdued-next-year-after-a-painful-2026-5094743"
    ],
    [
-    "השערים היציגים ב־18 בדצמבר (מבזק לייב)",
-    "https://www.mivzaklive.co.il/archives/1021764"
-   ],
-   [
-    "השער היציג של האירו מול הדולר (הבנק המרכזי האירופי)",
-    "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    "השערים היציגים ב־21 בדצמבר (מבזק לייב)",
+    "https://www.mivzaklive.co.il/archives/1022696"
    ]
   ]
  },
@@ -649,10 +589,10 @@
   }
  ],
  "marche": {
-  "d": "2026-12-18",
-  "spx": 7301.33,
-  "ndx": 27826.76,
-  "eurusd": 1.0704,
-  "usdils": 3.321
+  "d": "2026-12-21",
+  "spx": 7349.16,
+  "ndx": 27897.92,
+  "eurusd": 1.0705,
+  "usdils": 3.327
  }
 }
