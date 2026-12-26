@@ -1,15 +1,15 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "fr": [
   [
    "Wall Street finit en hausse avant Noël",
    "Jeudi, lors d'une séance plus courte, le S&P 500 a fini à 7 431 points (+0,7 %) et le Nasdaq-100 à 28 004 points (+0,5 %). Le Dow Jones a passé 50 500 points.",
-   "La Bourse de New York est fermée ce vendredi pour Noël et rouvre lundi 28 décembre."
+   "La Bourse de New York, fermée vendredi pour Noël, rouvre lundi 28 décembre."
   ],
   [
    "Trump va signer la loi sur les puces vendues à la Chine",
-   "Jeudi, Donald Trump a dit qu'il signerait bientôt la loi du Congrès qui limite la vente de puces avancées à la Chine, tout en disant qu'elle peut causer des problèmes. La trêve commerciale avec la Chine est prolongée jusqu'au 10 juillet 2027.",
-   "Cette loi peut réduire les ventes en Chine des fabricants de puces américains, comme Nvidia."
+   "Donald Trump a dit qu'il signerait la loi qui limite la vente de puces avancées à la Chine ; il a jusqu'au 1er janvier. La Chine promet de répondre par des « contre-mesures ».",
+   "Cette loi peut réduire les ventes en Chine des fabricants de puces américains, comme Nvidia, et tendre les relations commerciales."
   ],
   [
    "L'inflation préférée de la Fed à 3,8 %",
@@ -23,12 +23,12 @@
   ],
   [
    "Le pétrole stable malgré des attaques de pétroliers",
-   "Jeudi, le Brent a fini à 90,80 $ le baril (+0,2 %), après sa forte baisse de mercredi. Deux pétroliers ont été attaqués au large d'Oman.",
+   "Jeudi, le Brent a fini à 90,80 $ le baril (+0,2 %), presque sans changement sur la semaine. Un pétrolier a été touché au large d'Oman, avec des marins blessés et disparus.",
    "Les attaques dans le Golfe font craindre des retards de livraison, ce qui peut faire monter le prix du pétrole."
   ],
   [
-   "Le shekel stable, le Bitcoin rebondit",
-   "Jeudi, le dollar valait 3,309 shekels (taux officiel), presque sans changement. Le Bitcoin a regagné environ 3 %, à près de 48 500 $.",
+   "Le shekel stable, le Bitcoin remonte",
+   "Jeudi, le dollar valait 3,309 shekels (taux officiel), presque sans changement. Vendredi, le Bitcoin a fini vers 49 900 $ (+1,4 %), son plus haut depuis le 9 décembre.",
    "Le prix du dollar en shekels change le coût des produits importés. Le Bitcoin peut monter ou baisser très fort en peu de temps."
   ]
  ],
@@ -36,12 +36,12 @@
   [
    "Wall Street ends higher before Christmas",
    "On Thursday, in a shorter session, the S&P 500 ended at 7,431 points (+0.7%) and the Nasdaq-100 at 28,004 points (+0.5%). The Dow Jones passed 50,500 points.",
-   "The New York Stock Exchange is closed this Friday for Christmas and reopens on Monday, December 28."
+   "The New York Stock Exchange, closed on Friday for Christmas, reopens on Monday, December 28."
   ],
   [
    "Trump to sign the law on chips sold to China",
-   "On Thursday, Donald Trump said he would soon sign the bill passed by Congress that limits sales of advanced chips to China, while saying it could cause problems. The trade truce with China is extended until July 10, 2027.",
-   "This law can reduce China sales for US chipmakers such as Nvidia."
+   "Donald Trump said he would sign the law that limits sales of advanced chips to China; he has until January 1. China promises to answer with \"countermeasures\".",
+   "This law can reduce China sales for US chipmakers such as Nvidia and strain trade relations."
   ],
   [
    "The Fed's favorite inflation gauge at 3.8%",
@@ -55,12 +55,12 @@
   ],
   [
    "Oil steady despite tanker attacks",
-   "On Thursday, Brent ended at $90.80 a barrel (+0.2%), after its big drop on Wednesday. Two oil tankers were attacked off Oman.",
+   "On Thursday, Brent ended at $90.80 a barrel (+0.2%), almost unchanged for the week. A tanker was hit off Oman, with sailors injured and missing.",
    "Attacks in the Gulf raise fears of delivery delays, which can push oil prices up."
   ],
   [
-   "The shekel steady, Bitcoin rebounds",
-   "On Thursday, the dollar was worth 3.309 shekels (official rate), almost unchanged. Bitcoin gained back about 3% to nearly $48,500.",
+   "The shekel steady, Bitcoin climbs",
+   "On Thursday, the dollar was worth 3.309 shekels (official rate), almost unchanged. On Friday, Bitcoin ended near $49,900 (+1.4%), its highest since December 9.",
    "The dollar's price in shekels changes the cost of imported goods. Bitcoin can rise or fall very sharply in a short time."
   ]
  ],
@@ -68,12 +68,12 @@
   [
    "וול סטריט נסגרת בעלייה לפני חג המולד",
    "ביום חמישי, במסחר מקוצר, נסגר מדד S&P 500 על 7,431 נקודות (‎+0.7%) ומדד נאסד״ק 100 על 28,004 נקודות (‎+0.5%). מדד הדאו ג׳ונס עבר את 50,500 הנקודות.",
-   "הבורסה של ניו יורק סגורה היום, יום שישי, בגלל חג המולד, ונפתחת מחדש ביום שני, 28 בדצמבר."
+   "הבורסה של ניו יורק, שהייתה סגורה ביום שישי בגלל חג המולד, נפתחת מחדש ביום שני, 28 בדצמבר."
   ],
   [
    "טראמפ יחתום על החוק על מכירת שבבים לסין",
-   "ביום חמישי אמר דונלד טראמפ שיחתום בקרוב על החוק של הקונגרס שמגביל מכירת שבבים מתקדמים לסין, אף שלדבריו הוא עלול לגרום לבעיות. הפסקת האש המסחרית עם סין הוארכה עד 10 ביולי 2027.",
-   "החוק עלול להקטין את המכירות בסין של יצרניות שבבים אמריקאיות, כמו אנבידיה."
+   "דונלד טראמפ אמר שיחתום על החוק שמגביל מכירת שבבים מתקדמים לסין; יש לו זמן עד 1 בינואר. סין מאיימת להגיב ב״צעדי נגד״.",
+   "החוק עלול להקטין את המכירות בסין של יצרניות שבבים אמריקאיות, כמו אנבידיה, ולהחריף את היחסים המסחריים."
   ],
   [
    "מדד האינפלציה שהפד מעדיף: 3.8%",
@@ -87,12 +87,12 @@
   ],
   [
    "הנפט יציב למרות תקיפות של מכליות",
-   "ביום חמישי נסגר הברנט על 90.80 $ לחבית (‎+0.2%), אחרי הירידה החדה של יום רביעי. שתי מכליות נפט הותקפו מול חופי עומאן.",
+   "ביום חמישי נסגר הברנט על 90.80 $ לחבית (‎+0.2%), כמעט ללא שינוי בשבוע כולו. מכלית נפט נפגעה מול חופי עומאן, ויש מלחים פצועים ונעדרים.",
    "התקיפות במפרץ מעוררות חשש לעיכובים באספקה, וזה יכול להעלות את מחיר הנפט."
   ],
   [
-   "השקל יציב, הביטקוין מתאושש",
-   "ביום חמישי עמד הדולר על 3.309 שקלים (השער היציג), כמעט ללא שינוי. הביטקוין עלה בכ־3% לכמעט 48,500 $.",
+   "השקל יציב, הביטקוין עולה",
+   "ביום חמישי עמד הדולר על 3.309 שקלים (השער היציג), כמעט ללא שינוי. ביום שישי נסגר הביטקוין על כ־49,900 $ (‎+1.4%), הרמה הגבוהה ביותר מאז 9 בדצמבר.",
    "מחיר הדולר בשקלים משנה את העלות של מוצרים מיובאים. הביטקוין יכול לעלות או לרדת חזק מאוד בזמן קצר."
   ]
  ],
@@ -107,8 +107,8 @@
     "https://www.ariva.de/news/roundup-aktien-new-york-schluss-gewinne-vor-der-12251441"
    ],
    [
-    "Trump et la loi sur les puces (The Washington Sun)",
-    "https://www.washingtonsun.com/whitehouse/trump-chips-bill-says-sign-law"
+    "La loi sur les puces et la réaction de la Chine (Al Jazeera)",
+    "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know"
    ],
    [
     "La trêve commerciale entre États-Unis et Chine (AP, via PBS)",
@@ -127,16 +127,20 @@
     "https://www.aol.com/articles/trading-day-nvidia-supercharges-wall-220137000.html"
    ],
    [
-    "Le pétrole et les pétroliers attaqués le 24 décembre (The Company Chronicle)",
-    "https://thecompanychronicle.com/story/oil-brent-wti-christmas-eve-settle-december-24-2026"
+    "Le pétrole sur la semaine et le pétrolier touché (The National)",
+    "https://www.thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks/"
+   ],
+   [
+    "Le Brent le 24 décembre (The Nation Thailand)",
+    "https://www.nationthailand.com/news/world/40075037"
    ],
    [
     "Taux officiels du dollar et de l'euro le 24 décembre (Mivzak Live, en hébreu)",
     "https://www.mivzaklive.co.il/archives/1024097"
    ],
    [
-    "Le Bitcoin le 24 décembre (The Motley Fool)",
-    "https://www.fool.com/coverage/stock-market-today/2026/12/24/crypto-market-today-dec-24-bitcoin-ethereum-and-solana-climb-as-wall-street-s-holiday-optimism-spills-into-crypto/"
+    "Le Bitcoin le 25 décembre (The Rio Times)",
+    "https://www.riotimesonline.com/crypto-markets-bitcoin-majors-friday-december-25-2026/"
    ]
   ],
   "en": [
@@ -149,8 +153,8 @@
     "https://www.ariva.de/news/roundup-aktien-new-york-schluss-gewinne-vor-der-12251441"
    ],
    [
-    "Trump and the chips bill (The Washington Sun)",
-    "https://www.washingtonsun.com/whitehouse/trump-chips-bill-says-sign-law"
+    "The chips law and China's reaction (Al Jazeera)",
+    "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know"
    ],
    [
     "The US–China trade truce (AP, via PBS)",
@@ -169,16 +173,20 @@
     "https://www.aol.com/articles/trading-day-nvidia-supercharges-wall-220137000.html"
    ],
    [
-    "Oil and the tanker attacks on December 24 (The Company Chronicle)",
-    "https://thecompanychronicle.com/story/oil-brent-wti-christmas-eve-settle-december-24-2026"
+    "Oil over the week and the tanker hit (The National)",
+    "https://www.thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks/"
+   ],
+   [
+    "Brent on December 24 (The Nation Thailand)",
+    "https://www.nationthailand.com/news/world/40075037"
    ],
    [
     "Official dollar and euro rates on December 24 (Mivzak Live, in Hebrew)",
     "https://www.mivzaklive.co.il/archives/1024097"
    ],
    [
-    "Bitcoin on December 24 (The Motley Fool)",
-    "https://www.fool.com/coverage/stock-market-today/2026/12/24/crypto-market-today-dec-24-bitcoin-ethereum-and-solana-climb-as-wall-street-s-holiday-optimism-spills-into-crypto/"
+    "Bitcoin on December 25 (The Rio Times)",
+    "https://www.riotimesonline.com/crypto-markets-bitcoin-majors-friday-december-25-2026/"
    ]
   ],
   "he": [
@@ -191,8 +199,8 @@
     "https://www.ariva.de/news/roundup-aktien-new-york-schluss-gewinne-vor-der-12251441"
    ],
    [
-    "טראמפ וחוק השבבים (The Washington Sun)",
-    "https://www.washingtonsun.com/whitehouse/trump-chips-bill-says-sign-law"
+    "חוק השבבים ותגובת סין (Al Jazeera)",
+    "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know"
    ],
    [
     "הפסקת האש המסחרית בין ארה״ב לסין (AP, דרך PBS)",
@@ -211,56 +219,24 @@
     "https://www.aol.com/articles/trading-day-nvidia-supercharges-wall-220137000.html"
    ],
    [
-    "הנפט והתקיפות על המכליות ב־24 בדצמבר (The Company Chronicle)",
-    "https://thecompanychronicle.com/story/oil-brent-wti-christmas-eve-settle-december-24-2026"
+    "הנפט בשבוע והמכלית שנפגעה (The National)",
+    "https://www.thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks/"
+   ],
+   [
+    "הברנט ב־24 בדצמבר (The Nation Thailand)",
+    "https://www.nationthailand.com/news/world/40075037"
    ],
    [
     "השערים היציגים ב־24 בדצמבר (מבזק לייב)",
     "https://www.mivzaklive.co.il/archives/1024097"
    ],
    [
-    "הביטקוין ב־24 בדצמבר (The Motley Fool)",
-    "https://www.fool.com/coverage/stock-market-today/2026/12/24/crypto-market-today-dec-24-bitcoin-ethereum-and-solana-climb-as-wall-street-s-holiday-optimism-spills-into-crypto/"
+    "הביטקוין ב־25 בדצמבר (The Rio Times)",
+    "https://www.riotimesonline.com/crypto-markets-bitcoin-majors-friday-december-25-2026/"
    ]
   ]
  },
  "agenda": [
-  {
-   "t": "2026-12-10T13:30:00Z",
-   "fr": [
-    "Inflation aux États-Unis",
-    "On saura si les prix montent encore vite (chiffres de novembre). Plus l'inflation est forte, plus les taux risquent de rester hauts."
-   ],
-   "en": [
-    "US inflation",
-    "Shows whether prices are still rising fast (November figures). The higher inflation is, the longer rates may stay high."
-   ],
-   "he": [
-    "האינפלציה בארה״ב",
-    "נדע אם המחירים ממשיכים לעלות מהר (נתוני נובמבר). ככל שהאינפלציה גבוהה יותר, הריבית עלולה להישאר גבוהה."
-   ],
-   "k": "cpi",
-   "p": {
-    "fr": "3,7 % (sept.)",
-    "en": "3.7% (Sept)",
-    "he": "3.7% (ספט׳)"
-   },
-   "e": {
-    "fr": "3,7 %",
-    "en": "3.7%",
-    "he": "3.7%"
-   },
-   "r": {
-    "fr": "3,7 %",
-    "en": "3.7%",
-    "he": "3.7%"
-   },
-   "a": {
-    "fr": "Comme prévu : les prix ont augmenté de 3,7 % en un an aux États-Unis. Ils ont même un peu baissé sur le seul mois de novembre (−0,1 %). L'inflation reste bien au-dessus de l'objectif de la Fed (2 %).",
-    "en": "As expected: prices rose 3.7% over one year in the United States. They even dipped slightly in November alone (−0.1%). Inflation stays well above the Fed's 2% target.",
-    "he": "כצפוי: המחירים בארה״ב עלו ב־3.7% בשנה. בחודש נובמבר לבדו הם אף ירדו מעט (‎−0.1%). האינפלציה עדיין גבוהה בהרבה מהיעד של הפד (2%)."
-   }
-  },
   {
    "t": "2026-12-15T16:30:00Z",
    "k": "ilcpi",
