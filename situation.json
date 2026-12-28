@@ -1,33 +1,33 @@
 {
- "d": "2026-12-21",
+ "d": "2026-12-28",
  "fr": [
   "Situation actuelle",
-  "La bourse américaine a rebondi la semaine dernière : elle est environ 7 % sous son sommet d'octobre. C'est une baisse légère, plus une correction. La tech remonte mais reste plus de 10 % sous son sommet. Depuis janvier, l'or a perdu près d'un tiers et le Bitcoin environ la moitié.",
-  "En cause : inflation encore élevée, hausses des taux aux États-Unis et en Europe, doutes sur l'IA et tensions au détroit d'Ormuz."
+  "La bourse américaine a encore un peu monté la semaine dernière : elle est environ 5 % sous son record d'octobre. C'est une baisse légère. La tech reste environ 15 % sous son sommet. L'or est plus d'un tiers sous son sommet de janvier et le Bitcoin a perdu plus de 40 % depuis janvier.",
+  "En cause : inflation encore élevée, nouvelles hausses des taux aux États-Unis et en Europe, doutes sur l'IA, tensions avec la Chine sur les puces et autour de l'Iran."
  ],
  "en": [
   "Current situation",
-  "US stocks bounced back last week: they are about 7% below their October peak. That is a mild decline, no longer a correction. Tech is recovering but is still more than 10% below its peak. Since January, gold has lost almost a third and Bitcoin about half.",
-  "The causes: still-high inflation, rate hikes in the US and Europe, doubts about AI and tensions in the Strait of Hormuz."
+  "US stocks rose a little more last week: they are about 5% below their October record. That is a mild decline. Tech is still about 15% below its peak. Gold is more than a third below its January peak, and Bitcoin has lost more than 40% since January.",
+  "The causes: still-high inflation, new rate hikes in the US and Europe, doubts about AI, and tensions with China over chips and around Iran."
  ],
  "he": [
   "המצב הנוכחי",
-  "הבורסה האמריקאית התאוששה בשבוע שעבר: היא נמצאת כ־7% מתחת לשיא של אוקטובר. זו ירידה קלה, כבר לא תיקון. הטכנולוגיה מתאוששת, אבל עדיין נמצאת יותר מ־10% מתחת לשיא. מאז ינואר הזהב איבד כמעט שליש והביטקוין בערך חצי.",
-  "הסיבות: אינפלציה שעדיין גבוהה, העלאות ריבית בארצות הברית ובאירופה, ספקות לגבי הבינה המלאכותית ומתיחות במצר הורמוז."
+  "הבורסה האמריקאית עלתה עוד קצת בשבוע שעבר: היא נמצאת כ־5% מתחת לשיא של אוקטובר. זו ירידה קלה. הטכנולוגיה עדיין נמצאת כ־15% מתחת לשיא. הזהב נמצא יותר משליש מתחת לשיא של ינואר, והביטקוין איבד יותר מ־40% מאז ינואר.",
+  "הסיבות: אינפלציה שעדיין גבוהה, העלאות ריבית חדשות בארצות הברית ובאירופה, ספקות לגבי הבינה המלאכותית, ומתיחות עם סין סביב שבבים וסביב איראן."
  ],
  "sec": {
   "Tech": 15,
-  "Communication": 10,
-  "Consommation": 8,
+  "Communication": 7,
+  "Consommation": 7,
   "Conso. de base": 0,
-  "Santé": 1,
-  "Finance": 5,
-  "Industrie": 8,
-  "Énergie": 10,
-  "Matériaux": 8,
-  "Services publics": 1,
-  "Immobilier": 8,
-  "_": 7
+  "Santé": 0,
+  "Finance": 3,
+  "Industrie": 6,
+  "Énergie": 7,
+  "Matériaux": 7,
+  "Services publics": 0,
+  "Immobilier": 6,
+  "_": 5
  },
  "oblig": {
   "AGG": 4,
@@ -48,31 +48,31 @@
  "autre": {
   "BTC": 50,
   "crypto": 60,
-  "GLD": 32,
+  "GLD": 35,
   "OIL": 23,
   "CMD": 5,
   "or": 20
  },
  "f": {
   "tech": {
-   "fr": "{x} en tech et réseaux sociaux : elle remonte, mais reste ce qui a le plus baissé en bourse.",
-   "en": "{x} in tech and social media: recovering, but still what has fallen most in the stock market.",
-   "he": "{x} בטכנולוגיה וברשתות חברתיות: יש התאוששות, אבל זה עדיין מה שירד הכי הרבה בבורסה."
+   "fr": "{x} en tech et réseaux sociaux : la tech stagne et reste ce qui a le plus baissé en bourse.",
+   "en": "{x} in tech and social media: tech is flat and still what has fallen most in the stock market.",
+   "he": "{x} בטכנולוגיה וברשתות חברתיות: הטכנולוגיה כמעט לא זזה, וזה עדיין מה שירד הכי הרבה בבורסה."
   },
   "or": {
-   "fr": "{x} en or : il a perdu près d'un tiers depuis janvier.",
-   "en": "{x} in gold: it has lost almost a third since January.",
-   "he": "{x} בזהב: הוא איבד כמעט שליש מאז ינואר."
+   "fr": "{x} en or : il est plus d'un tiers sous son sommet de janvier.",
+   "en": "{x} in gold: it is more than a third below its January peak.",
+   "he": "{x} בזהב: הוא נמצא יותר משליש מתחת לשיא של ינואר."
   },
   "crypto": {
-   "fr": "{x} en crypto : elle a perdu environ la moitié depuis janvier.",
-   "en": "{x} in crypto: it has lost about half since January.",
-   "he": "{x} בקריפטו: הוא איבד בערך חצי מאז ינואר."
+   "fr": "{x} en crypto : elle a perdu plus de 40 % depuis janvier.",
+   "en": "{x} in crypto: it has lost more than 40% since January.",
+   "he": "{x} בקריפטו: הוא איבד יותר מ־40% מאז ינואר."
   },
   "oblig": {
-   "fr": "{x} en obligations plus longues : leur prix a encore baissé, car les taux ont monté.",
-   "en": "{x} in longer bonds: their price fell again, because rates went up.",
-   "he": "{x} באג״ח ארוכות יותר: המחיר שלהן ירד שוב, כי הריבית עלתה."
+   "fr": "{x} en obligations plus longues : leur prix a encore un peu baissé, car les taux ont monté.",
+   "en": "{x} in longer bonds: their price fell a little again, because rates went up.",
+   "he": "{x} באג״ח ארוכות יותר: המחיר שלהן ירד שוב מעט, כי הריבית עלתה."
   },
   "court": {
    "fr": "{x} en placements courts : un bon point, ils profitent des taux élevés.",
