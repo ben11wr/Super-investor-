@@ -1,262 +1,226 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "fr": [
   [
-   "Wall Street finit en hausse avant Noël",
-   "Jeudi, lors d'une séance plus courte, le S&P 500 a fini à 7 431 points (+0,7 %) et le Nasdaq-100 à 28 004 points (+0,5 %). Le Dow Jones a passé 50 500 points.",
-   "La Bourse de New York rouvre ce lundi pour la dernière semaine de l'année. Mercredi, la Fed publie le compte rendu de sa réunion de décembre ; vendredi 1er janvier, la Bourse sera fermée."
+   "Wall Street recule un peu lundi",
+   "Le S&P 500 a fini à 7 419 points (−0,2 %) et le Nasdaq-100 à 27 925 points (−0,3 %). Les actions des fabricants de puces ont quand même fini en hausse.",
+   "Mercredi, la Fed publie le compte rendu de sa réunion de décembre. Vendredi 1er janvier, la Bourse de New York sera fermée."
+  ],
+  [
+   "Les États-Unis frappent Cuba",
+   "Lundi, des avions américains ont bombardé un site militaire et un chantier naval du port de La Havane. Selon Washington, Cuba y fabriquait des drones d'attaque. Cuba parle d'une attaque injustifiée.",
+   "Ce genre d'événement rend les investisseurs plus prudents. Lundi, il a un peu pesé sur la Bourse."
   ],
   [
    "La loi sur les puces vendues à la Chine passera sans la signature de Trump",
-   "Dimanche, Donald Trump a dit qu'il ne signerait pas cette loi, mais qu'il la laisserait devenir loi. Elle interdit la vente à la Chine des puces les plus avancées, comme les puces Blackwell de Nvidia.",
-   "Cette loi peut réduire les ventes en Chine des fabricants de puces américains. La Chine avait promis de répondre par des « contre-mesures »."
+   "Donald Trump a dit qu'il laisserait devenir loi ce texte, sans le signer. Il interdit la vente à la Chine des puces les plus avancées, comme les puces Blackwell de Nvidia.",
+   "Cette loi peut réduire les ventes en Chine des fabricants de puces américains. Lundi, l'action Nvidia a fini sans changement."
   ],
   [
-   "L'inflation préférée de la Fed à 3,8 %",
-   "En novembre, les prix suivis par l'indice PCE ont monté de 3,8 % en un an, contre 3,9 % en octobre. Sans l'énergie et l'alimentation, la hausse est de 3,4 %, la plus forte depuis fin 2023.",
-   "Une inflation élevée pousse la Fed à garder ou monter ses taux. Les marchés s'attendent à une hausse en janvier."
+   "Le gouverneur de la Banque d'Israël va partir",
+   "Amir Yaron quittera la Banque d'Israël en mars, près de deux ans avant la fin prévue. Il avait critiqué la forte hausse des dépenses de défense prévue en 2027. Lundi, le dollar valait 3,327 shekels (taux officiel), en hausse de 0,5 %.",
+   "La Banque d'Israël décide de son taux le 4 janvier ; il est aujourd'hui de 3,25 %. Le prix du dollar en shekels change le coût des produits importés."
   ],
   [
-   "Japon et Europe montent leurs taux",
-   "Vendredi, la Banque du Japon a relevé son taux de 1,25 % à 1,5 %, le plus haut depuis 31 ans. Jeudi, la BCE a monté son taux de dépôt à 2,75 %, et la Banque d'Angleterre a gardé le sien à 4 %.",
-   "Les décisions des banques centrales changent le prix du crédit et font bouger les monnaies."
+   "Le pétrole baisse malgré les attaques dans le Golfe",
+   "Lundi, le Brent a fini à 89,79 $ le baril (−1,1 %). De nouveaux pétroliers ont été attaqués près d'Oman, mais Trump a dit ne pas prévoir d'attaquer l'Iran tout de suite.",
+   "Le prix du pétrole pèse sur l'essence et sur l'inflation. Le taux des emprunts d'État américains à 10 ans est resté à 5,04 %, un niveau élevé."
   ],
   [
-   "Nouvelles attaques de pétroliers dans le Golfe",
-   "Samedi soir, un pétrolier a été touché par un projectile au large de l'Arabie saoudite ; l'équipage est sain et sauf. Dimanche, l'Iran a dit que quatre pétroliers avaient heurté des mines près du détroit d'Ormuz, ce qui n'est pas confirmé.",
-   "Jeudi, le Brent a fini à 90,80 $ le baril. Les attaques font craindre des retards de livraison, ce qui peut faire monter le prix du pétrole."
-  ],
-  [
-   "Le shekel stable, le Bitcoin sous 50 000 $",
-   "Jeudi, le dollar valait 3,309 shekels (taux officiel), presque sans changement. Dimanche, le Bitcoin valait environ 49 800 $, en hausse de 7 % sur une semaine, mais toujours sous la barre des 50 000 $.",
-   "Le prix du dollar en shekels change le coût des produits importés. Le Bitcoin peut monter ou baisser très fort en peu de temps."
+   "L'or recule, le Bitcoin reste sous 50 000 $",
+   "Lundi, l'or a baissé d'environ 1 %, vers 3 606 $ l'once. Mardi matin, le Bitcoin valait environ 49 000 $.",
+   "L'or et le Bitcoin peuvent monter ou baisser fort. Cette année, les deux ont nettement baissé."
   ]
  ],
  "en": [
   [
-   "Wall Street ends higher before Christmas",
-   "On Thursday, in a shorter session, the S&P 500 ended at 7,431 points (+0.7%) and the Nasdaq-100 at 28,004 points (+0.5%). The Dow Jones passed 50,500 points.",
-   "The New York Stock Exchange reopens this Monday for the last week of the year. On Wednesday, the Fed publishes the minutes of its December meeting; on Friday, January 1, the exchange will be closed."
+   "Wall Street slips a little on Monday",
+   "The S&P 500 ended at 7,419 points (−0.2%) and the Nasdaq-100 at 27,925 points (−0.3%). Chipmaker stocks still ended higher.",
+   "On Wednesday, the Fed publishes the minutes of its December meeting. On Friday, January 1, the New York Stock Exchange will be closed."
+  ],
+  [
+   "The United States strikes Cuba",
+   "On Monday, US planes bombed a military site and a shipyard in the port of Havana. Washington says Cuba was building attack drones there. Cuba calls it an unjustified attack.",
+   "Events like this make investors more cautious. On Monday, it weighed a little on stocks."
   ],
   [
    "The law on chips sold to China will pass without Trump's signature",
-   "On Sunday, Donald Trump said he would not sign this law, but would let it become law. It bans sales to China of the most advanced chips, such as Nvidia's Blackwell chips.",
-   "This law can reduce China sales for US chipmakers. China had promised to answer with \"countermeasures\"."
+   "Donald Trump said he would let this bill become law without signing it. It bans sales to China of the most advanced chips, such as Nvidia's Blackwell chips.",
+   "This law can reduce China sales for US chipmakers. On Monday, Nvidia stock ended unchanged."
   ],
   [
-   "The Fed's favorite inflation gauge at 3.8%",
-   "In November, prices tracked by the PCE index rose 3.8% over one year, down from 3.9% in October. Without energy and food, the rise is 3.4%, the biggest since late 2023.",
-   "High inflation pushes the Fed to keep or raise its rates. Markets expect a hike in January."
+   "The Bank of Israel governor will leave",
+   "Amir Yaron will leave the Bank of Israel in March, almost two years early. He had criticized the big rise in defense spending planned for 2027. On Monday, the dollar was worth 3.327 shekels (official rate), up 0.5%.",
+   "The Bank of Israel decides its rate on January 4; it is now 3.25%. The dollar's price in shekels changes the cost of imported goods."
   ],
   [
-   "Japan and Europe raise their rates",
-   "On Friday, the Bank of Japan raised its rate from 1.25% to 1.5%, the highest in 31 years. On Thursday, the ECB raised its deposit rate to 2.75%, and the Bank of England kept its rate at 4%.",
-   "Central bank decisions change the cost of borrowing and move currencies."
+   "Oil falls despite attacks in the Gulf",
+   "On Monday, Brent ended at $89.79 a barrel (−1.1%). More tankers were attacked near Oman, but Trump said he has no plans to attack Iran right away.",
+   "The price of oil affects gasoline and inflation. The 10-year US government bond rate stayed at 5.04%, a high level."
   ],
   [
-   "New tanker attacks in the Gulf",
-   "On Saturday evening, a tanker was hit by a projectile off Saudi Arabia; the crew is safe. On Sunday, Iran said four tankers hit mines near the Strait of Hormuz, which is not confirmed.",
-   "On Thursday, Brent ended at $90.80 a barrel. The attacks raise fears of delivery delays, which can push oil prices up."
-  ],
-  [
-   "The shekel steady, Bitcoin below $50,000",
-   "On Thursday, the dollar was worth 3.309 shekels (official rate), almost unchanged. On Sunday, Bitcoin was worth about $49,800, up 7% over a week, but still below the $50,000 mark.",
-   "The dollar's price in shekels changes the cost of imported goods. Bitcoin can rise or fall very sharply in a short time."
+   "Gold slips, Bitcoin stays below $50,000",
+   "On Monday, gold fell about 1%, to around $3,606 an ounce. On Tuesday morning, Bitcoin was worth about $49,000.",
+   "Gold and Bitcoin can rise or fall sharply. This year, both have fallen clearly."
   ]
  ],
  "he": [
   [
-   "וול סטריט נסגרת בעלייה לפני חג המולד",
-   "ביום חמישי, במסחר מקוצר, נסגר מדד S&P 500 על 7,431 נקודות (‎+0.7%) ומדד נאסד״ק 100 על 28,004 נקודות (‎+0.5%). מדד הדאו ג׳ונס עבר את 50,500 הנקודות.",
-   "הבורסה של ניו יורק נפתחת מחדש היום, יום שני, לשבוע האחרון של השנה. ביום רביעי יפרסם הפד את הפרוטוקול של הישיבה שלו בדצמבר; ביום שישי, 1 בינואר, הבורסה תהיה סגורה."
+   "וול סטריט יורדת מעט ביום שני",
+   "מדד S&P 500 נסגר על 7,419 נקודות (‎−0.2%) ומדד נאסד״ק 100 על 27,925 נקודות (‎−0.3%). מניות יצרניות השבבים דווקא נסגרו בעלייה.",
+   "ביום רביעי יפרסם הפד את הפרוטוקול של הישיבה שלו בדצמבר. ביום שישי, 1 בינואר, הבורסה של ניו יורק תהיה סגורה."
+  ],
+  [
+   "ארה״ב תוקפת בקובה",
+   "ביום שני הפציצו מטוסים אמריקאיים אתר צבאי ומספנה בנמל הוואנה. לפי וושינגטון, קובה ייצרה שם רחפני תקיפה. קובה מכנה זאת תקיפה לא מוצדקת.",
+   "אירועים כאלה גורמים למשקיעים לנהוג בזהירות רבה יותר. ביום שני זה הכביד מעט על הבורסה."
   ],
   [
    "חוק השבבים לסין ייכנס לתוקף בלי חתימת טראמפ",
-   "ביום ראשון אמר דונלד טראמפ שלא יחתום על החוק, אבל יאפשר לו להפוך לחוק. החוק אוסר למכור לסין את השבבים המתקדמים ביותר, כמו שבבי Blackwell של אנבידיה.",
-   "החוק עלול להקטין את המכירות בסין של יצרניות שבבים אמריקאיות. סין איימה קודם להגיב ב״צעדי נגד״."
+   "דונלד טראמפ אמר שיאפשר להצעת החוק להפוך לחוק בלי לחתום עליה. החוק אוסר למכור לסין את השבבים המתקדמים ביותר, כמו שבבי Blackwell של אנבידיה.",
+   "החוק עלול להקטין את המכירות בסין של יצרניות שבבים אמריקאיות. ביום שני נסגרה מניית אנבידיה ללא שינוי."
   ],
   [
-   "מדד האינפלציה שהפד מעדיף: 3.8%",
-   "בנובמבר עלו המחירים במדד PCE ב־3.8% בשנה, לעומת 3.9% באוקטובר. בלי אנרגיה ומזון, העלייה היא 3.4%, הגבוהה ביותר מאז סוף 2023.",
-   "אינפלציה גבוהה דוחפת את הפד להשאיר או להעלות את הריבית. השווקים מצפים להעלאה בינואר."
+   "נגיד בנק ישראל יעזוב את תפקידו",
+   "אמיר ירון יעזוב את בנק ישראל במרץ, כמעט שנתיים לפני הסוף המתוכנן. קודם לכן הוא מתח ביקורת על העלייה הגדולה בהוצאות הביטחון המתוכננת ל־2027. ביום שני עמד הדולר על 3.327 שקלים (השער היציג), עלייה של 0.5%.",
+   "בנק ישראל יחליט על הריבית ב־4 בינואר; היא עומדת היום על 3.25%. מחיר הדולר בשקלים משנה את העלות של מוצרים מיובאים."
   ],
   [
-   "יפן ואירופה מעלות את הריבית",
-   "ביום שישי העלה הבנק המרכזי של יפן את הריבית מ־1.25% ל־1.5%, הרמה הגבוהה ביותר מזה 31 שנה. ביום חמישי העלה הבנק המרכזי האירופי את ריבית הפיקדון ל־2.75%, והבנק המרכזי של אנגליה השאיר את הריבית על 4%.",
-   "ההחלטות של הבנקים המרכזיים משנות את עלות האשראי ומזיזות את המטבעות."
+   "הנפט יורד למרות התקיפות במפרץ",
+   "ביום שני נסגר הברנט על 89.79 $ לחבית (‎−1.1%). מכליות נוספות הותקפו ליד עומאן, אבל טראמפ אמר שאין לו תוכנית לתקוף את איראן מיד.",
+   "מחיר הנפט משפיע על מחיר הדלק ועל האינפלציה. התשואה על אג״ח ממשלת ארה״ב ל־10 שנים נשארה על 5.04%, רמה גבוהה."
   ],
   [
-   "תקיפות חדשות של מכליות במפרץ",
-   "ביום שבת בערב נפגעה מכלית מטיל מול חופי ערב הסעודית; כל אנשי הצוות בשלום. ביום ראשון אמרה איראן שארבע מכליות עלו על מוקשים ליד מצר הורמוז, אבל אין לכך אישור.",
-   "ביום חמישי נסגר הברנט על 90.80 $ לחבית. התקיפות מעוררות חשש לעיכובים באספקה, וזה יכול להעלות את מחיר הנפט."
-  ],
-  [
-   "השקל יציב, הביטקוין מתחת ל־50,000 $",
-   "ביום חמישי עמד הדולר על 3.309 שקלים (השער היציג), כמעט ללא שינוי. ביום ראשון עמד הביטקוין על כ־49,800 $, עלייה של 7% בשבוע, אבל עדיין מתחת לרף של 50,000 $.",
-   "מחיר הדולר בשקלים משנה את העלות של מוצרים מיובאים. הביטקוין יכול לעלות או לרדת חזק מאוד בזמן קצר."
+   "הזהב יורד, הביטקוין נשאר מתחת ל־50,000 $",
+   "ביום שני ירד הזהב בכ־1%, לכ־3,606 $ לאונקיה. ביום שלישי בבוקר עמד הביטקוין על כ־49,000 $.",
+   "הזהב והביטקוין יכולים לעלות או לרדת חזק. השנה שניהם ירדו בבירור."
   ]
  ],
  "sources": {
   "fr": [
    [
-    "Les indices américains le jeudi 24 décembre (N Globe News)",
-    "https://nglobenews.com/en/article/us-wall-street-christmas-eve-close-higher-trade-truce-2026-12-24"
+    "Les indices américains le lundi 28 décembre (The Company Chronicle)",
+    "https://thecompanychronicle.com/story/stocks-close-chip-index-rises-cuba-china-curbs-december-28-2026"
    ],
    [
-    "Nasdaq-100 et Dow Jones le 24 décembre (dpa-AFX, en allemand)",
-    "https://www.ariva.de/news/roundup-aktien-new-york-schluss-gewinne-vor-der-12251441"
+    "Clôtures du 28 décembre (AP, via Yahoo Finance)",
+    "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
    ],
    [
-    "Le bilan de la semaine et les rendez-vous à venir (Ouinex)",
-    "https://ouinex.com/en/blog/forex-finance-news/markets-week-in-review-27-december-2026"
+    "La frappe contre Cuba (Maison-Blanche)",
+    "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-trump-takes-decisive-action-to-eliminate-cubas-drone-and-missile-threat-to-the-american-homeland/"
+   ],
+   [
+    "La frappe et la réaction de Cuba (ABC News Australie)",
+    "https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404"
    ],
    [
     "Trump laisse passer la loi sur les puces (ABC News)",
     "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
    ],
    [
-    "La loi sur les puces (Axios)",
-    "https://www.axios.com/2026/12/27/trump-chip-exports-china-bill"
+    "Le départ du gouverneur de la Banque d'Israël (Reuters, via Al-Monitor)",
+    "https://www.al-monitor.com/originals/2026/12/israel-central-bank-chief-step-down-nearly-two-years-early"
    ],
    [
-    "La réaction de la Chine (Al Jazeera)",
-    "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know"
+    "Taux officiels du dollar et de l'euro le 28 décembre (Mivzak Live, en hébreu)",
+    "https://www.mivzaklive.co.il/archives/1025445"
    ],
    [
-    "L'inflation PCE de novembre (Reuters, via KWSN)",
-    "https://kwsn.com/2026/12/23/monthly-us-inflation-slows-as-expected-in-november/"
+    "Le Brent le 28 décembre (Archynewsy)",
+    "https://www.archynewsy.com/brent-crude-settled-near-90-barrel-monday/"
    ],
    [
-    "Décision de la Banque du Japon (StockAnalysis)",
-    "https://stockanalysis.com/news/boj-raises-rates-december-2026/"
+    "Or, Bitcoin et taux à 10 ans (Vista Partners)",
+    "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"
    ],
    [
-    "BCE et Banque d'Angleterre (Reuters, via AOL)",
-    "https://www.aol.com/articles/trading-day-nvidia-supercharges-wall-220137000.html"
-   ],
-   [
-    "Le Brent et le pétrolier touché samedi (Global Oil Shock)",
-    "https://globaloilshock.com/en/news/brent-crude-price-gulf-tanker-hit-jeddah-substation-27-december-2026/"
-   ],
-   [
-    "Les attaques dans le détroit d'Ormuz (FXStreet)",
-    "https://www.fxstreet.com/news/wti-climbs-to-near-8100-amid-strait-of-hormuz-attacks-port-blockade-202612280245"
-   ],
-   [
-    "Taux officiels du dollar et de l'euro le 24 décembre (Mivzak Live, en hébreu)",
-    "https://www.mivzaklive.co.il/archives/1024097"
-   ],
-   [
-    "Le Bitcoin le dimanche 27 décembre (The Company Chronicle)",
-    "https://thecompanychronicle.com/story/crypto-prices-today-december-27-2026"
+    "Le Bitcoin le mardi 29 décembre (KuCoin)",
+    "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-29-2026"
    ]
   ],
   "en": [
    [
-    "US stock indexes on Thursday, December 24 (N Globe News)",
-    "https://nglobenews.com/en/article/us-wall-street-christmas-eve-close-higher-trade-truce-2026-12-24"
+    "US stock indexes on Monday, December 28 (The Company Chronicle)",
+    "https://thecompanychronicle.com/story/stocks-close-chip-index-rises-cuba-china-curbs-december-28-2026"
    ],
    [
-    "Nasdaq-100 and Dow Jones on December 24 (dpa-AFX, in German)",
-    "https://www.ariva.de/news/roundup-aktien-new-york-schluss-gewinne-vor-der-12251441"
+    "Closes on December 28 (AP, via Yahoo Finance)",
+    "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
    ],
    [
-    "The week in review and upcoming events (Ouinex)",
-    "https://ouinex.com/en/blog/forex-finance-news/markets-week-in-review-27-december-2026"
+    "The strike on Cuba (White House)",
+    "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-trump-takes-decisive-action-to-eliminate-cubas-drone-and-missile-threat-to-the-american-homeland/"
+   ],
+   [
+    "The strike and Cuba's reaction (ABC News Australia)",
+    "https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404"
    ],
    [
     "Trump lets the chips law pass (ABC News)",
     "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
    ],
    [
-    "The chips law (Axios)",
-    "https://www.axios.com/2026/12/27/trump-chip-exports-china-bill"
+    "The Bank of Israel governor's departure (Reuters, via Al-Monitor)",
+    "https://www.al-monitor.com/originals/2026/12/israel-central-bank-chief-step-down-nearly-two-years-early"
    ],
    [
-    "China's reaction (Al Jazeera)",
-    "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know"
+    "Official dollar and euro rates on December 28 (Mivzak Live, in Hebrew)",
+    "https://www.mivzaklive.co.il/archives/1025445"
    ],
    [
-    "November PCE inflation (Reuters, via KWSN)",
-    "https://kwsn.com/2026/12/23/monthly-us-inflation-slows-as-expected-in-november/"
+    "Brent on December 28 (Archynewsy)",
+    "https://www.archynewsy.com/brent-crude-settled-near-90-barrel-monday/"
    ],
    [
-    "Bank of Japan decision (StockAnalysis)",
-    "https://stockanalysis.com/news/boj-raises-rates-december-2026/"
+    "Gold, Bitcoin and 10-year rate (Vista Partners)",
+    "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"
    ],
    [
-    "The ECB and the Bank of England (Reuters, via AOL)",
-    "https://www.aol.com/articles/trading-day-nvidia-supercharges-wall-220137000.html"
-   ],
-   [
-    "Brent and the tanker hit on Saturday (Global Oil Shock)",
-    "https://globaloilshock.com/en/news/brent-crude-price-gulf-tanker-hit-jeddah-substation-27-december-2026/"
-   ],
-   [
-    "Attacks in the Strait of Hormuz (FXStreet)",
-    "https://www.fxstreet.com/news/wti-climbs-to-near-8100-amid-strait-of-hormuz-attacks-port-blockade-202612280245"
-   ],
-   [
-    "Official dollar and euro rates on December 24 (Mivzak Live, in Hebrew)",
-    "https://www.mivzaklive.co.il/archives/1024097"
-   ],
-   [
-    "Bitcoin on Sunday, December 27 (The Company Chronicle)",
-    "https://thecompanychronicle.com/story/crypto-prices-today-december-27-2026"
+    "Bitcoin on Tuesday, December 29 (KuCoin)",
+    "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-29-2026"
    ]
   ],
   "he": [
    [
-    "המדדים בארה״ב ביום חמישי, 24 בדצמבר (N Globe News)",
-    "https://nglobenews.com/en/article/us-wall-street-christmas-eve-close-higher-trade-truce-2026-12-24"
+    "המדדים בארה״ב ביום שני, 28 בדצמבר (The Company Chronicle)",
+    "https://thecompanychronicle.com/story/stocks-close-chip-index-rises-cuba-china-curbs-december-28-2026"
    ],
    [
-    "נאסד״ק 100 ודאו ג׳ונס ב־24 בדצמבר (dpa-AFX, בגרמנית)",
-    "https://www.ariva.de/news/roundup-aktien-new-york-schluss-gewinne-vor-der-12251441"
+    "נתוני הסגירה ב־28 בדצמבר (AP, דרך Yahoo Finance)",
+    "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
    ],
    [
-    "סיכום השבוע והאירועים הקרובים (Ouinex)",
-    "https://ouinex.com/en/blog/forex-finance-news/markets-week-in-review-27-december-2026"
+    "התקיפה בקובה (הבית הלבן)",
+    "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-trump-takes-decisive-action-to-eliminate-cubas-drone-and-missile-threat-to-the-american-homeland/"
+   ],
+   [
+    "התקיפה ותגובת קובה (ABC News אוסטרליה)",
+    "https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404"
    ],
    [
     "טראמפ מאפשר לחוק השבבים לעבור (ABC News)",
     "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
    ],
    [
-    "חוק השבבים (Axios)",
-    "https://www.axios.com/2026/12/27/trump-chip-exports-china-bill"
+    "עזיבת נגיד בנק ישראל (Reuters, דרך Al-Monitor)",
+    "https://www.al-monitor.com/originals/2026/12/israel-central-bank-chief-step-down-nearly-two-years-early"
    ],
    [
-    "תגובת סין (Al Jazeera)",
-    "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know"
+    "השערים היציגים ב־28 בדצמבר (מבזק לייב)",
+    "https://www.mivzaklive.co.il/archives/1025445"
    ],
    [
-    "אינפלציית PCE לנובמבר (Reuters, דרך KWSN)",
-    "https://kwsn.com/2026/12/23/monthly-us-inflation-slows-as-expected-in-november/"
+    "הברנט ב־28 בדצמבר (Archynewsy)",
+    "https://www.archynewsy.com/brent-crude-settled-near-90-barrel-monday/"
    ],
    [
-    "החלטת הבנק המרכזי של יפן (StockAnalysis)",
-    "https://stockanalysis.com/news/boj-raises-rates-december-2026/"
+    "זהב, ביטקוין ותשואה ל־10 שנים (Vista Partners)",
+    "https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"
    ],
    [
-    "הבנק המרכזי האירופי והבנק המרכזי של אנגליה (Reuters, דרך AOL)",
-    "https://www.aol.com/articles/trading-day-nvidia-supercharges-wall-220137000.html"
-   ],
-   [
-    "הברנט והמכלית שנפגעה ביום שבת (Global Oil Shock)",
-    "https://globaloilshock.com/en/news/brent-crude-price-gulf-tanker-hit-jeddah-substation-27-december-2026/"
-   ],
-   [
-    "התקיפות במצר הורמוז (FXStreet)",
-    "https://www.fxstreet.com/news/wti-climbs-to-near-8100-amid-strait-of-hormuz-attacks-port-blockade-202612280245"
-   ],
-   [
-    "השערים היציגים ב־24 בדצמבר (מבזק לייב)",
-    "https://www.mivzaklive.co.il/archives/1024097"
-   ],
-   [
-    "הביטקוין ביום ראשון, 27 בדצמבר (The Company Chronicle)",
-    "https://thecompanychronicle.com/story/crypto-prices-today-december-27-2026"
+    "הביטקוין ביום שלישי, 29 בדצמבר (KuCoin)",
+    "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-29-2026"
    ]
   ]
  },
@@ -529,10 +493,10 @@
   }
  ],
  "marche": {
-  "d": "2026-12-24",
-  "spx": 7430.92,
-  "ndx": 28003.51,
-  "eurusd": 1.0688,
-  "usdils": 3.309
+  "d": "2026-12-28",
+  "spx": 7418.97,
+  "ndx": 27924.64,
+  "eurusd": 1.067,
+  "usdils": 3.327
  }
 }
